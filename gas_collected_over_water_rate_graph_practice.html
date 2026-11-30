@@ -121,6 +121,7 @@
   .model-table{ border-collapse:collapse; margin:6px 0 14px; }
   .model-table th, .model-table td{ border:1px solid var(--rule); padding:5px 10px; font-size:13.5px; text-align:center; }
   .model-table th{ background:#fff; font-weight:bold; }
+  .rate-in{ min-height:unset; width:80px; text-align:center; padding:5px 4px; margin:0 auto; display:block; }
   footer{
     margin-top:40px; padding-top:14px; border-top:1px solid var(--rule);
     font-family:'Clear Gothic','Gill Sans','Gill Sans MT','Century Gothic',sans-serif;
@@ -264,7 +265,21 @@
   <h2>Write up your results</h2>
   <div class="indent" id="writeup-fieldset">
     <div class="q-block">
-      <p class="q-label">(b)(i)&nbsp; Which Experiment has the fastest rate of reaction?</p>
+      <p class="q-label">Measure the rate of each reaction</p>
+      <p>On each of your four graphs above, use <b>Find tangent at green point</b> with the green point dragged to the very start of the curve (time = 0), then read off the gradient shown underneath &mdash; this is the initial rate of reaction, in cm&sup3; of gas per second. Record all four rates in the table below.</p>
+      <table class="model-table" id="rate-table">
+        <tr><th>Experiment</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+        <tr>
+          <th>Rate of reaction / cm&sup3;&nbsp;s<sup>&minus;1</sup></th>
+          <td><input type="number" step="any" class="write-in rate-in" id="rate-exp1" disabled></td>
+          <td><input type="number" step="any" class="write-in rate-in" id="rate-exp2" disabled></td>
+          <td><input type="number" step="any" class="write-in rate-in" id="rate-exp3" disabled></td>
+          <td><input type="number" step="any" class="write-in rate-in" id="rate-exp4" disabled></td>
+        </tr>
+      </table>
+    </div>
+    <div class="q-block">
+      <p class="q-label">(b)(i)&nbsp; Using the rates you have just measured, which Experiment has the fastest rate of reaction? Give the Experiment number and its rate.</p>
       <input type="text" class="write-in" id="ans-bi" disabled>
     </div>
     <div class="q-block">
@@ -326,7 +341,12 @@
       <tr><th>Experiment 3, volume / cm&sup3;</th><td>0</td><td>9</td><td>17</td><td>21</td></tr>
       <tr><th>Experiment 4, volume / cm&sup3;</th><td>0</td><td>6</td><td>11</td><td>14</td></tr>
     </table>
-    <p><b>(b)(i)</b> Experiment 1 has the fastest rate &mdash; it produces the most gas in the shortest time.</p>
+    <p>Approximate initial rates (the tangent at time = 0 on each graph) &mdash; your own figures will not match these exactly, since they depend on exactly how you drew the tangent, but the order should be the same:</p>
+    <table class="model-table">
+      <tr><th>Experiment</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+      <tr><th>Rate / cm&sup3;&nbsp;s<sup>&minus;1</sup> (approx.)</th><td>2.5&ndash;3</td><td>2&ndash;2.5</td><td>1&ndash;1.5</td><td>0.5&ndash;1</td></tr>
+    </table>
+    <p><b>(b)(i)</b> Experiment 1 has the fastest rate &mdash; its tangent at time = 0 is the steepest, and it produces the most gas in the shortest time.</p>
     <p><b>(b)(ii)</b> Experiment 1 uses the most concentrated hydrogen peroxide solution, so it has the most hydrogen peroxide particles packed into the same volume. This means more frequent collisions between particles, and so a faster rate of reaction.</p>
     <p><b>(c)(i)</b> Any two sources of error, for example: the exact amount (mass) of catalyst added with a spatula is not precisely controlled; there may be a delay between starting the timer and sealing the flask, affecting the timing; the volumes of liquid measured out with a measuring cylinder are not perfectly precise.</p>
     <p><b>(c)(ii)</b> Any two improvements, for example: weigh out the manganese(IV) oxide on a balance instead of using a spatula measure; use a more precise piece of glassware (such as a burette or pipette) to measure out the volumes of liquid; use a gas sensor and data logger to record the volume of gas automatically and continuously.</p>
@@ -8189,7 +8209,7 @@
     });
   });
 
-  var FIELD_IDS = ['ans-bi','ans-bii','ans-ci','ans-cii','ans-d','ans-extend'];
+  var FIELD_IDS = ['rate-exp1','rate-exp2','rate-exp3','rate-exp4','ans-bi','ans-bii','ans-ci','ans-cii','ans-d','ans-extend'];
   var KEY = 'gas-collected-over-water-worksheet-v1';
   var status = document.getElementById('save-status');
   function flash(msg){ status.textContent = msg; setTimeout(function(){ status.textContent=''; }, 3000); }
@@ -8198,7 +8218,7 @@
   var gateStatus = document.getElementById('gate-status');
   var confirmBtn = document.getElementById('btn-confirm-graph');
   function setGraphConfirmed(confirmed){
-    FIELD_IDS.slice(0,5).forEach(function(id){ document.getElementById(id).disabled = !confirmed; });
+    FIELD_IDS.slice(0,9).forEach(function(id){ document.getElementById(id).disabled = !confirmed; });
     gateBox.classList.toggle('confirmed', confirmed);
     confirmBtn.textContent = confirmed ? '✓ Graphs uploaded' : 'Confirm uploaded graphs';
     gateStatus.textContent = confirmed
