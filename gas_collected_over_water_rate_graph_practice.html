@@ -109,19 +109,33 @@
   .btn.primary{ background:var(--accent); color:#fff; }
   .btn.primary:hover{ background:#255a4c; }
   .status{ font-size:12.5px; color:var(--ink-soft); align-self:center; }
-  .model-answers{
-    display:none; margin-top:10px; padding:16px 18px; background:var(--accent-soft);
-    border:1px solid var(--rule); border-radius:6px; font-size:14.5px;
-  }
-  .model-answers.shown{ display:block; }
-  .model-answers h3{
-    font-family:'Clear Gothic','Gill Sans','Gill Sans MT','Century Gothic',sans-serif;
-    font-weight:400; font-size:14.5px; margin:0 0 8px;
-  }
   .model-table{ border-collapse:collapse; margin:6px 0 14px; }
   .model-table th, .model-table td{ border:1px solid var(--rule); padding:5px 10px; font-size:13.5px; text-align:center; }
   .model-table th{ background:#fff; font-weight:bold; }
   .rate-in{ min-height:unset; width:80px; text-align:center; padding:5px 4px; margin:0 auto; display:block; }
+  .mk-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .mk-btn{
+    font-family:'Clear Gothic','Gill Sans','Gill Sans MT','Century Gothic',sans-serif;
+    font-size:12px; padding:5px 10px; border-radius:4px; border:1px solid var(--rule);
+    background:#fff; color:var(--ink-soft); cursor:pointer;
+  }
+  .mk-btn:hover{ background:#f2f1ec; }
+  .mk-btn[disabled]{ opacity:.4; cursor:not-allowed; }
+  .mk-feedback{ font-size:12.5px; }
+  .mk-feedback.mk-correct{ color:#1f7a4d; font-weight:bold; }
+  .mk-feedback.mk-incorrect{ color:#a83224; }
+  .mk-reveal-btn{
+    font-size:11.5px; padding:3px 8px; border:1px solid #a83224; color:#a83224;
+    background:#fff; border-radius:4px; cursor:pointer;
+  }
+  .mk-reveal-btn:hover{ background:#fdeceb; }
+  .mk-answer-reveal{ font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-top:4px; }
+  .score-box{
+    font-family:'Clear Gothic','Gill Sans','Gill Sans MT','Century Gothic',sans-serif;
+    font-size:13.5px; padding:10px 14px; background:var(--accent-soft);
+    border:1px solid var(--rule); border-radius:6px; margin:14px 0; display:inline-block;
+  }
+  .rate-cell{ display:flex; flex-direction:column; align-items:center; gap:4px; }
   footer{
     margin-top:40px; padding-top:14px; border-top:1px solid var(--rule);
     font-family:'Clear Gothic','Gill Sans','Gill Sans MT','Century Gothic',sans-serif;
@@ -192,10 +206,10 @@
     </tr>
     <tr>
       <td class="rt-label">volume of gas / cm&sup3;</td>
-      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" data-exp="exp2" data-t="0" placeholder=""><span class="vol-hint" id="vol-hint-exp2-0"></span></td>
-      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" data-exp="exp2" data-t="10" placeholder=""><span class="vol-hint" id="vol-hint-exp2-10"></span></td>
-      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" data-exp="exp2" data-t="20" placeholder=""><span class="vol-hint" id="vol-hint-exp2-20"></span></td>
-      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" data-exp="exp2" data-t="30" placeholder=""><span class="vol-hint" id="vol-hint-exp2-30"></span></td>
+      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" id="in-vol-exp2-0" data-exp="exp2" data-t="0" placeholder=""><span class="vol-hint" id="vol-hint-exp2-0"></span><div class="mk-row"><button class="mk-btn" data-mk="vol-exp2-0">Check</button><span class="mk-feedback" id="mk-fb-vol-exp2-0"></span></div></td>
+      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" id="in-vol-exp2-10" data-exp="exp2" data-t="10" placeholder=""><span class="vol-hint" id="vol-hint-exp2-10"></span><div class="mk-row"><button class="mk-btn" data-mk="vol-exp2-10">Check</button><span class="mk-feedback" id="mk-fb-vol-exp2-10"></span></div></td>
+      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" id="in-vol-exp2-20" data-exp="exp2" data-t="20" placeholder=""><span class="vol-hint" id="vol-hint-exp2-20"></span><div class="mk-row"><button class="mk-btn" data-mk="vol-exp2-20">Check</button><span class="mk-feedback" id="mk-fb-vol-exp2-20"></span></div></td>
+      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" id="in-vol-exp2-30" data-exp="exp2" data-t="30" placeholder=""><span class="vol-hint" id="vol-hint-exp2-30"></span><div class="mk-row"><button class="mk-btn" data-mk="vol-exp2-30">Check</button><span class="mk-feedback" id="mk-fb-vol-exp2-30"></span></div></td>
     </tr>
   </table>
   <div class="tool-frame-wrap">
@@ -217,10 +231,10 @@
     </tr>
     <tr>
       <td class="rt-label">volume of gas / cm&sup3;</td>
-      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" data-exp="exp3" data-t="0" placeholder=""><span class="vol-hint" id="vol-hint-exp3-0"></span></td>
-      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" data-exp="exp3" data-t="10" placeholder=""><span class="vol-hint" id="vol-hint-exp3-10"></span></td>
-      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" data-exp="exp3" data-t="20" placeholder=""><span class="vol-hint" id="vol-hint-exp3-20"></span></td>
-      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" data-exp="exp3" data-t="30" placeholder=""><span class="vol-hint" id="vol-hint-exp3-30"></span></td>
+      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" id="in-vol-exp3-0" data-exp="exp3" data-t="0" placeholder=""><span class="vol-hint" id="vol-hint-exp3-0"></span><div class="mk-row"><button class="mk-btn" data-mk="vol-exp3-0">Check</button><span class="mk-feedback" id="mk-fb-vol-exp3-0"></span></div></td>
+      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" id="in-vol-exp3-10" data-exp="exp3" data-t="10" placeholder=""><span class="vol-hint" id="vol-hint-exp3-10"></span><div class="mk-row"><button class="mk-btn" data-mk="vol-exp3-10">Check</button><span class="mk-feedback" id="mk-fb-vol-exp3-10"></span></div></td>
+      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" id="in-vol-exp3-20" data-exp="exp3" data-t="20" placeholder=""><span class="vol-hint" id="vol-hint-exp3-20"></span><div class="mk-row"><button class="mk-btn" data-mk="vol-exp3-20">Check</button><span class="mk-feedback" id="mk-fb-vol-exp3-20"></span></div></td>
+      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" id="in-vol-exp3-30" data-exp="exp3" data-t="30" placeholder=""><span class="vol-hint" id="vol-hint-exp3-30"></span><div class="mk-row"><button class="mk-btn" data-mk="vol-exp3-30">Check</button><span class="mk-feedback" id="mk-fb-vol-exp3-30"></span></div></td>
     </tr>
   </table>
   <div class="tool-frame-wrap">
@@ -242,10 +256,10 @@
     </tr>
     <tr>
       <td class="rt-label">volume of gas / cm&sup3;</td>
-      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" data-exp="exp4" data-t="0" placeholder=""><span class="vol-hint" id="vol-hint-exp4-0"></span></td>
-      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" data-exp="exp4" data-t="10" placeholder=""><span class="vol-hint" id="vol-hint-exp4-10"></span></td>
-      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" data-exp="exp4" data-t="20" placeholder=""><span class="vol-hint" id="vol-hint-exp4-20"></span></td>
-      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" data-exp="exp4" data-t="30" placeholder=""><span class="vol-hint" id="vol-hint-exp4-30"></span></td>
+      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" id="in-vol-exp4-0" data-exp="exp4" data-t="0" placeholder=""><span class="vol-hint" id="vol-hint-exp4-0"></span><div class="mk-row"><button class="mk-btn" data-mk="vol-exp4-0">Check</button><span class="mk-feedback" id="mk-fb-vol-exp4-0"></span></div></td>
+      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" id="in-vol-exp4-10" data-exp="exp4" data-t="10" placeholder=""><span class="vol-hint" id="vol-hint-exp4-10"></span><div class="mk-row"><button class="mk-btn" data-mk="vol-exp4-10">Check</button><span class="mk-feedback" id="mk-fb-vol-exp4-10"></span></div></td>
+      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" id="in-vol-exp4-20" data-exp="exp4" data-t="20" placeholder=""><span class="vol-hint" id="vol-hint-exp4-20"></span><div class="mk-row"><button class="mk-btn" data-mk="vol-exp4-20">Check</button><span class="mk-feedback" id="mk-fb-vol-exp4-20"></span></div></td>
+      <td class="rt-vol"><input type="number" step="any" class="write-in vol-in" id="in-vol-exp4-30" data-exp="exp4" data-t="30" placeholder=""><span class="vol-hint" id="vol-hint-exp4-30"></span><div class="mk-row"><button class="mk-btn" data-mk="vol-exp4-30">Check</button><span class="mk-feedback" id="mk-fb-vol-exp4-30"></span></div></td>
     </tr>
   </table>
   <div class="tool-frame-wrap">
@@ -271,32 +285,32 @@
         <tr><th>Experiment</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
         <tr>
           <th>Rate of reaction / cm&sup3;&nbsp;s<sup>&minus;1</sup></th>
-          <td><input type="number" step="any" class="write-in rate-in" id="rate-exp1" disabled></td>
-          <td><input type="number" step="any" class="write-in rate-in" id="rate-exp2" disabled></td>
-          <td><input type="number" step="any" class="write-in rate-in" id="rate-exp3" disabled></td>
-          <td><input type="number" step="any" class="write-in rate-in" id="rate-exp4" disabled></td>
+          <td><div class="rate-cell"><input type="number" step="any" class="write-in rate-in" id="rate-exp1" disabled><div class="mk-row"><button class="mk-btn" data-mk="rate-exp1" disabled>Check</button></div><span class="mk-feedback" id="mk-fb-rate-exp1"></span></div></td>
+          <td><div class="rate-cell"><input type="number" step="any" class="write-in rate-in" id="rate-exp2" disabled><div class="mk-row"><button class="mk-btn" data-mk="rate-exp2" disabled>Check</button></div><span class="mk-feedback" id="mk-fb-rate-exp2"></span></div></td>
+          <td><div class="rate-cell"><input type="number" step="any" class="write-in rate-in" id="rate-exp3" disabled><div class="mk-row"><button class="mk-btn" data-mk="rate-exp3" disabled>Check</button></div><span class="mk-feedback" id="mk-fb-rate-exp3"></span></div></td>
+          <td><div class="rate-cell"><input type="number" step="any" class="write-in rate-in" id="rate-exp4" disabled><div class="mk-row"><button class="mk-btn" data-mk="rate-exp4" disabled>Check</button></div><span class="mk-feedback" id="mk-fb-rate-exp4"></span></div></td>
         </tr>
       </table>
     </div>
     <div class="q-block">
       <p class="q-label">(b)(i)&nbsp; Using the rates you have just measured, which Experiment has the fastest rate of reaction? Give the Experiment number and its rate.</p>
-      <input type="text" class="write-in" id="ans-bi" disabled>
+      <input type="text" class="write-in" id="ans-bi" disabled><div class="mk-row"><button class="mk-btn" data-mk="ans-bi" disabled>Check</button><span class="mk-feedback" id="mk-fb-ans-bi"></span></div>
     </div>
     <div class="q-block">
       <p class="q-label">(b)(ii)&nbsp; Explain, in terms of particles, why this Experiment has the fastest rate.</p>
-      <textarea class="write-in" id="ans-bii" disabled></textarea>
+      <textarea class="write-in" id="ans-bii" disabled></textarea><div class="mk-row"><button class="mk-btn" data-mk="ans-bii" disabled>Check</button><span class="mk-feedback" id="mk-fb-ans-bii"></span></div>
     </div>
     <div class="q-block">
       <p class="q-label">(c)(i)&nbsp; State two sources of error in the Experiments.</p>
-      <textarea class="write-in" id="ans-ci" disabled></textarea>
+      <textarea class="write-in" id="ans-ci" disabled></textarea><div class="mk-row"><button class="mk-btn" data-mk="ans-ci" disabled>Check</button><span class="mk-feedback" id="mk-fb-ans-ci"></span></div>
     </div>
     <div class="q-block">
       <p class="q-label">(c)(ii)&nbsp; Suggest two improvements to reduce the sources of error in the Experiments.</p>
-      <textarea class="write-in" id="ans-cii" disabled></textarea>
+      <textarea class="write-in" id="ans-cii" disabled></textarea><div class="mk-row"><button class="mk-btn" data-mk="ans-cii" disabled>Check</button><span class="mk-feedback" id="mk-fb-ans-cii"></span></div>
     </div>
     <div class="q-block">
       <p class="q-label">(d)&nbsp; State a practical method you could use to prove that manganese(IV) oxide was a catalyst in Experiment 1.</p>
-      <textarea class="write-in" id="ans-d" disabled></textarea>
+      <textarea class="write-in" id="ans-d" disabled></textarea><div class="mk-row"><button class="mk-btn" data-mk="ans-d" disabled>Check</button><span class="mk-feedback" id="mk-fb-ans-d"></span></div>
     </div>
   </div>
 
@@ -317,40 +331,20 @@
   <h2>One step further</h2>
   <div class="indent">
     <p>If Experiment 1 were repeated at a higher temperature, with everything else kept the same, how would you expect the graph to change? Explain your answer using collision theory.</p>
-    <textarea class="write-in" id="ans-extend"></textarea>
+    <textarea class="write-in" id="ans-extend"></textarea><div class="mk-row"><button class="mk-btn" data-mk="ans-extend">Check</button><span class="mk-feedback" id="mk-fb-ans-extend"></span></div>
   </div>
 
   <div class="indent">
     <p>When you have finished, use <b>Save as a .pdf file</b> below and upload the completed worksheet to Canvas.</p>
   </div>
 
+  <div class="score-box no-print" id="score-box">Score: 0 / 22 correct</div>
+
   <div class="btn-row no-print">
     <button class="btn" id="btn-save">Save progress</button>
     <button class="btn" id="btn-load">Retrieve progress</button>
     <button class="btn primary" id="btn-pdf">Save as a .pdf file</button>
-    <button class="btn" id="btn-reveal" disabled>Show model answers</button>
     <span class="status" id="save-status"></span>
-  </div>
-
-  <div class="model-answers" id="model-answers">
-    <h3>Model answers (for checking your own work)</h3>
-    <p>Correct readings from the measuring cylinder diagrams:</p>
-    <table class="model-table">
-      <tr><th>Time / s</th><td>0</td><td>10</td><td>20</td><td>30</td></tr>
-      <tr><th>Experiment 2, volume / cm&sup3;</th><td>0</td><td>16</td><td>31</td><td>39</td></tr>
-      <tr><th>Experiment 3, volume / cm&sup3;</th><td>0</td><td>9</td><td>17</td><td>21</td></tr>
-      <tr><th>Experiment 4, volume / cm&sup3;</th><td>0</td><td>6</td><td>11</td><td>14</td></tr>
-    </table>
-    <p>Approximate initial rates (the tangent at time = 0 on each graph) &mdash; your own figures will not match these exactly, since they depend on exactly how you drew the tangent, but the order should be the same:</p>
-    <table class="model-table">
-      <tr><th>Experiment</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
-      <tr><th>Rate / cm&sup3;&nbsp;s<sup>&minus;1</sup> (approx.)</th><td>2.5&ndash;3</td><td>2&ndash;2.5</td><td>1&ndash;1.5</td><td>0.5&ndash;1</td></tr>
-    </table>
-    <p><b>(b)(i)</b> Experiment 1 has the fastest rate &mdash; its tangent at time = 0 is the steepest, and it produces the most gas in the shortest time.</p>
-    <p><b>(b)(ii)</b> Experiment 1 uses the most concentrated hydrogen peroxide solution, so it has the most hydrogen peroxide particles packed into the same volume. This means more frequent collisions between particles, and so a faster rate of reaction.</p>
-    <p><b>(c)(i)</b> Any two sources of error, for example: the exact amount (mass) of catalyst added with a spatula is not precisely controlled; there may be a delay between starting the timer and sealing the flask, affecting the timing; the volumes of liquid measured out with a measuring cylinder are not perfectly precise.</p>
-    <p><b>(c)(ii)</b> Any two improvements, for example: weigh out the manganese(IV) oxide on a balance instead of using a spatula measure; use a more precise piece of glassware (such as a burette or pipette) to measure out the volumes of liquid; use a gas sensor and data logger to record the volume of gas automatically and continuously.</p>
-    <p><b>(d)</b> Filter the mixture at the end of Experiment 1 to recover the manganese(IV) oxide, then dry and weigh it &mdash; if it is a catalyst, its mass will be unchanged from the mass used at the start.</p>
   </div>
 
   <footer>Science Department &middot; Refined with AI</footer>
@@ -8214,11 +8208,164 @@
   var status = document.getElementById('save-status');
   function flash(msg){ status.textContent = msg; setTimeout(function(){ status.textContent=''; }, 3000); }
 
+  /* ---------- self-marking ---------- */
+  // every field a Check button was added to, with how to mark it. Numeric fields compare the
+  // student's figure against the true value within a tolerance; range fields (the tangent-measured
+  // rates) accept anything inside the quoted range, with a little extra margin either side since a
+  // hand-drawn tangent is never perfectly exact; keyword fields look for the key ideas in the model
+  // answer rather than exact wording, so a student can use their own phrasing.
+  var MARK_SPEC = {
+    'vol-exp2-0': {type:'numeric', value:0, tol:1},
+    'vol-exp2-10': {type:'numeric', value:16, tol:1},
+    'vol-exp2-20': {type:'numeric', value:31, tol:1},
+    'vol-exp2-30': {type:'numeric', value:39, tol:1},
+    'vol-exp3-0': {type:'numeric', value:0, tol:1},
+    'vol-exp3-10': {type:'numeric', value:9, tol:1},
+    'vol-exp3-20': {type:'numeric', value:17, tol:1},
+    'vol-exp3-30': {type:'numeric', value:21, tol:1},
+    'vol-exp4-0': {type:'numeric', value:0, tol:1},
+    'vol-exp4-10': {type:'numeric', value:6, tol:1},
+    'vol-exp4-20': {type:'numeric', value:11, tol:1},
+    'vol-exp4-30': {type:'numeric', value:14, tol:1},
+    'rate-exp1': {type:'range', min:2.5, max:3, margin:0.3, answerText:'2.5–3 cm³ s⁻¹'},
+    'rate-exp2': {type:'range', min:2, max:2.5, margin:0.3, answerText:'2–2.5 cm³ s⁻¹'},
+    'rate-exp3': {type:'range', min:1, max:1.5, margin:0.3, answerText:'1–1.5 cm³ s⁻¹'},
+    'rate-exp4': {type:'range', min:0.5, max:1, margin:0.3, answerText:'0.5–1 cm³ s⁻¹'},
+    'ans-bi': {
+      type:'keyword', minGroups:2,
+      groups:[
+        {kws:['experiment 1','exp 1','exp1','exp. 1'], hint:'say which Experiment number had the fastest rate'},
+        {kws:['fast','quick','short','greatest','highest'], hint:'say how its rate compares with the others (fastest, quickest, or greatest)'}
+      ],
+      answerText:'Experiment 1 has the fastest rate — its tangent at time = 0 is the steepest, and it produces the most gas in the shortest time.'
+    },
+    'ans-bii': {
+      type:'keyword', minGroups:2,
+      groups:[
+        {kws:['concentrat'], hint:'mention concentration — Experiment 1 uses the most concentrated hydrogen peroxide'},
+        {kws:['particle','collis','frequent'], hint:'explain what the higher concentration does to the particles — think about how often they collide'}
+      ],
+      answerText:'Experiment 1 uses the most concentrated hydrogen peroxide solution, so it has the most hydrogen peroxide particles packed into the same volume. This means more frequent collisions between particles, and so a faster rate of reaction.'
+    },
+    'ans-ci': {
+      type:'anyCount', minMatches:2,
+      kws:['spatula','mass of catalyst','amount of catalyst','delay','timing','reaction time','measuring cylinder','volume','precis','parallax','human error','read the'],
+      hint:'name two separate sources of error — think about the catalyst measurement, the timing, and the volumes measured out',
+      answerText:'Any two sources of error, for example: the exact amount (mass) of catalyst added with a spatula is not precisely controlled; there may be a delay between starting the timer and sealing the flask, affecting the timing; the volumes of liquid measured out with a measuring cylinder are not perfectly precise.'
+    },
+    'ans-cii': {
+      type:'anyCount', minMatches:2,
+      kws:['balance','burette','pipette','gas sensor','data logger','gas syringe','more precise'],
+      hint:'suggest two separate improvements — think about weighing the catalyst, measuring volumes more precisely, or logging the gas automatically',
+      answerText:'Any two improvements, for example: weigh out the manganese(IV) oxide on a balance instead of using a spatula measure; use a more precise piece of glassware (such as a burette or pipette) to measure out the volumes of liquid; use a gas sensor and data logger to record the volume of gas automatically and continuously.'
+    },
+    'ans-d': {
+      type:'keyword', minGroups:2,
+      groups:[
+        {kws:['filter'], hint:'say how you would separate the manganese(IV) oxide from the mixture at the end'},
+        {kws:['dry','weigh','mass'], hint:'say what you would then do to it, and what you would be checking for'}
+      ],
+      answerText:'Filter the mixture at the end of Experiment 1 to recover the manganese(IV) oxide, then dry and weigh it — if it is a catalyst, its mass will be unchanged from the mass used at the start.'
+    },
+    'ans-extend': {
+      type:'keyword', minGroups:2,
+      groups:[
+        {kws:['fast','steep','short','more gas','quicker'], hint:'say how the graph itself would change — would the curve rise faster or slower?'},
+        {kws:['energy','collis','frequent','activation'], hint:'explain why, in terms of the particles — think about their energy and how often they collide'}
+      ],
+      answerText:'The graph would rise more steeply — the reaction would be faster throughout. At a higher temperature, the particles have more kinetic energy, so they collide more frequently and a greater proportion of collisions have enough energy to react, so gas is produced more quickly.'
+    }
+  };
+  var MARK_IDS = Object.keys(MARK_SPEC);
+  var markState = {}; // id -> {attempts:0, correct:false, revealed:false}
+  MARK_IDS.forEach(function(id){ markState[id] = {attempts:0, correct:false, revealed:false}; });
+
+  function markFieldInput(id){
+    if(id.indexOf('vol-') === 0) return document.getElementById('in-' + id);
+    return document.getElementById(id);
+  }
+  function markFieldValue(id){
+    var el = markFieldInput(id);
+    return el ? el.value : '';
+  }
+  function checkOneField(id){
+    var spec = MARK_SPEC[id];
+    var raw = markFieldValue(id).trim();
+    var st = markState[id];
+    var fb = document.getElementById('mk-fb-' + id);
+    if(raw === ''){
+      fb.textContent = 'Type an answer first.';
+      fb.className = 'mk-feedback';
+      return;
+    }
+    var ok = false, hint = '';
+    if(spec.type === 'numeric'){
+      var n = parseFloat(raw);
+      ok = isFinite(n) && Math.abs(n - spec.value) <= spec.tol;
+      hint = 'Hint: look at the measuring cylinder scale again — check you have read the right line.';
+    } else if(spec.type === 'range'){
+      var n2 = parseFloat(raw);
+      ok = isFinite(n2) && n2 >= (spec.min - spec.margin) && n2 <= (spec.max + spec.margin);
+      hint = 'Hint: re-draw the tangent at time = 0 and read the gradient underneath again.';
+    } else if(spec.type === 'keyword'){
+      var text = raw.toLowerCase();
+      var satisfied = 0, firstMissing = '';
+      spec.groups.forEach(function(g){
+        var hit = g.kws.some(function(kw){ return text.indexOf(kw) !== -1; });
+        if(hit) satisfied++; else if(!firstMissing) firstMissing = g.hint;
+      });
+      ok = satisfied >= spec.minGroups;
+      hint = 'Hint: ' + (firstMissing || 'try covering a bit more of the key idea') + '.';
+    } else if(spec.type === 'anyCount'){
+      var text2 = raw.toLowerCase();
+      var matched = spec.kws.filter(function(kw){ return text2.indexOf(kw) !== -1; }).length;
+      ok = matched >= spec.minMatches;
+      hint = 'Hint: ' + spec.hint + '.';
+    }
+    st.correct = ok;
+    if(!ok) st.attempts++;
+    fb.className = 'mk-feedback ' + (ok ? 'mk-correct' : 'mk-incorrect');
+    fb.textContent = ok ? '✓ Correct.' : hint;
+    var revealId = 'mk-reveal-' + id;
+    var existingReveal = document.getElementById(revealId);
+    if(!ok && st.attempts >= 3 && !existingReveal){
+      var btn = document.createElement('button');
+      btn.className = 'mk-reveal-btn';
+      btn.id = revealId;
+      btn.textContent = 'Show the answer';
+      btn.addEventListener('click', function(){
+        st.revealed = true;
+        var ansEl = document.createElement('div');
+        ansEl.className = 'mk-answer-reveal';
+        ansEl.textContent = spec.answerText != null ? spec.answerText : (spec.value != null ? spec.value : '');
+        btn.parentNode.insertBefore(ansEl, btn.nextSibling);
+        btn.disabled = true;
+        updateScore();
+      });
+      fb.parentNode.appendChild(btn);
+    }
+    if(ok && existingReveal) existingReveal.remove();
+    updateScore();
+  }
+  function updateScore(){
+    var correct = 0;
+    MARK_IDS.forEach(function(id){ if(markState[id].correct) correct++; });
+    document.getElementById('score-box').textContent = 'Score: ' + correct + ' / ' + MARK_IDS.length + ' correct';
+  }
+  document.querySelectorAll('.mk-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ checkOneField(btn.getAttribute('data-mk')); });
+  });
+
   var gateBox = document.getElementById('graph-gate');
   var gateStatus = document.getElementById('gate-status');
   var confirmBtn = document.getElementById('btn-confirm-graph');
+  var GATED_MK_IDS = ['rate-exp1','rate-exp2','rate-exp3','rate-exp4','ans-bi','ans-bii','ans-ci','ans-cii','ans-d'];
   function setGraphConfirmed(confirmed){
     FIELD_IDS.slice(0,9).forEach(function(id){ document.getElementById(id).disabled = !confirmed; });
+    GATED_MK_IDS.forEach(function(id){
+      var btn = document.querySelector('.mk-btn[data-mk="' + id + '"]');
+      if(btn) btn.disabled = !confirmed;
+    });
     gateBox.classList.toggle('confirmed', confirmed);
     confirmBtn.textContent = confirmed ? '✓ Graphs uploaded' : 'Confirm uploaded graphs';
     gateStatus.textContent = confirmed
@@ -8227,10 +8374,41 @@
   }
   confirmBtn.addEventListener('click', function(){ setGraphConfirmed(true); });
 
+  // self-marking state travels in the same save blob as the rest of the page: each field's typed
+  // value, whether it is currently marked correct, how many wrong attempts it has had, and whether
+  // its answer has been revealed — so retrieving progress puts the tick marks and hints back too,
+  // not just the text.
+  function restoreMarkUI(id){
+    var st = markState[id];
+    var fb = document.getElementById('mk-fb-' + id);
+    if(!fb) return;
+    if(st.revealed){
+      var spec = MARK_SPEC[id];
+      fb.className = 'mk-feedback ' + (st.correct ? 'mk-correct' : 'mk-incorrect');
+      fb.textContent = st.correct ? '✓ Correct.' : 'Answer revealed below.';
+      var btn = document.createElement('button');
+      btn.className = 'mk-reveal-btn'; btn.id = 'mk-reveal-' + id;
+      btn.textContent = 'Show the answer'; btn.disabled = true;
+      fb.parentNode.appendChild(btn);
+      var ansEl = document.createElement('div');
+      ansEl.className = 'mk-answer-reveal';
+      ansEl.textContent = spec.answerText != null ? spec.answerText : '';
+      btn.parentNode.insertBefore(ansEl, btn.nextSibling);
+    } else if(st.attempts > 0 || st.correct){
+      fb.className = 'mk-feedback ' + (st.correct ? 'mk-correct' : 'mk-incorrect');
+      fb.textContent = st.correct ? '✓ Correct.' : 'Check your answer again when you are ready.';
+    }
+  }
+
   document.getElementById('btn-save').addEventListener('click', function(){
     try{
       var data = {};
       FIELD_IDS.forEach(function(id){ data[id] = document.getElementById(id).value; });
+      MARK_IDS.forEach(function(id){
+        var el = markFieldInput(id);
+        if(el) data['val-' + id] = el.value;
+        data['mk-' + id] = markState[id];
+      });
       data.graphConfirmed = gateBox.classList.contains('confirmed');
       localStorage.setItem(KEY, JSON.stringify(data));
       flash('Saved.');
@@ -8243,6 +8421,22 @@
       var data = JSON.parse(raw);
       FIELD_IDS.forEach(function(id){ if(data[id]!=null) document.getElementById(id).value = data[id]; });
       if(data.graphConfirmed) setGraphConfirmed(true);
+      MARK_IDS.forEach(function(id){
+        var el = markFieldInput(id);
+        if(el && data['val-' + id] != null){
+          el.value = data['val-' + id];
+          // vol-in fields also need their own live hint/tool-sync re-run, as if typed in now
+          if(id.indexOf('vol-') === 0){
+            var parts = id.split('-'); // ['vol','expN','t']
+            var expKey = parts[1], t = parseInt(parts[2], 10);
+            checkVolumeReading(expKey, t, el.value.trim());
+            syncVolumeToTool(expKey, t, el.value);
+          }
+        }
+        if(data['mk-' + id] != null) markState[id] = data['mk-' + id];
+        restoreMarkUI(id);
+      });
+      updateScore();
       flash('Retrieved.');
     }catch(e){ flash('Could not retrieve saved progress.'); }
   });
@@ -8254,14 +8448,9 @@
     }catch(e){}
   })();
   document.getElementById('btn-pdf').addEventListener('click', function(){
-    document.getElementById('btn-reveal').disabled = false;
     window.print();
   });
-  document.getElementById('btn-reveal').addEventListener('click', function(){
-    var box = document.getElementById('model-answers');
-    var shown = box.classList.toggle('shown');
-    this.textContent = shown ? 'Hide model answers' : 'Show model answers';
-  });
+  updateScore();
 })();
 </script>
 
