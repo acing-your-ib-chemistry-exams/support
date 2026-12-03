@@ -368,6 +368,9 @@
     box-sizing:border-box;color:var(--ink);
   }
   .name-input:focus{outline:2px solid var(--accent);outline-offset:1px;}
+  .name-note{font-size:13px;line-height:1.5;color:var(--ink);background:#f3f0ff;border:2px dashed var(--accent);border-radius:10px 14px 9px 15px / 13px 9px 14px 10px;padding:8px 12px;text-align:left;}
+  .name-error{margin-top:8px;font-size:13px;line-height:1.45;font-weight:700;color:#b02a2a;text-align:left;}
+  .name-error[hidden]{display:none;}
   .cert-reflection{
     text-align:left;margin-top:16px;
   }
@@ -632,8 +635,10 @@
     too, and you carry straight on until the whole 118-element table is complete. The Full Monty!</p>
     <p>When Part 1 is done, you'll write your reflection on the key ideas and calculations of your test on rates of reaction and first-order kinetics, and get a personal certificate that carries it.</p>
     <p>That test was set at IB Higher Level standard, well above what is normally expected in Grade 10: half-lives, rate constants and Maxwell–Boltzmann curves are met in IB Higher Level Chemistry. Judge yourself against that standard.</p>
-    <label class="name-label" for="studentNameInput">Your name (for your certificate):</label>
+    <p class="name-note">Mr W has hand-crafted this html file with care, and your data does not leave your laptop (you can check this by turning off your WiFi while doing the reflection). There is no data sent anywhere. Please write your full name as you would wish it to appear on your ISST certificates.</p>
+    <label class="name-label" for="studentNameInput">Your full name (for your certificate):</label>
     <input type="text" id="studentNameInput" class="name-input" placeholder="e.g. Alex Müller" autocomplete="name">
+    <div class="name-error" id="nameError" role="alert" hidden>Please write your full name as you would wish it to appear on your certificate.</div>
     <button id="startBtn">Start Game</button>
   </div>
 </div>
@@ -1739,8 +1744,8 @@
 
   // stage is 'phase1' (checkpoint certificate, Part 2 not yet attempted) or
   // 'phase2' (updated certificate, after finishing the whole table).
-  // Pages: 1 certificate, 2 written reflection, 3 elements to keep practising
-  // and the self-check, then (Part 2 only, if written) the follow-up reflection.
+  // Pages: 1 certificate, 2 elements to keep practising and the self-check,
+  // 3 written reflection, then (Part 2 only, if written) the follow-up reflection.
   function generateCertificate(stage){
     if(!window.jspdf){
       alert('The certificate tool did not load — check your internet connection and try again.');
@@ -1914,41 +1919,7 @@
     doc.text('Date', 253, sy+4.5);
     drawFooter();
 
-    // ================= PAGE 2: my written reflection =================
-    doc.addPage();
-    drawFrame();
-    pageHeading('My reflection on rates of reaction and first-order kinetics');
-    const rcolW = 118, rcolX = [24, 24+rcolW+13], rowY = [42, 118];
-    REFL_PROMPTS.filter(function(p){ return p.page === 2; }).forEach(function(p, i){
-      const x = rcolX[i % 2];
-      let yy = rowY[Math.floor(i / 2)];
-      doc.setFont('helvetica','bold');
-      doc.setFontSize(10.5);
-      doc.setTextColor(30,60,110);
-      doc.text(p.head.replace(/\u0394/g, 'delta '), x, yy);
-      doc.setDrawColor(154,97,0);
-      doc.setLineWidth(0.3);
-      doc.line(x, yy+1.8, x+rcolW, yy+1.8);
-      yy += 6.5;
-      doc.setFont('helvetica','italic');
-      doc.setFontSize(8);
-      doc.setTextColor(120,120,120);
-      doc.splitTextToSize(p.q.replace(/Δ/g, 'delta '), rcolW).forEach(function(line){ doc.text(line, x, yy); yy += 3.5; });
-      yy += 2.5;
-      doc.setFont('helvetica','normal');
-      doc.setFontSize(9.5);
-      doc.setTextColor(40,40,40);
-      let ls = doc.splitTextToSize(refl[p.id] || '', rcolW);
-      const maxLines = Math.floor((rowY[Math.floor(i / 2)] + 70 - yy) / 4.1);
-      if(ls.length > maxLines){
-        ls = ls.slice(0, maxLines);
-        ls[maxLines-1] = ls[maxLines-1].replace(/\s*$/, '') + '…';
-      }
-      ls.forEach(function(line, k){ doc.text(line, x, yy + k*4.1); });
-    });
-    drawFooter();
-
-    // ================= PAGE 3: elements to keep practising + self-check =================
+    // ================= PAGE 2: elements to keep practising + self-check =================
     doc.addPage();
     drawFrame();
     pageHeading('Elements to keep practising, and key skills self-check');
@@ -2040,6 +2011,40 @@
       ty += 2;
       l2.forEach(function(line){ doc.text(line, bx+4, ty); ty += 4; });
     })();
+    drawFooter();
+
+    // ================= PAGE 3: my written reflection =================
+    doc.addPage();
+    drawFrame();
+    pageHeading('My reflection on rates of reaction and first-order kinetics');
+    const rcolW = 118, rcolX = [24, 24+rcolW+13], rowY = [42, 118];
+    REFL_PROMPTS.filter(function(p){ return p.page === 2; }).forEach(function(p, i){
+      const x = rcolX[i % 2];
+      let yy = rowY[Math.floor(i / 2)];
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(10.5);
+      doc.setTextColor(30,60,110);
+      doc.text(p.head.replace(/\u0394/g, 'delta '), x, yy);
+      doc.setDrawColor(154,97,0);
+      doc.setLineWidth(0.3);
+      doc.line(x, yy+1.8, x+rcolW, yy+1.8);
+      yy += 6.5;
+      doc.setFont('helvetica','italic');
+      doc.setFontSize(8);
+      doc.setTextColor(120,120,120);
+      doc.splitTextToSize(p.q.replace(/Δ/g, 'delta '), rcolW).forEach(function(line){ doc.text(line, x, yy); yy += 3.5; });
+      yy += 2.5;
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(9.5);
+      doc.setTextColor(40,40,40);
+      let ls = doc.splitTextToSize(refl[p.id] || '', rcolW);
+      const maxLines = Math.floor((rowY[Math.floor(i / 2)] + 70 - yy) / 4.1);
+      if(ls.length > maxLines){
+        ls = ls.slice(0, maxLines);
+        ls[maxLines-1] = ls[maxLines-1].replace(/\s*$/, '') + '…';
+      }
+      ls.forEach(function(line, k){ doc.text(line, x, yy + k*4.1); });
+    });
     drawFooter();
 
     // The follow-up reflection (Part 2 only) gets a page of its own.
@@ -2134,7 +2139,26 @@
     }
   }
 
-  document.getElementById('startBtn').addEventListener('click', startGame);
+  // A name is required (at least two characters, so initials such as JKW are fine),
+  // and the words "chemistry" and "student" are not allowed. A hyphen belongs to the
+  // name, so a hyphenated name containing either word is not blocked.
+  function nameIsValid(v){
+    const t = (v || '').trim();
+    if(t.length < 2) return false;
+    return !/(^|[^a-z\u00C0-\u024F-])(chemistry|student)([^a-z\u00C0-\u024F-]|$)/i.test(t);
+  }
+  const nameErrorEl = document.getElementById('nameError');
+  function tryStart(){
+    if(!nameIsValid(studentNameInput && studentNameInput.value)){
+      if(nameErrorEl) nameErrorEl.hidden = false;
+      if(studentNameInput) studentNameInput.focus();
+      return;
+    }
+    if(nameErrorEl) nameErrorEl.hidden = true;
+    startGame();
+  }
+  document.getElementById('startBtn').addEventListener('click', tryStart);
+  if(studentNameInput) studentNameInput.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); tryStart(); } });
   document.getElementById('restartBtn').addEventListener('click', startGame);
   if(certBtnPhase1) certBtnPhase1.addEventListener('click', function(){ generateCertificate('phase1'); });
   if(certBtn) certBtn.addEventListener('click', function(){ generateCertificate('phase2'); });
