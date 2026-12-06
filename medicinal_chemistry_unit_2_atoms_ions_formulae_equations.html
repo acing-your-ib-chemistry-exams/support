@@ -28,8 +28,8 @@ ul{margin:4px 0 6px;padding:0;list-style:none}
 ul > li{position:relative;padding-left:19px;margin-bottom:7px}
 ul > li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
 ul ul > li::before{border-radius:0;height:2px;top:.75em}
-.outline{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.outline h4{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.eqnline{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+h4.oh,.outline h4{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
 .eq{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .35em;line-height:1.3}
 .frac .num{border-bottom:1.5px solid currentColor;padding:0 .45em .12em}
@@ -49,6 +49,13 @@ table.tbl tr:last-child td{border-bottom:0}
 table.tbl th:last-child,table.tbl td:last-child{border-right:0}
 table.tbl th{background:var(--wash-accent);color:var(--accent);font-size:11px;letter-spacing:.06em;font-weight:700}
 table.tbl th.rl{text-align:left}
+.ibwrap{display:inline-flex;gap:4px;margin-right:7px;vertical-align:middle}
+.ib-b{display:inline-block;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e7b34;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ib-b.hl{background:#b3261e}
+.ib-legend{margin-bottom:12px;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+table.syl td{text-align:left}
+table.syl td:nth-child(3){white-space:nowrap;text-align:center}
+table.syl th:first-child,table.syl th:nth-child(2){text-align:left}
 table.vt td{min-width:70px;height:28px}
 .cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:7px 0 0}
 .tickq{border:1px solid var(--accent);border-radius:7px;background:var(--wash-accent);padding:6px 11px;margin:8px 0;font-size:13px}
@@ -62,7 +69,9 @@ figcaption{font-style:italic;font-size:12px;color:var(--ink-soft)}
 <h2 class="sec keep">Learning objectives</h2>
 <div class="blk thread"><p><b>By the end of this unit you should be able to:</b></p><ul><li>use atomic number and mass number to find the numbers of protons, neutrons and electrons in an atom or an ion;</li><li>write the formula of an ionic compound from the charges on its ions;</li><li>balance a chemical equation by changing the numbers in front of formulae and never the small numbers inside them;</li><li>add state symbols to an equation;</li><li>use the conservation of mass to find an unknown mass in a reaction.</li></ul></div>
 <h2 class="sec keep">In this unit</h2>
-<div class="blk outline"><div><h4>Chemical ideas</h4><ul><li>Protons, neutrons, electrons; atomic number and mass number</li><li>Electron shells for the first 20 elements; groups and periods</li><li>Metals and non-metals (a short list of the common non-metals; any other element is a metal)</li><li>Ions and their charges; ionic formulae; covalent molecules</li><li>Polyatomic ions: hydroxide, carbonate, hydrogencarbonate, sulfate, nitrate</li><li>Word equations, then symbol equations; balancing; state symbols</li></ul></div><div><h4>Medicinal context</h4><ul><li>Elements in the body and in mineral supplements (calcium, iron, magnesium, zinc, potassium)</li><li>Antacid formulae as the working data set: magnesium hydroxide, aluminium hydroxide, calcium carbonate, sodium hydrogencarbonate</li><li>Reading an ingredients label</li></ul></div></div>
+<div class="blk ib-legend"><b>IB Chemistry badges.</b> <span class="ib-b">SL &middot; S1.4</span> marks an idea that belongs to the SL syllabus, which HL students also study, followed by the syllabus section. <span class="ib-b hl">HL &middot; R3.2</span> marks an idea that belongs to HL only. <b>S</b> is the Structure strand, <b>R</b> is the Reactivity strand and <b>Tool</b> is Tools for chemistry. An idea with no badge, including every medicinal example, is context that sits outside the IB syllabus (guide first assessed 2025).</div>
+<div class="blk"><h4 class="oh">Chemical ideas</h4><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL &middot; S1.2</span></span>Protons, neutrons, electrons; atomic number and mass number</li><li><span class="ibwrap"><span class="ib-b">SL &middot; S1.3</span><span class="ib-b">SL &middot; S3.1</span></span>Electron shells for the first 20 elements; groups and periods</li><li><span class="ibwrap"><span class="ib-b">SL &middot; S3.1</span></span>Metals and non-metals (a short list of the common non-metals; any other element is a metal)</li><li><span class="ibwrap"><span class="ib-b">SL &middot; S2.1</span><span class="ib-b">SL &middot; S2.2</span></span>Ions and their charges; ionic formulae; covalent molecules</li><li><span class="ibwrap"><span class="ib-b">SL &middot; S2.1</span></span>Polyatomic ions: hydroxide, carbonate, hydrogencarbonate, sulfate, nitrate</li><li><span class="ibwrap"><span class="ib-b">SL &middot; R2.1</span></span>Word equations, then symbol equations; balancing; state symbols</li></ul></div>
+<div class="blk"><h4 class="oh">Medicinal context</h4><ul class="content"><li>Elements in the body and in mineral supplements (calcium, iron, magnesium, zinc, potassium)</li><li>Antacid formulae as the working data set: magnesium hydroxide, aluminium hydroxide, calcium carbonate, sodium hydrogencarbonate</li><li>Reading an ingredients label</li></ul></div><div></div>
 <h2 class="sec keep np">Key ideas</h2>
 <div class="blk cheat"><div class="ct">Particles in an atom</div><div class="eq">number of protons = atomic number</div><div class="eq">number of neutrons = mass number &minus; atomic number</div><p>In a neutral atom the number of electrons equals the number of protons. A positive ion has lost electrons; a negative ion has gained them.</p></div>
 <div class="blk cheat"><div class="ct">Charges on common ions</div><table class="tbl"><tr><th>Positive ions</th><th>Charge</th><th>Negative ions</th><th>Charge</th></tr><tr><td>sodium Na</td><td>1+</td><td>chloride Cl</td><td>1&minus;</td></tr><tr><td>magnesium Mg</td><td>2+</td><td>oxide O</td><td>2&minus;</td></tr><tr><td>calcium Ca</td><td>2+</td><td>hydroxide ion OH</td><td>1&minus;</td></tr><tr><td>aluminium Al</td><td>3+</td><td>nitrate NO<sub>3</sub></td><td>1&minus;</td></tr><tr><td>iron(III) Fe</td><td>3+</td><td>sulfate SO<sub>4</sub></td><td>2&minus;</td></tr><tr><td>hydrogen H</td><td>1+</td><td>carbonate ion CO<sub>3</sub></td><td>2&minus;</td></tr></table></div>
