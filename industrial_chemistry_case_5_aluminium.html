@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Industrial Chemistry &mdash; Case 5 &mdash; Aluminium: Electricity as a Raw Material</title><style>
+:root{--ink:#1b1f24;--ink-soft:#4a545e;--rule:#dfe3e8;--paper:#fff;--wash:#f6f7f9;
+ --u1:#8a6d1f;--u1w:#fbf5e4;--u2:#b0412e;--u2w:#fbece8;--u3:#9a4a2a;--u3w:#fbeee8;--u4:#1f6b63;--u4w:#e6f3f1;
+ --u5:#2a5d9f;--u5w:#e8f0fa;--u6:#8a2f4d;--u6w:#fbebf0;--u7:#6d3a8c;--u7w:#f1eaf7;--u8:#3b7d3b;--u8w:#e9f4e9}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:var(--wash)}
+body{margin:0;color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:14.2px;line-height:1.52}
+.sans,.eyebrow,.kicker,.duration,.qh,.ct,h2.sec,.rh,.pf,table.tbl th,.cap{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif}
+#src{display:none}
+.page{width:210mm;height:297mm;margin:10mm auto;background:var(--paper);padding:13mm 15mm 10mm;display:flex;flex-direction:column;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 14px 44px rgba(0,0,0,.08);overflow:hidden;position:relative;border-top:6px solid var(--accent)}
+.rh{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:6px;margin-bottom:10px;border-bottom:1px solid var(--rule)}
+.rh b{color:var(--accent)}
+.pb{flex:1;min-height:0;overflow:hidden}
+.pf{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:6px}
+.pn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:12px;background:var(--wash-accent);color:var(--accent);border:1px solid var(--accent);font-weight:700}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:2px 0 14px}
+.unit-head{display:flex;gap:18px;align-items:flex-start}
+.numeral{flex:0 0 auto;min-width:64px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;background:var(--wash-accent);color:var(--accent);border:1.5px solid var(--accent);font-size:28px;font-weight:600;line-height:1}
+.unit-titles{flex:1;min-width:0}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
+h1{font-size:28px;line-height:1.16;margin:0;font-weight:600;letter-spacing:-.01em}
+.duration{display:inline-block;margin-top:9px;font-size:11.5px;color:var(--ink-soft);border:1px solid var(--rule);border-radius:999px;padding:3px 11px}
+h2.sec{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+h2.sec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:9px}
+p{margin:5px 0}
+.thread{margin:16px 0 0;padding:13px 18px;background:var(--wash-accent);border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
+ul{margin:4px 0 6px;padding:0;list-style:none}
+ul > li{position:relative;padding-left:19px;margin-bottom:7px}
+ul > li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
+ul ul > li::before{border-radius:0;height:2px;top:.75em}
+.eqnline{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+h4.oh,.outline h4{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.eq{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .35em;line-height:1.3}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .45em .12em}
+.frac .den{padding:.12em .45em 0}
+.bl{display:inline-block;min-width:52px;border-bottom:1.5px solid var(--accent);height:1.15em;vertical-align:baseline}
+.bl.s{min-width:30px}
+.bl.w{min-width:130px}
+.frac .bl{min-width:44px}
+.wl{border-bottom:1px solid var(--rule);height:26px}
+.q{margin:11px 0;padding:11px 16px 9px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:9px;background:#fff}
+.qh{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);background:var(--wash-accent);border-radius:999px;padding:2px 11px;margin-bottom:5px}
+.cheat{border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:9px;padding:9px 15px 7px;margin:10px 0;background:#fcfcfd}
+.ct{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:4px}
+table.tbl{border-collapse:separate;border-spacing:0;margin:7px 0;font-size:13px;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:4px 9px;text-align:center}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th:last-child,table.tbl td:last-child{border-right:0}
+table.tbl th{background:var(--wash-accent);color:var(--accent);font-size:11px;letter-spacing:.06em;font-weight:700}
+table.tbl th.rl{text-align:left}
+.ibwrap{display:inline-flex;gap:4px;margin-right:7px;vertical-align:middle}
+.ib-b{display:inline-block;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e7b34;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ib-b.hl{background:#b3261e}
+.ib-legend{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+.rlrow{margin:0 0 4px}
+.rlidea{margin:8px 0 4px;font-weight:600}
+.rlchips{display:flex;flex-wrap:wrap;gap:6px}
+.rlin{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px 0}.rlin a.rl{font-size:9.5px;padding:1px 7px;border-radius:5px;line-height:1.5}
+a.rl{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;text-decoration:none;color:var(--accent);background:var(--wash-accent);border:1px solid var(--accent);border-radius:6px;padding:4px 10px;line-height:1.4}
+table.syl td{text-align:left}
+table.syl td:nth-child(3){white-space:nowrap;text-align:center}
+table.syl th:first-child,table.syl th:nth-child(2){text-align:left}
+table.vt td{min-width:70px;height:28px}
+.cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:7px 0 0}
+.tickq{border:1px solid var(--accent);border-radius:7px;background:var(--wash-accent);padding:6px 11px;margin:8px 0;font-size:13px}
+.tb{display:inline-block;width:12px;height:12px;border:1.5px solid var(--accent);border-radius:3px;vertical-align:middle;background:#fff}
+.pics{display:flex;justify-content:center;gap:14px}
+figure{margin:0;text-align:center}
+figcaption{font-style:italic;font-size:12px;color:var(--ink-soft)}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;border-radius:0;page-break-after:always}}
+@page{size:A4;margin:0}
+
+.ibwrap{display:inline-flex;gap:4px;margin-right:7px;vertical-align:middle}
+.ib-b{display:inline-block;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e7b34;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ib-b.hl{background:#b3261e}
+.ib-legend{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+</style></head><body style="--accent:var(--u5);--wash-accent:var(--u5w)"><div id="src"><div class="blk"><p class="eyebrow">Science Department &middot; Industrial Chemistry</p><div class="unit-head"><div class="numeral">5</div><div class="unit-titles"><p class="kicker">Case 5 · the electric metal</p><h1>Aluminium: Electricity as a Raw Material</h1><span class="duration">Week 12 &middot; electrolysis in numbers · amphoteric oxides · energy cost</span></div></div></div>
+<div class="blk thread"><strong>The thread:</strong> Aluminium is the most abundant metal in the Earth’s crust and was once worth more than gold, because no furnace could reduce its oxide. Electrolysis solved the problem in 1886, in two laboratories on two continents in the same year, and the metal became cheap enough for aircraft, cans and cables. The cost of making it is mostly the cost of the electricity, which makes it the best case in the course for counting energy.</div>
+<h2 class="sec keep">Learning objectives</h2>
+<div class="blk thread"><p><b>By the end of this case you should be able to:</b></p><ul><li>write the half-equations for an electrolysis and predict the products at each electrode;</li><li>calculate the mass of a product from a current and a time;</li><li>explain why aluminium oxide is dissolved in cryolite and why the carbon anodes are replaced;</li><li>explain why recycling aluminium saves so much energy.</li></ul></div>
+<h2 class="sec keep">In this case</h2>
+<div class="blk keep"><h4 class="oh">The plant</h4><ul class="content"><li><b>Purifying the ore</b> — bauxite is dissolved in hot sodium hydroxide solution (CARE: CORROSIVE!), because aluminium oxide is <b>amphoteric</b> and the iron oxide impurity is not. The iron oxide is filtered off as red mud and the pure oxide recovered.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R3.2</span></span><b>The cell</b> — <span class="eqn">Al<sub>2</sub>O<sub>3</sub></span> dissolved in molten cryolite so you do not have to melt it at 2000 °C; carbon anodes; a carbon-lined steel box as the cathode.<div class="eqnline">cathode: Al<sup>3+</sup> + 3e<sup>−</sup> → Al    anode: 2O<sup>2−</sup> → O<sub>2</sub> + 4e<sup>−</sup></div></li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R3.2</span></span><b>Why the carbon anodes burn away</b> — the oxygen made at the anode reacts with the hot carbon to give carbon dioxide, and the anodes have to be replaced.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Recycling</b> — remelting aluminium takes only about one twentieth of the energy of making it from ore.</li></ul></div>
+<div class="blk keep"><h4 class="oh">The numbers an engineer needs</h4><ul class="content"><li><b>Charge</b> is the current multiplied by the time, in seconds:<div class="eqnline">charge, Q (coulombs) = current, I (amps) × time, t (seconds)</div></li></ul></div>
+<div class="blk"><ul class="content"><li><b>Moles of electrons</b> pass in proportion to the charge:<div class="eqnline">moles of electrons = <span class="frac"><span class="num">charge, Q</span><span class="den">96 500</span></span></div></li></ul></div>
+<div class="blk"><ul class="content"><li>Then use the half-equation to turn moles of electrons into moles of product, and the molar mass to turn those into grams. Three electrons make one mole of aluminium, so it takes three times as much charge as sodium for the same number of moles.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>A worked example</b>: a current of 100 000 A runs for one hour. Charge = 100 000 × 3600 = 3.6 × 10<sup>8</sup> C, so<div class="eqnline">moles of electrons = <span class="frac"><span class="num">3.6 × 10<sup>8</sup></span><span class="den">96 500</span></span> = 3730 mol</div>Three moles of electrons make one mole of aluminium, so 1243 mol, which is 33.6 kg.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Energy cost per tonne</h4><ul class="content"><li>A smelter uses about 13 to 15 kilowatt-hours of electricity for each kilogram of aluminium, which is several times the energy needed to make a kilogram of iron.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Why smelters sit beside cheap power</b> — hydroelectric stations in Norway, geothermal power in Iceland.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R1.3</span><span class="ib-b">SL · R3.2</span></span><b>Fuel cells</b> — the hydrogen–oxygen fuel cell is electrolysis run backwards, with the reaction producing the current:<div class="eqnline">2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O</div>Where the hydrogen comes from decides whether the only product really is water.</li></ul></div>
+<div class="blk keep"><h4 class="oh">The place</h4><ul class="content"><li><b>Where the plant is built</b> — you will find out where Germany’s aluminium smelters stand and what powers them.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>1886</b> — Charles Hall in Ohio and Paul Héroult in France, working independently, found the same cryolite process in the same year.</li></ul></div>
+<h2 class="sec keep">Key ideas</h2>
+<div class="blk cheat"><div class="ct">From current to mass, in four steps</div><div class="eq">charge, Q = current, I &times; time, t</div><div class="eq">moles of electrons = <span class="frac"><span class="num">charge, Q</span><span class="den">96 500</span></span></div><p>You should use the half-equation to turn moles of electrons into moles of product, then the molar mass to turn moles into grams. The time must be in seconds.</p></div>
+<h2 class="sec keep">Sample questions</h2>
+<div class="blk"><p>Working earns marks even when the final answer is wrong, so you should show every step.</p></div>
+<div class="blk q"><div class="qh">Question 1</div><p>A cell carries a current of 80 000 A for 30 minutes. You should find the mass of aluminium made (Al = 27 g per mole).</p><div class="eq">Al<sup>3+</sup> + 3e<sup>&minus;</sup> &rarr; Al</div><div class="eq">time = <span class="bl"></span> s &nbsp;&nbsp; charge, Q = <span class="bl"></span> &times; <span class="bl"></span> = <span class="bl"></span> C</div><div class="eq">moles of electrons = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den">96 500</span></span> = <span class="bl"></span> mol</div><div class="eq">moles of aluminium = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den"><span class="bl s"></span></span></span> = <span class="bl"></span> mol &nbsp;&nbsp; mass = <span class="bl"></span> g</div></div>
+<div class="blk q"><div class="qh">Question 2</div><p>A charge of 9650 C passes through molten sodium chloride and then, in a second cell, through molten aluminium oxide dissolved in cryolite. You should find the mass of metal made in each cell (Na = 23, Al = 27).</p><div class="eq">moles of electrons = <span class="frac"><span class="num">9650</span><span class="den">96 500</span></span> = <span class="bl"></span> mol</div><div class="eq">sodium: <span class="bl"></span> mol &times; 23 = <span class="bl"></span> g &nbsp;&nbsp; aluminium: <span class="bl"></span> mol &times; 27 = <span class="bl"></span> g</div></div>
+<div class="blk q"><div class="qh">Question 3</div><p>A smelter uses 14 kilowatt-hours of electricity for each kilogram of aluminium. Recycling uses about one twentieth of this. You should find the energy to make 5000 kg from ore and from scrap.</p><div class="eq">from ore: <span class="bl"></span> &times; 5000 = <span class="bl"></span> kWh &nbsp;&nbsp; from scrap: <span class="frac"><span class="num"><span class="bl"></span></span><span class="den">20</span></span> = <span class="bl"></span> kWh</div></div>
+<h2 class="sec keep">Underlying ideas: definitions to learn</h2>
+<div class="blk"><ul><li><b>Electrolysis</b>: the use of an electric current to decompose a molten or dissolved ionic compound.</li><li><b>Amphoteric oxide</b>: an oxide that reacts with both acids and alkalis.</li><li><b>Cryolite</b>: a molten salt in which aluminium oxide dissolves, so the cell runs far below the melting point of the oxide.</li><li><b>Charge</b>: current multiplied by time, in coulombs, with the time in seconds.</li></ul></div>
+<h2 class="sec keep">Reflection question</h2>
+<div class="blk q"><p>You should write two sentences to explain why aluminium smelters are built beside hydroelectric power stations.</p><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+<h2 class="sec keep np">Answers for checking</h2>
+<div class="blk"><p><b>Question 1.</b> Time = 30 &times; 60 = 1800 s. Q = 80 000 &times; 1800 = 1.44 &times; 10<sup>8</sup> C. Moles of electrons = <span class="frac"><span class="num">1.44 &times; 10<sup>8</sup></span><span class="den">96 500</span></span> = 1492 mol. Moles of aluminium = <span class="frac"><span class="num">1492</span><span class="den">3</span></span> = 497 mol. Mass = 497 &times; 27 = 13 400 g, about 13.4 kg.</p></div><div class="blk"><p><b>Question 2.</b> Moles of electrons = 0.100 mol. Sodium: Na<sup>+</sup> + e<sup>&minus;</sup> &rarr; Na gives 0.100 mol, so 2.3 g. Aluminium: three electrons per atom gives <span class="frac"><span class="num">0.100</span><span class="den">3</span></span> = 0.0333 mol, so 0.90 g.</p></div><div class="blk"><p><b>Question 3.</b> From ore: 14 &times; 5000 = 70 000 kWh. From scrap: <span class="frac"><span class="num">70 000</span><span class="den">20</span></span> = 3500 kWh.</p></div>
+<div class="blk"><p><b>Reflection question.</b> Electricity is the main running cost of making aluminium, so a cheap supply of power decides whether the plant makes a profit.</p></div>
+<div class="blk ib-legend"><b>IB Chemistry badges.</b> <span class="ib-b">SL &middot; S1.4</span> marks an idea that belongs to the SL syllabus, which HL students also study, followed by the syllabus section. <span class="ib-b hl">HL &middot; R3.2</span> marks an idea that belongs to HL only. S is the Structure strand, R is the Reactivity strand and Tool is Tools for chemistry. An idea with no badge, including the history and the places, is context that sits outside the IB syllabus (guide first assessed 2025).</div></div><div id="pages"></div><script>
+(function(){
+var UN=5, HEADL="Industrial Chemistry \u00b7 <b>Case "+UN+"</b>", DATE="Week 12";
+var src=document.getElementById('src'), out=document.getElementById('pages');
+var blocks=[].slice.call(src.children), page=null, pb=null;
+function np(){ page=document.createElement('section'); page.className='page';
+ page.innerHTML='<div class="rh"><span>'+HEADL+'</span><span>'+DATE+'</span></div><div class="pb"></div><div class="pf"><span>Science Department \u00b7 Refined with AI</span><span class="pn"></span></div>';
+ out.appendChild(page); pb=page.querySelector('.pb'); }
+function over(){ return pb.scrollHeight>pb.clientHeight+1; }
+np();
+blocks.forEach(function(b){
+ if(b.classList.contains('np') && pb.children.length) np();
+ pb.appendChild(b);
+ if(over() && pb.children.length>1){
+  pb.removeChild(b);
+  var moved=[b];
+  while(pb.lastElementChild && pb.lastElementChild.classList.contains('keep')){ moved.unshift(pb.lastElementChild); pb.removeChild(pb.lastElementChild); }
+  np(); moved.forEach(function(m){pb.appendChild(m);});
+ }
+});
+[].forEach.call(out.querySelectorAll('.page'),function(p,i){p.querySelector('.pn').textContent=i+1;});
+src.parentNode.removeChild(src);
+})();
+</script></body></html>

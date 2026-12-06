@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Industrial Chemistry &mdash; Case 1 &mdash; Sulfuric Acid: Reading a Process Plant</title><style>
+:root{--ink:#1b1f24;--ink-soft:#4a545e;--rule:#dfe3e8;--paper:#fff;--wash:#f6f7f9;
+ --u1:#8a6d1f;--u1w:#fbf5e4;--u2:#b0412e;--u2w:#fbece8;--u3:#9a4a2a;--u3w:#fbeee8;--u4:#1f6b63;--u4w:#e6f3f1;
+ --u5:#2a5d9f;--u5w:#e8f0fa;--u6:#8a2f4d;--u6w:#fbebf0;--u7:#6d3a8c;--u7w:#f1eaf7;--u8:#3b7d3b;--u8w:#e9f4e9}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:var(--wash)}
+body{margin:0;color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:14.2px;line-height:1.52}
+.sans,.eyebrow,.kicker,.duration,.qh,.ct,h2.sec,.rh,.pf,table.tbl th,.cap{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif}
+#src{display:none}
+.page{width:210mm;height:297mm;margin:10mm auto;background:var(--paper);padding:13mm 15mm 10mm;display:flex;flex-direction:column;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 14px 44px rgba(0,0,0,.08);overflow:hidden;position:relative;border-top:6px solid var(--accent)}
+.rh{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:6px;margin-bottom:10px;border-bottom:1px solid var(--rule)}
+.rh b{color:var(--accent)}
+.pb{flex:1;min-height:0;overflow:hidden}
+.pf{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:6px}
+.pn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:12px;background:var(--wash-accent);color:var(--accent);border:1px solid var(--accent);font-weight:700}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:2px 0 14px}
+.unit-head{display:flex;gap:18px;align-items:flex-start}
+.numeral{flex:0 0 auto;min-width:64px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;background:var(--wash-accent);color:var(--accent);border:1.5px solid var(--accent);font-size:28px;font-weight:600;line-height:1}
+.unit-titles{flex:1;min-width:0}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
+h1{font-size:28px;line-height:1.16;margin:0;font-weight:600;letter-spacing:-.01em}
+.duration{display:inline-block;margin-top:9px;font-size:11.5px;color:var(--ink-soft);border:1px solid var(--rule);border-radius:999px;padding:3px 11px}
+h2.sec{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+h2.sec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:9px}
+p{margin:5px 0}
+.thread{margin:16px 0 0;padding:13px 18px;background:var(--wash-accent);border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
+ul{margin:4px 0 6px;padding:0;list-style:none}
+ul > li{position:relative;padding-left:19px;margin-bottom:7px}
+ul > li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
+ul ul > li::before{border-radius:0;height:2px;top:.75em}
+.eqnline{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+h4.oh,.outline h4{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.eq{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .35em;line-height:1.3}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .45em .12em}
+.frac .den{padding:.12em .45em 0}
+.bl{display:inline-block;min-width:52px;border-bottom:1.5px solid var(--accent);height:1.15em;vertical-align:baseline}
+.bl.s{min-width:30px}
+.bl.w{min-width:130px}
+.frac .bl{min-width:44px}
+.wl{border-bottom:1px solid var(--rule);height:26px}
+.q{margin:11px 0;padding:11px 16px 9px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:9px;background:#fff}
+.qh{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);background:var(--wash-accent);border-radius:999px;padding:2px 11px;margin-bottom:5px}
+.cheat{border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:9px;padding:9px 15px 7px;margin:10px 0;background:#fcfcfd}
+.ct{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:4px}
+table.tbl{border-collapse:separate;border-spacing:0;margin:7px 0;font-size:13px;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:4px 9px;text-align:center}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th:last-child,table.tbl td:last-child{border-right:0}
+table.tbl th{background:var(--wash-accent);color:var(--accent);font-size:11px;letter-spacing:.06em;font-weight:700}
+table.tbl th.rl{text-align:left}
+.ibwrap{display:inline-flex;gap:4px;margin-right:7px;vertical-align:middle}
+.ib-b{display:inline-block;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e7b34;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ib-b.hl{background:#b3261e}
+.ib-legend{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+.rlrow{margin:0 0 4px}
+.rlidea{margin:8px 0 4px;font-weight:600}
+.rlchips{display:flex;flex-wrap:wrap;gap:6px}
+.rlin{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px 0}.rlin a.rl{font-size:9.5px;padding:1px 7px;border-radius:5px;line-height:1.5}
+a.rl{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;text-decoration:none;color:var(--accent);background:var(--wash-accent);border:1px solid var(--accent);border-radius:6px;padding:4px 10px;line-height:1.4}
+table.syl td{text-align:left}
+table.syl td:nth-child(3){white-space:nowrap;text-align:center}
+table.syl th:first-child,table.syl th:nth-child(2){text-align:left}
+table.vt td{min-width:70px;height:28px}
+.cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:7px 0 0}
+.tickq{border:1px solid var(--accent);border-radius:7px;background:var(--wash-accent);padding:6px 11px;margin:8px 0;font-size:13px}
+.tb{display:inline-block;width:12px;height:12px;border:1.5px solid var(--accent);border-radius:3px;vertical-align:middle;background:#fff}
+.pics{display:flex;justify-content:center;gap:14px}
+figure{margin:0;text-align:center}
+figcaption{font-style:italic;font-size:12px;color:var(--ink-soft)}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;border-radius:0;page-break-after:always}}
+@page{size:A4;margin:0}
+
+.ibwrap{display:inline-flex;gap:4px;margin-right:7px;vertical-align:middle}
+.ib-b{display:inline-block;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e7b34;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ib-b.hl{background:#b3261e}
+.ib-legend{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+</style></head><body style="--accent:var(--u1);--wash-accent:var(--u1w)"><div id="src"><div class="blk"><p class="eyebrow">Science Department &middot; Industrial Chemistry</p><div class="unit-head"><div class="numeral">1</div><div class="unit-titles"><p class="kicker">Case 1 · the first plant</p><h1>Sulfuric Acid: Reading a Process Plant</h1><span class="duration">Weeks 1–4 &middot; equations · moles · thermochemistry · flowsheets · mass balance · scale</span></div></div></div>
+<div class="blk thread"><strong>The thread:</strong> We start with the plant that the nineteenth century used to measure industrial strength. Sulfuric acid needs the foundations of the whole course, so the tools come in as the plant needs them: equations, moles, energy, and the habit of reading a flowsheet. The story begins in 1800, with water mills on the Urselbach at Oberursel, a few kilometres north-west of Frankfurt in the foothills of the Taunus, and ends in a works that burns sulfur by the tonne.</div>
+<h2 class="sec keep">Learning objectives</h2>
+<div class="blk thread"><p><b>By the end of this case you should be able to:</b></p><ul><li>read a process flow diagram, naming the raw materials, products, streams and unit operations;</li><li>write the three stages of the Contact process with their equations;</li><li>carry out a mass balance with a percentage yield;</li><li>calculate a gas volume from a number of moles, using 24 000 cm<sup>3</sup> per mole;</li><li>give the sign of an enthalpy change from a temperature rise or fall.</li></ul></div>
+<h2 class="sec keep">In this case</h2>
+<div class="blk keep"><h4 class="oh">The product and the plant</h4><ul class="content"><li><b>What sulfuric acid is for</b> — fertilisers, detergents, dyes, batteries, metal treatment. Economists once measured how industrialised a country was by how much of it they made.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Block diagrams and Process Flow Diagrams (PFDs)</b> — the standard symbols, and reading from feed on the left to product on the right. Each shape is a vessel, pipe, pump, blower, heat exchanger or reactor in the plant.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>The streams</b> — feed, product, by-product, recycle and purge, and the question to ask of every line: what is in it?</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Unit operations</b> — reacting, heating and cooling, separating, absorbing, moving fluids.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Batch or continuous</b>, and how long the mixture stays in the reactor.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Stage 1</b> — sulfur is burned in air, or a sulphide ore is roasted:<div class="eqnline">S + O<sub>2</sub> → SO<sub>2</sub></div></li></ul></div>
+<div class="blk"><ul class="content"><li><b>Stage 2</b> — the converter, over <b>vanadium(V) oxide</b> catalyst at about 450 °C and only 1–2 atm:<div class="eqnline">2SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2SO<sub>3</sub>(g)   ΔH = −196 kJ mol<sup>−1</sup></div></li></ul></div>
+<div class="blk"><ul class="content"><li><b>Stage 3</b> — the <span class="eqn">SO<sub>3</sub></span> is absorbed into concentrated sulfuric acid to make <b>oleum</b>, which is then diluted. Putting it straight into water gives a choking mist you cannot collect.</li></ul></div>
+<div class="blk keep"><h4 class="oh">The chemistry the plant needs</h4><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · S3.1</span><span class="ib-b">SL · S2.1</span></span><b>The Periodic Table, ionic charges and formulae</b> — symbols, positions, and the capital letters that make Co (cobalt) different from CO (carbon monoxide).</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R2.1</span></span><b>Writing equations properly</b> — words to symbols, balanced, with state symbols <span class="eqn">(s) (l) (g) (aq)</span>. Conservation of mass is the reason balancing is not just a rule.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Reaction types</b> — combination, decomposition, displacement, neutralisation, precipitation, combustion, redox.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R2.3</span></span><b>Reversible reactions</b> — what the <span class="eqn">⇌</span> sign says, and why the converter needs a compromise between yield and speed. The full treatment waits for Case 8.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Moles and mass balance</h4><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · S1.4</span></span><b>Molar mass</b>, built up one element at a time, and the single relationship between mass and moles:<div class="eqnline">number of moles, n = <span class="frac"><span class="num">mass, m</span><span class="den">molar mass, M</span></span></div>Before you calculate, ask whether you have more than one mole or less than one mole, just by looking at the numbers.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R2.1</span></span><b>Reacting masses</b> — balanced equation, to moles, to moles of the other substance, to mass.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R2.1</span></span><b>A worked example</b>: how much sulfur makes 98 kg of sulfuric acid, with a molar mass of 98 g per mole?<div class="eqnline">number of moles of acid = <span class="frac"><span class="num">98 000 g</span><span class="den">98 g per mole</span></span> = 1000 mol</div>Each mole of sulfur gives one mole of acid, so 1000 mol of sulfur, 32 kg, is needed if everything is converted.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R2.1</span></span><b>Conversion and yield</b> — the plant never converts everything. For a yield of 95 %, the sulfur needed rises:<div class="eqnline">sulfur needed = <span class="frac"><span class="num">32 kg × 100</span><span class="den">95</span></span> = 33.7 kg</div></li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R2.1</span><span class="ib-b">SL · S1.4</span></span><b>Limiting reagent, atom economy, empirical formulae and hydrates</b> — which feed runs out first, which atoms you pay for end up in the product, and how to find a formula from masses, set out as a table with one column per element and the steps running down the page.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · S1.5</span></span><b>Molar gas volume</b> — one mole of any gas occupies 24 000 cm<sup>3</sup> at room temperature and pressure.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Energy and scale</h4><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R1.1</span></span><b>Exothermic and endothermic</b> changes, and the pattern linking the temperature change to the sign of <span class="eqn">ΔH</span>: temperature rise, exothermic, <span class="eqn">ΔH</span> negative; temperature fall, endothermic, <span class="eqn">ΔH</span> positive.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R1.1</span></span><b>Calorimetry</b> — find the total volume of the mixture first, then the temperature change, then the energy:<div class="eqnline">local energy change, q = total volume × 4.2 × Δtemperature</div><div class="eqnline">size of ΔH (kJ per mole) = <span class="frac"><span class="num">local energy change, q (joules)</span><span class="den">1000 × number of moles, n</span></span></div>Work out why your answer always comes out too low.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R1.1</span><span class="ib-b">SL · R2.2</span></span><b>Energy-level diagrams</b>, activation energy as the barrier, and bond breaking and making.</li></ul></div>
+<div class="blk"><ul class="content"><li>Burning sulfur is strongly exothermic, <span class="eqn">ΔH = −297 kJ mol<sup>−1</sup></span>. For our 1000 mol that is 297 000 kJ, and the plant must carry it away. <b>Heat exchangers</b> cool the gas leaving the burner and the converter, and the heat is put to work as steam.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Scale</b> — make a vessel ten times wider in every direction and its volume rises by 1000, but its surface only by 100. The reaction makes heat in proportion to the volume and loses it through the surface, so a flask that cools itself on the bench becomes a plant that needs cooling built in.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Graphical analysis</b> with our own Graphical Analysis app: plotting, the line of best fit, reading a gradient.</li></ul></div>
+<div class="blk keep"><h4 class="oh">The place</h4><ul class="content"><li><b>Oberursel, 1800</b> — the Urselbach mills, and what a working landscape looked like before chemical works. The Mühlenwanderweg leaflet and map show where each mill stood.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Two Contact plants in the Frankfurt area</b> — with notes, diagrams and questions.</li></ul></div>
+<h2 class="sec keep">Key ideas</h2>
+<div class="blk cheat"><div class="ct">Mass balance with a yield</div><div class="eq">mass needed, with yield = <span class="frac"><span class="num">theoretical mass &times; 100</span><span class="den">percentage yield</span></span></div><p>You should write the equation, change the mass of the product to moles, use the equation to find the moles of the reactant, then change to a mass. Last of all, allow for the yield.</p></div>
+<div class="blk cheat"><div class="ct">Gas volumes and the sign of &Delta;H</div><div class="eq">volume of gas in cm<sup>3</sup> = number of moles &times; 24 000</div><p>Temperature rise: exothermic, &Delta;H negative. Temperature fall: endothermic, &Delta;H positive.</p></div>
+<h2 class="sec keep">Sample questions</h2>
+<div class="blk"><p>Working earns marks even when the final answer is wrong, so you should show every step.</p></div>
+<div class="blk q"><div class="qh">Question 1</div><p>A plant makes 4.90 tonnes of sulfuric acid, H<sub>2</sub>SO<sub>4</sub>, which has a molar mass of 98 g per mole. One mole of sulfur makes one mole of sulfuric acid. 1 tonne = 1 000 000 g.</p><div class="eq">number of moles of acid, n = <span class="frac"><span class="num">mass, m</span><span class="den">molar mass, M</span></span> = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> mol</div><p>You should find the mass of sulfur needed if every step is complete (S = 32 g per mole), then the mass needed if the overall yield is 80 %.</p><div class="eq">mass of sulfur = <span class="bl s"></span> &times; <span class="bl s"></span> = <span class="bl"></span> g = <span class="bl s"></span> tonnes</div><div class="eq">mass with yield = <span class="frac"><span class="num">theoretical mass &times; 100</span><span class="den">percentage yield</span></span> = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> tonnes</div></div>
+<div class="blk q"><div class="qh">Question 2</div><p>The equation for Stage 2 of the Contact process is:</p><div class="eq">2SO<sub>2</sub>(g) + O<sub>2</sub>(g) &#8652; 2SO<sub>3</sub>(g) &nbsp;&nbsp; &Delta;H = &minus;196 kJ mol<sup>&minus;1</sup></div><p>(a) You should say what happens to the yield of sulfur trioxide if the temperature is raised, and why. <div class="wl"></div><div class="wl"></div></p><p>(b) You should say why the plant still uses about 450 &deg;C. <div class="wl"></div><div class="wl"></div></p><p>(c) You should find the energy released when 0.50 mol of sulfur trioxide forms. The equation shows 196 kJ for 2 mol. <span class="bl"></span> kJ</p></div>
+<div class="blk q"><div class="qh">Question 3</div><p>0.64 g of sulfur burns completely in oxygen. S = 32 g per mole. The enthalpy change for burning sulfur is &minus;297 kJ mol<sup>&minus;1</sup>.</p><div class="eq">S + O<sub>2</sub> &rarr; SO<sub>2</sub></div><p>You should find the number of moles of sulfur, the volume of sulfur dioxide made, and the energy released.</p><div class="eq">n = <span class="frac"><span class="num">mass, m</span><span class="den">molar mass, M</span></span> = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> mol</div><div class="eq">volume of sulfur dioxide = <span class="bl"></span> &times; 24 000 = <span class="bl"></span> cm<sup>3</sup></div><div class="eq">energy released = <span class="bl"></span> &times; 297 = <span class="bl"></span> kJ</div></div>
+<h2 class="sec keep">Underlying ideas: definitions to learn</h2>
+<div class="blk"><ul><li><b>Raw material</b>: a substance a plant takes in to make its product.</li><li><b>Stream</b>: a flow of material between units, drawn as a line with an arrow on a flow diagram.</li><li><b>Percentage yield</b>: the mass of product actually made, as a percentage of the mass the equation predicts.</li><li><b>Dynamic equilibrium</b>: the state in which the forward and backward rates are equal, so the amounts stop changing.</li></ul></div>
+<h2 class="sec keep">Reflection question</h2>
+<div class="blk q"><p>You should write two sentences to explain why a plant that converts 95 % of its sulfur dioxide in each stage can still have an overall yield below 95 %.</p><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+<h2 class="sec keep np">Answers for checking</h2>
+<div class="blk"><p><b>Question 1.</b> n = <span class="frac"><span class="num">4 900 000</span><span class="den">98</span></span> = 50 000 mol. Sulfur: 50 000 &times; 32 = 1 600 000 g = 1.60 tonnes. With a yield of 80 %: <span class="frac"><span class="num">1.60 &times; 100</span><span class="den">80</span></span> = 2.00 tonnes.</p></div><div class="blk"><p><b>Question 2.</b> (a) The yield falls, because the forward reaction is exothermic and a higher temperature favours the endothermic, backward reaction. (b) At a lower temperature the reaction is far too slow, so the plant accepts a lower yield to reach a useful rate; the vanadium(V) oxide catalyst works well at about 450 &deg;C. (c) <span class="frac"><span class="num">196</span><span class="den">2</span></span> &times; 0.50 = 49 kJ.</p></div><div class="blk"><p><b>Question 3.</b> n = <span class="frac"><span class="num">0.64</span><span class="den">32</span></span> = 0.020 mol. Volume = 0.020 &times; 24 000 = 480 cm<sup>3</sup>. Energy released = 0.020 &times; 297 = 5.94 kJ.</p></div>
+<div class="blk"><p><b>Reflection question.</b> Each stage loses a little, and the overall yield is the product of the stages, so three stages at 95 % give about 86 %. Material lost in one stage cannot be recovered in the next.</p></div>
+<div class="blk ib-legend"><b>IB Chemistry badges.</b> <span class="ib-b">SL &middot; S1.4</span> marks an idea that belongs to the SL syllabus, which HL students also study, followed by the syllabus section. <span class="ib-b hl">HL &middot; R3.2</span> marks an idea that belongs to HL only. S is the Structure strand, R is the Reactivity strand and Tool is Tools for chemistry. An idea with no badge, including the history and the places, is context that sits outside the IB syllabus (guide first assessed 2025).</div></div><div id="pages"></div><script>
+(function(){
+var UN=1, HEADL="Industrial Chemistry \u00b7 <b>Case "+UN+"</b>", DATE="Weeks 1–4";
+var src=document.getElementById('src'), out=document.getElementById('pages');
+var blocks=[].slice.call(src.children), page=null, pb=null;
+function np(){ page=document.createElement('section'); page.className='page';
+ page.innerHTML='<div class="rh"><span>'+HEADL+'</span><span>'+DATE+'</span></div><div class="pb"></div><div class="pf"><span>Science Department \u00b7 Refined with AI</span><span class="pn"></span></div>';
+ out.appendChild(page); pb=page.querySelector('.pb'); }
+function over(){ return pb.scrollHeight>pb.clientHeight+1; }
+np();
+blocks.forEach(function(b){
+ if(b.classList.contains('np') && pb.children.length) np();
+ pb.appendChild(b);
+ if(over() && pb.children.length>1){
+  pb.removeChild(b);
+  var moved=[b];
+  while(pb.lastElementChild && pb.lastElementChild.classList.contains('keep')){ moved.unshift(pb.lastElementChild); pb.removeChild(pb.lastElementChild); }
+  np(); moved.forEach(function(m){pb.appendChild(m);});
+ }
+});
+[].forEach.call(out.querySelectorAll('.page'),function(p,i){p.querySelector('.pn').textContent=i+1;});
+src.parentNode.removeChild(src);
+})();
+</script></body></html>

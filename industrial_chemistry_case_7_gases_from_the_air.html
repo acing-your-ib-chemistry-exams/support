@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Industrial Chemistry &mdash; Case 7 &mdash; Gases from the Air: Separation by Distillation</title><style>
+:root{--ink:#1b1f24;--ink-soft:#4a545e;--rule:#dfe3e8;--paper:#fff;--wash:#f6f7f9;
+ --u1:#8a6d1f;--u1w:#fbf5e4;--u2:#b0412e;--u2w:#fbece8;--u3:#9a4a2a;--u3w:#fbeee8;--u4:#1f6b63;--u4w:#e6f3f1;
+ --u5:#2a5d9f;--u5w:#e8f0fa;--u6:#8a2f4d;--u6w:#fbebf0;--u7:#6d3a8c;--u7w:#f1eaf7;--u8:#3b7d3b;--u8w:#e9f4e9}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:var(--wash)}
+body{margin:0;color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:14.2px;line-height:1.52}
+.sans,.eyebrow,.kicker,.duration,.qh,.ct,h2.sec,.rh,.pf,table.tbl th,.cap{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif}
+#src{display:none}
+.page{width:210mm;height:297mm;margin:10mm auto;background:var(--paper);padding:13mm 15mm 10mm;display:flex;flex-direction:column;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 14px 44px rgba(0,0,0,.08);overflow:hidden;position:relative;border-top:6px solid var(--accent)}
+.rh{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:6px;margin-bottom:10px;border-bottom:1px solid var(--rule)}
+.rh b{color:var(--accent)}
+.pb{flex:1;min-height:0;overflow:hidden}
+.pf{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:6px}
+.pn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:12px;background:var(--wash-accent);color:var(--accent);border:1px solid var(--accent);font-weight:700}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:2px 0 14px}
+.unit-head{display:flex;gap:18px;align-items:flex-start}
+.numeral{flex:0 0 auto;min-width:64px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;background:var(--wash-accent);color:var(--accent);border:1.5px solid var(--accent);font-size:28px;font-weight:600;line-height:1}
+.unit-titles{flex:1;min-width:0}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
+h1{font-size:28px;line-height:1.16;margin:0;font-weight:600;letter-spacing:-.01em}
+.duration{display:inline-block;margin-top:9px;font-size:11.5px;color:var(--ink-soft);border:1px solid var(--rule);border-radius:999px;padding:3px 11px}
+h2.sec{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+h2.sec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:9px}
+p{margin:5px 0}
+.thread{margin:16px 0 0;padding:13px 18px;background:var(--wash-accent);border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
+ul{margin:4px 0 6px;padding:0;list-style:none}
+ul > li{position:relative;padding-left:19px;margin-bottom:7px}
+ul > li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
+ul ul > li::before{border-radius:0;height:2px;top:.75em}
+.eqnline{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+h4.oh,.outline h4{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.eq{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .35em;line-height:1.3}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .45em .12em}
+.frac .den{padding:.12em .45em 0}
+.bl{display:inline-block;min-width:52px;border-bottom:1.5px solid var(--accent);height:1.15em;vertical-align:baseline}
+.bl.s{min-width:30px}
+.bl.w{min-width:130px}
+.frac .bl{min-width:44px}
+.wl{border-bottom:1px solid var(--rule);height:26px}
+.q{margin:11px 0;padding:11px 16px 9px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:9px;background:#fff}
+.qh{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);background:var(--wash-accent);border-radius:999px;padding:2px 11px;margin-bottom:5px}
+.cheat{border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:9px;padding:9px 15px 7px;margin:10px 0;background:#fcfcfd}
+.ct{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:4px}
+table.tbl{border-collapse:separate;border-spacing:0;margin:7px 0;font-size:13px;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:4px 9px;text-align:center}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th:last-child,table.tbl td:last-child{border-right:0}
+table.tbl th{background:var(--wash-accent);color:var(--accent);font-size:11px;letter-spacing:.06em;font-weight:700}
+table.tbl th.rl{text-align:left}
+.ibwrap{display:inline-flex;gap:4px;margin-right:7px;vertical-align:middle}
+.ib-b{display:inline-block;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e7b34;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ib-b.hl{background:#b3261e}
+.ib-legend{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+.rlrow{margin:0 0 4px}
+.rlidea{margin:8px 0 4px;font-weight:600}
+.rlchips{display:flex;flex-wrap:wrap;gap:6px}
+.rlin{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px 0}.rlin a.rl{font-size:9.5px;padding:1px 7px;border-radius:5px;line-height:1.5}
+a.rl{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;text-decoration:none;color:var(--accent);background:var(--wash-accent);border:1px solid var(--accent);border-radius:6px;padding:4px 10px;line-height:1.4}
+table.syl td{text-align:left}
+table.syl td:nth-child(3){white-space:nowrap;text-align:center}
+table.syl th:first-child,table.syl th:nth-child(2){text-align:left}
+table.vt td{min-width:70px;height:28px}
+.cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:7px 0 0}
+.tickq{border:1px solid var(--accent);border-radius:7px;background:var(--wash-accent);padding:6px 11px;margin:8px 0;font-size:13px}
+.tb{display:inline-block;width:12px;height:12px;border:1.5px solid var(--accent);border-radius:3px;vertical-align:middle;background:#fff}
+.pics{display:flex;justify-content:center;gap:14px}
+figure{margin:0;text-align:center}
+figcaption{font-style:italic;font-size:12px;color:var(--ink-soft)}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;border-radius:0;page-break-after:always}}
+@page{size:A4;margin:0}
+
+.ibwrap{display:inline-flex;gap:4px;margin-right:7px;vertical-align:middle}
+.ib-b{display:inline-block;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e7b34;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ib-b.hl{background:#b3261e}
+.ib-legend{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+</style></head><body style="--accent:var(--u7);--wash-accent:var(--u7w)"><div id="src"><div class="blk"><p class="eyebrow">Science Department &middot; Industrial Chemistry</p><div class="unit-head"><div class="numeral">7</div><div class="unit-titles"><p class="kicker">Case 7 · the free raw material</p><h1>Gases from the Air: Separation by Distillation</h1><span class="duration">Week 15 &middot; fractional distillation · noble gases · air quality</span></div></div></div>
+<div class="blk thread"><strong>The thread:</strong> Air is the one raw material that is free everywhere. Cooling it until it liquefies, and then letting it boil again a little at a time, separates nitrogen, oxygen and argon, and the nitrogen is the feed for the ammonia plant of Case 8. This is a short case about a physical separation, with a second half about what we put into the air.</div>
+<h2 class="sec keep">Learning objectives</h2>
+<div class="blk thread"><p><b>By the end of this case you should be able to:</b></p><ul><li>explain how a mixture of gases is separated by fractional distillation, using boiling points;</li><li>say why air is cleaned before it is cooled;</li><li>calculate the volume and the moles of a gas in a sample of air;</li><li>explain how a pollutant forms and how a catalytic converter removes it.</li></ul></div>
+<h2 class="sec keep">In this case</h2>
+<div class="blk keep"><h4 class="oh">The plant</h4><ul class="content"><li><b>Composition of dry air</b> — about 78 % nitrogen, 21 % oxygen, 0.9 % argon and 0.04 % carbon dioxide.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Cleaning the air first</b> — water vapour and carbon dioxide would freeze solid and block the pipes, so they are removed before cooling.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Liquefying</b> — compressing the air, cooling it, and letting it expand, which cools it further. Carl von Linde, whose refrigeration company was founded in Wiesbaden in 1879, about 35 km west of Frankfurt in Hesse, developed this for air in the 1890s.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Fractional distillation</b> — liquid air warms slowly in a tall column, and the gas with the lowest boiling point comes off first: nitrogen at −196 °C, argon at −186 °C, oxygen at −183 °C. Argon and oxygen are close, which is why the column has to be tall.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Heat exchange</b> — the cold gases leaving the column cool the incoming air, so the plant recovers its own cold.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Uses and the noble gases</h4><ul class="content"><li><b>Nitrogen</b> — ammonia, and as an inert atmosphere in food packaging and electronics.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Oxygen</b> — steelmaking (Case 4), hospitals, and welding.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Argon, neon, krypton and xenon</b> — full outer shells and the lack of reactivity that follows; argon in lamps and welding.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Air quality</h4><ul class="content"><li><b>Pollutants</b> — carbon monoxide, nitrogen oxides, sulfur dioxide, particulates. Concentrations in parts per million, and what the figures mean.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Acid rain</b> — sulfur dioxide, the same gas as Stage 1 of the Contact process, dissolving and oxidising to sulfuric acid in the atmosphere.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>The catalytic converter</b> — platinum and rhodium turning carbon monoxide and nitrogen oxides into carbon dioxide and nitrogen:<div class="eqnline">2CO + 2NO → 2CO<sub>2</sub> + N<sub>2</sub></div>A transition metal catalyst, as in Cases 1, 8 and 9.</li></ul></div>
+<div class="blk keep"><h4 class="oh">The numbers an engineer needs</h4><ul class="content"><li>Oxygen is 21 % by volume, so 1000 dm<sup>3</sup> of air holds 210 dm<sup>3</sup> of oxygen, which at room temperature and pressure is:<div class="eqnline">moles of oxygen = <span class="frac"><span class="num">210</span><span class="den">24</span></span> = 8.75 mol</div></li></ul></div>
+<div class="blk"><ul class="content"><li>The nitrogen in 1000 dm<sup>3</sup> of air is 780 dm<sup>3</sup>, or 32.5 mol. How much ammonia could it make if every molecule were converted? Case 8 returns to this.</li></ul></div>
+<div class="blk keep"><h4 class="oh">The place</h4><ul class="content"><li><b>Wiesbaden</b> in Hesse, about 35 km west of Frankfurt — where Linde’s company began.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>The Rhine–Main air</b> — which of its pollutants come from industry, which from traffic, and what the regional air-quality stations measure.</li></ul></div>
+<h2 class="sec keep">Key ideas</h2>
+<div class="blk cheat"><div class="ct">Gas in air</div><div class="eq">volume of one gas = <span class="frac"><span class="num">percentage by volume &times; volume of air</span><span class="den">100</span></span></div><div class="eq">number of moles, n = <span class="frac"><span class="num">volume in dm<sup>3</sup></span><span class="den">24</span></span></div><p>Boiling points: nitrogen &minus;196 &deg;C, argon &minus;186 &deg;C, oxygen &minus;183 &deg;C. The lowest boiling point comes off the column first.</p></div>
+<h2 class="sec keep">Sample questions</h2>
+<div class="blk"><p>Working earns marks even when the final answer is wrong, so you should show every step.</p></div>
+<div class="blk q"><div class="qh">Question 1</div><p>Air is 21 % oxygen by volume. You should find the volume and the number of moles of oxygen in 5000 dm<sup>3</sup> of air, at room temperature and pressure.</p><div class="eq">volume of oxygen = <span class="frac"><span class="num"><span class="bl s"></span> &times; 5000</span><span class="den">100</span></span> = <span class="bl"></span> dm<sup>3</sup></div><div class="eq">moles of oxygen = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den">24</span></span> = <span class="bl"></span> mol</div></div>
+<div class="blk q"><div class="qh">Question 2</div><p>The same 5000 dm<sup>3</sup> of air is 78 % nitrogen. All of the nitrogen is turned into ammonia. You should find the mass of ammonia made (NH<sub>3</sub> = 17 g per mole).</p><div class="eq">N<sub>2</sub> + 3H<sub>2</sub> &rarr; 2NH<sub>3</sub></div><div class="eq">moles of N<sub>2</sub> = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den">24</span></span> = <span class="bl"></span> mol &nbsp;&nbsp; moles of NH<sub>3</sub> = <span class="bl"></span> mol</div><div class="eq">mass of NH<sub>3</sub> = <span class="bl"></span> &times; 17 = <span class="bl"></span> g</div></div>
+<div class="blk q"><div class="qh">Question 3</div><p>(a) You should put nitrogen, argon and oxygen in the order in which they leave the top of the column as liquid air warms. <span class="bl w"></span></p><p>(b) A room of 50 m<sup>3</sup> (50 000 dm<sup>3</sup>) holds air with 35 parts per million of carbon monoxide by volume. 35 parts per million means 35 cm<sup>3</sup> in each 1 000 000 cm<sup>3</sup>. You should find the volume of carbon monoxide in the room, in cm<sup>3</sup>.</p><div class="eq">room volume = <span class="bl"></span> cm<sup>3</sup> &nbsp;&nbsp; carbon monoxide = <span class="frac"><span class="num"><span class="bl"></span> &times; 35</span><span class="den">1 000 000</span></span> = <span class="bl"></span> cm<sup>3</sup></div><p>(c) You should write the equation for the reaction in a catalytic converter that removes carbon monoxide and nitrogen monoxide. <span class="bl w"></span></p></div>
+<h2 class="sec keep">Underlying ideas: definitions to learn</h2>
+<div class="blk"><ul><li><b>Fractional distillation</b>: separating a mixture of liquids by their different boiling points in a column.</li><li><b>Boiling point</b>: the temperature at which the vapour pressure of a liquid equals the surrounding pressure.</li><li><b>Parts per million</b>: the number of volumes of a gas in every million volumes of air.</li><li><b>Catalytic converter</b>: a device that uses a platinum and rhodium catalyst to turn pollutant gases into harmless ones.</li></ul></div>
+<h2 class="sec keep">Reflection question</h2>
+<div class="blk q"><p>You should write two sentences to explain why argon is harder to separate from oxygen than nitrogen is.</p><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+<h2 class="sec keep np">Answers for checking</h2>
+<div class="blk"><p><b>Question 1.</b> Volume of oxygen = <span class="frac"><span class="num">21 &times; 5000</span><span class="den">100</span></span> = 1050 dm<sup>3</sup>. Moles = <span class="frac"><span class="num">1050</span><span class="den">24</span></span> = 43.75 mol.</p></div><div class="blk"><p><b>Question 2.</b> Volume of nitrogen = <span class="frac"><span class="num">78 &times; 5000</span><span class="den">100</span></span> = 3900 dm<sup>3</sup>. Moles of N<sub>2</sub> = <span class="frac"><span class="num">3900</span><span class="den">24</span></span> = 162.5 mol. Moles of NH<sub>3</sub> = 2 &times; 162.5 = 325 mol. Mass = 325 &times; 17 = 5525 g, about 5.5 kg.</p></div><div class="blk"><p><b>Question 3.</b> (a) Nitrogen, then argon, then oxygen. (b) 50 000 dm<sup>3</sup> = 50 000 000 cm<sup>3</sup>. Carbon monoxide = <span class="frac"><span class="num">50 000 000 &times; 35</span><span class="den">1 000 000</span></span> = 1750 cm<sup>3</sup>. (c) 2CO + 2NO &rarr; 2CO<sub>2</sub> + N<sub>2</sub>.</p></div>
+<div class="blk"><p><b>Reflection question.</b> Argon and oxygen have boiling points only 3 &deg;C apart, so the column must be tall to separate them, while nitrogen boils 13 &deg;C lower than oxygen.</p></div>
+<div class="blk ib-legend"><b>IB Chemistry badges.</b> <span class="ib-b">SL &middot; S1.4</span> marks an idea that belongs to the SL syllabus, which HL students also study, followed by the syllabus section. <span class="ib-b hl">HL &middot; R3.2</span> marks an idea that belongs to HL only. S is the Structure strand, R is the Reactivity strand and Tool is Tools for chemistry. An idea with no badge, including the history and the places, is context that sits outside the IB syllabus (guide first assessed 2025).</div></div><div id="pages"></div><script>
+(function(){
+var UN=7, HEADL="Industrial Chemistry \u00b7 <b>Case "+UN+"</b>", DATE="Week 15";
+var src=document.getElementById('src'), out=document.getElementById('pages');
+var blocks=[].slice.call(src.children), page=null, pb=null;
+function np(){ page=document.createElement('section'); page.className='page';
+ page.innerHTML='<div class="rh"><span>'+HEADL+'</span><span>'+DATE+'</span></div><div class="pb"></div><div class="pf"><span>Science Department \u00b7 Refined with AI</span><span class="pn"></span></div>';
+ out.appendChild(page); pb=page.querySelector('.pb'); }
+function over(){ return pb.scrollHeight>pb.clientHeight+1; }
+np();
+blocks.forEach(function(b){
+ if(b.classList.contains('np') && pb.children.length) np();
+ pb.appendChild(b);
+ if(over() && pb.children.length>1){
+  pb.removeChild(b);
+  var moved=[b];
+  while(pb.lastElementChild && pb.lastElementChild.classList.contains('keep')){ moved.unshift(pb.lastElementChild); pb.removeChild(pb.lastElementChild); }
+  np(); moved.forEach(function(m){pb.appendChild(m);});
+ }
+});
+[].forEach.call(out.querySelectorAll('.page'),function(p,i){p.querySelector('.pn').textContent=i+1;});
+src.parentNode.removeChild(src);
+})();
+</script></body></html>

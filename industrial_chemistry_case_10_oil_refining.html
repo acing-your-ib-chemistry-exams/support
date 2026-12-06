@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Industrial Chemistry &mdash; Case 10 &mdash; Oil Refining: Separating, Cracking and Burning</title><style>
+:root{--ink:#1b1f24;--ink-soft:#4a545e;--rule:#dfe3e8;--paper:#fff;--wash:#f6f7f9;
+ --u1:#8a6d1f;--u1w:#fbf5e4;--u2:#b0412e;--u2w:#fbece8;--u3:#9a4a2a;--u3w:#fbeee8;--u4:#1f6b63;--u4w:#e6f3f1;
+ --u5:#2a5d9f;--u5w:#e8f0fa;--u6:#8a2f4d;--u6w:#fbebf0;--u7:#6d3a8c;--u7w:#f1eaf7;--u8:#3b7d3b;--u8w:#e9f4e9}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:var(--wash)}
+body{margin:0;color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:14.2px;line-height:1.52}
+.sans,.eyebrow,.kicker,.duration,.qh,.ct,h2.sec,.rh,.pf,table.tbl th,.cap{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif}
+#src{display:none}
+.page{width:210mm;height:297mm;margin:10mm auto;background:var(--paper);padding:13mm 15mm 10mm;display:flex;flex-direction:column;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 14px 44px rgba(0,0,0,.08);overflow:hidden;position:relative;border-top:6px solid var(--accent)}
+.rh{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:6px;margin-bottom:10px;border-bottom:1px solid var(--rule)}
+.rh b{color:var(--accent)}
+.pb{flex:1;min-height:0;overflow:hidden}
+.pf{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:6px}
+.pn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:12px;background:var(--wash-accent);color:var(--accent);border:1px solid var(--accent);font-weight:700}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:2px 0 14px}
+.unit-head{display:flex;gap:18px;align-items:flex-start}
+.numeral{flex:0 0 auto;min-width:64px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;background:var(--wash-accent);color:var(--accent);border:1.5px solid var(--accent);font-size:28px;font-weight:600;line-height:1}
+.unit-titles{flex:1;min-width:0}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
+h1{font-size:28px;line-height:1.16;margin:0;font-weight:600;letter-spacing:-.01em}
+.duration{display:inline-block;margin-top:9px;font-size:11.5px;color:var(--ink-soft);border:1px solid var(--rule);border-radius:999px;padding:3px 11px}
+h2.sec{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+h2.sec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:9px}
+p{margin:5px 0}
+.thread{margin:16px 0 0;padding:13px 18px;background:var(--wash-accent);border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
+ul{margin:4px 0 6px;padding:0;list-style:none}
+ul > li{position:relative;padding-left:19px;margin-bottom:7px}
+ul > li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
+ul ul > li::before{border-radius:0;height:2px;top:.75em}
+.eqnline{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+h4.oh,.outline h4{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.eq{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .35em;line-height:1.3}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .45em .12em}
+.frac .den{padding:.12em .45em 0}
+.bl{display:inline-block;min-width:52px;border-bottom:1.5px solid var(--accent);height:1.15em;vertical-align:baseline}
+.bl.s{min-width:30px}
+.bl.w{min-width:130px}
+.frac .bl{min-width:44px}
+.wl{border-bottom:1px solid var(--rule);height:26px}
+.q{margin:11px 0;padding:11px 16px 9px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:9px;background:#fff}
+.qh{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);background:var(--wash-accent);border-radius:999px;padding:2px 11px;margin-bottom:5px}
+.cheat{border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:9px;padding:9px 15px 7px;margin:10px 0;background:#fcfcfd}
+.ct{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:4px}
+table.tbl{border-collapse:separate;border-spacing:0;margin:7px 0;font-size:13px;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:4px 9px;text-align:center}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th:last-child,table.tbl td:last-child{border-right:0}
+table.tbl th{background:var(--wash-accent);color:var(--accent);font-size:11px;letter-spacing:.06em;font-weight:700}
+table.tbl th.rl{text-align:left}
+.ibwrap{display:inline-flex;gap:4px;margin-right:7px;vertical-align:middle}
+.ib-b{display:inline-block;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e7b34;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ib-b.hl{background:#b3261e}
+.ib-legend{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+.rlrow{margin:0 0 4px}
+.rlidea{margin:8px 0 4px;font-weight:600}
+.rlchips{display:flex;flex-wrap:wrap;gap:6px}
+.rlin{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px 0}.rlin a.rl{font-size:9.5px;padding:1px 7px;border-radius:5px;line-height:1.5}
+a.rl{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;text-decoration:none;color:var(--accent);background:var(--wash-accent);border:1px solid var(--accent);border-radius:6px;padding:4px 10px;line-height:1.4}
+table.syl td{text-align:left}
+table.syl td:nth-child(3){white-space:nowrap;text-align:center}
+table.syl th:first-child,table.syl th:nth-child(2){text-align:left}
+table.vt td{min-width:70px;height:28px}
+.cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:7px 0 0}
+.tickq{border:1px solid var(--accent);border-radius:7px;background:var(--wash-accent);padding:6px 11px;margin:8px 0;font-size:13px}
+.tb{display:inline-block;width:12px;height:12px;border:1.5px solid var(--accent);border-radius:3px;vertical-align:middle;background:#fff}
+.pics{display:flex;justify-content:center;gap:14px}
+figure{margin:0;text-align:center}
+figcaption{font-style:italic;font-size:12px;color:var(--ink-soft)}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;border-radius:0;page-break-after:always}}
+@page{size:A4;margin:0}
+
+.ibwrap{display:inline-flex;gap:4px;margin-right:7px;vertical-align:middle}
+.ib-b{display:inline-block;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e7b34;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ib-b.hl{background:#b3261e}
+.ib-legend{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+</style></head><body style="--accent:var(--u2);--wash-accent:var(--u2w)"><div id="src"><div class="blk"><p class="eyebrow">Science Department &middot; Industrial Chemistry</p><div class="unit-head"><div class="numeral">10</div><div class="unit-titles"><p class="kicker">Case 10 · fuels</p><h1>Oil Refining: Separating, Cracking and Burning</h1><span class="duration">Week 20 &middot; hydrocarbons · fractional distillation · cracking · combustion energy · carbon dioxide</span></div></div></div>
+<div class="blk thread"><strong>The thread:</strong> Crude oil is a mixture of hydrocarbons, and a refinery is a set of separations and reactions that turn it into what we need: petrol, diesel, kerosene, bitumen and the raw materials for plastics. This case introduces organic chemistry through the fractions, and its second half counts the energy and the carbon dioxide. The thread from 1892 is the engine: the first cars and engines made at Oberursel created a demand for fuels designed for a purpose.</div>
+<h2 class="sec keep">Learning objectives</h2>
+<div class="blk thread"><p><b>By the end of this case you should be able to:</b></p><ul><li>explain why crude oil separates into fractions, and what cracking is for;</li><li>name and draw alkanes, alkenes and alcohols, and describe a test for an alkene;</li><li>calculate the carbon dioxide from burning a given mass of fuel;</li><li>estimate an enthalpy change from bond energies.</li></ul></div>
+<h2 class="sec keep">In this case</h2>
+<div class="blk keep"><h4 class="oh">The refinery</h4><ul class="content"><li><b>Fractional distillation of crude oil</b> — the same idea as the air column of Case 7, now with a range of boiling points. Short chains boil at low temperatures and come off at the top; long chains stay liquid and are drawn off lower down.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Why chain length controls the properties</b> — boiling point, viscosity, flammability.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Cracking</b> — breaking long chains into shorter ones an engine wants, with a hot catalyst or steam. It also makes the alkenes that Case 11 turns into polythene:<div class="eqnline">C<sub>10</sub>H<sub>22</sub> → C<sub>8</sub>H<sub>18</sub> + C<sub>2</sub>H<sub>4</sub></div></li></ul></div>
+<div class="blk"><ul class="content"><li><b>Reforming and isomerisation</b> — rearranging the same atoms into branched molecules that burn more smoothly in a petrol engine.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Organic chemistry: the families</h4><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · S3.2</span></span><b>Formulae, functional groups and naming</b> — molecular, structural and displayed formulae; the functional groups you need to learn by heart.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · S3.2</span></span><b>Alkanes</b> — saturated, unreactive, and the main components of fuels.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · S3.2</span></span><b>Isomers</b> — the same atoms rearranged, and why naming has to be exact.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · S3.2</span></span><b>Alkenes</b> — the carbon–carbon double bond, addition reactions, and the bromine water test. Case 11 builds on this.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · S3.2</span></span><b>Alcohols and carboxylic acids</b> — ethanol as a fuel additive and its oxidation; weak acids and esters. Case 12 builds on this.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Fuels by design</h4><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R1.3</span></span><b>Complete and incomplete combustion</b> — carbon dioxide and water, or carbon monoxide and soot. For propane:<div class="eqnline">C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → 3CO<sub>2</sub> + 4H<sub>2</sub>O</div></li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R1.2</span></span><b>Bond energies</b> — add up the energy taken in to break bonds and the energy given out in making bonds:<div class="eqnline">ΔH = energy taken in breaking bonds − energy given out making bonds</div></li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R1.3</span></span><b>Energy per mole and per gram of fuel</b> — per gram is what matters in an engine.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · S1.5</span></span><b>Gas volumes</b> — one mole of propane needs 5 moles of oxygen, and 5 × 24 dm<sup>3</sup> is 120 dm<sup>3</sup> of oxygen at room temperature and pressure.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · S1.4</span></span><b>Empirical formula of a hydrocarbon</b> from combustion data, set out as a vertical table like the ones in Case 1.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Carbon dioxide and climate</h4><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R1.3</span></span><b>The greenhouse effect</b> — which gases absorb infrared radiation and why. <b>The carbon cycle</b> — where carbon dioxide comes from and where it goes.</li></ul></div>
+<div class="blk"><ul class="content"><li><span class="ibwrap"><span class="ib-b">SL · R1.3</span><span class="ib-b">SL · R2.1</span></span><b>Carbon dioxide from a fuel</b> — burning 114 g of octane, 1 mol, gives 8 mol of carbon dioxide, which is 352 g:<div class="eqnline">C<sub>8</sub>H<sub>18</sub> + 12.5O<sub>2</sub> → 8CO<sub>2</sub> + 9H<sub>2</sub>O</div><div class="eqnline">mass of carbon dioxide per tonne of octane = <span class="frac"><span class="num">352</span><span class="den">114</span></span> = 3.1 tonnes</div></li></ul></div>
+<div class="blk"><ul class="content"><li><b>The footprint of the processes we have studied</b> — the steam reforming behind ammonia, the coke in the blast furnace, the electricity for aluminium, the fuel burned in every refinery.</li></ul></div>
+<div class="blk keep"><h4 class="oh">The place</h4><ul class="content"><li><b>Oberursel, 1892</b> — the first engines and cars made at the Lahnstrasse plant, a few kilometres north-west of Frankfurt, and the demand for fuels they created.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>The Rhine–Main region today</b> — pipelines, rail tankers and river barges carry fuel to and from the refineries.</li></ul></div>
+<h2 class="sec keep">Key ideas</h2>
+<div class="blk cheat"><div class="ct">Bond energies</div><div class="eq">&Delta;H = energy taken in to break bonds &minus; energy given out making bonds</div><p>A negative answer means an exothermic reaction.</p></div>
+<div class="blk cheat"><div class="ct">Burning a fuel</div><p>Complete combustion gives carbon dioxide and water. Incomplete combustion gives carbon monoxide and soot. You should write the balanced equation first, then find the moles of the fuel, then use the ratio.</p></div>
+<h2 class="sec keep">Sample questions</h2>
+<div class="blk"><p>Working earns marks even when the final answer is wrong, so you should show every step.</p></div>
+<div class="blk q"><div class="qh">Question 1</div><p>11.6 g of butane, C<sub>4</sub>H<sub>10</sub> (58 g per mole), burns completely. CO<sub>2</sub> = 44 g per mole.</p><div class="eq">2C<sub>4</sub>H<sub>10</sub> + 13O<sub>2</sub> &rarr; 8CO<sub>2</sub> + 10H<sub>2</sub>O</div><div class="eq">moles of butane = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> mol &nbsp;&nbsp; moles of CO<sub>2</sub> = <span class="bl s"></span> &times; <span class="bl"></span> = <span class="bl"></span> mol</div><div class="eq">mass of CO<sub>2</sub> = <span class="bl"></span> &times; 44 = <span class="bl"></span> g</div><p>You should find the volume of oxygen used, at room temperature and pressure. <span class="bl"></span> dm<sup>3</sup></p></div>
+<div class="blk q"><div class="qh">Question 2</div><p>Bond energies in kJ mol<sup>&minus;1</sup>: C&ndash;H 413, O=O 498, C=O 805, O&ndash;H 464. You should estimate &Delta;H for burning methane.</p><div class="eq">CH<sub>4</sub> + 2O<sub>2</sub> &rarr; CO<sub>2</sub> + 2H<sub>2</sub>O</div><div class="eq">bonds broken: <span class="bl s"></span> &times; 413 + <span class="bl s"></span> &times; 498 = <span class="bl"></span> kJ</div><div class="eq">bonds made: <span class="bl s"></span> &times; 805 + <span class="bl s"></span> &times; 464 = <span class="bl"></span> kJ</div><div class="eq">&Delta;H = <span class="bl"></span> &minus; <span class="bl"></span> = <span class="bl"></span> kJ mol<sup>&minus;1</sup></div></div>
+<div class="blk q"><div class="qh">Question 3</div><p>A hydrocarbon is 85.7 % carbon and 14.3 % hydrogen by mass. Let us take 100 g of the compound. You should find its empirical formula.</p><table class="tbl vt"><tr><th></th><th>C</th><th>H</th></tr><tr><th class="rl">mass in g</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr><tr><th class="rl">molar mass</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr><tr><th class="rl">number of moles</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr><tr><th class="rl">divide by the smallest</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr></table><p>Empirical formula: <span class="bl w"></span></p></div>
+<h2 class="sec keep">Underlying ideas: definitions to learn</h2>
+<div class="blk"><ul><li><b>Hydrocarbon</b>: a compound of carbon and hydrogen only.</li><li><b>Cracking</b>: breaking long hydrocarbon chains into shorter, more useful ones, using a hot catalyst or steam.</li><li><b>Isomers</b>: compounds with the same molecular formula and different structures.</li><li><b>Bond energy</b>: the energy needed to break one mole of a given bond in the gas phase.</li></ul></div>
+<h2 class="sec keep">Reflection question</h2>
+<div class="blk q"><p>You should write two sentences to explain why a refinery cracks some of the long chains it separates.</p><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+<h2 class="sec keep np">Answers for checking</h2>
+<div class="blk"><p><b>Question 1.</b> Moles of butane = <span class="frac"><span class="num">11.6</span><span class="den">58</span></span> = 0.200 mol. Moles of CO<sub>2</sub> = 4 &times; 0.200 = 0.800 mol. Mass = 0.800 &times; 44 = 35.2 g. Oxygen: <span class="frac"><span class="num">13</span><span class="den">2</span></span> &times; 0.200 = 1.30 mol, so 1.30 &times; 24 = 31.2 dm<sup>3</sup>.</p></div><div class="blk"><p><b>Question 2.</b> Broken: 4 &times; 413 + 2 &times; 498 = 1652 + 996 = 2648 kJ. Made: 2 &times; 805 + 4 &times; 464 = 1610 + 1856 = 3466 kJ. &Delta;H = 2648 &minus; 3466 = &minus;818 kJ mol<sup>&minus;1</sup>.</p></div><div class="blk"><p><b>Question 3.</b> Moles: C <span class="frac"><span class="num">85.7</span><span class="den">12</span></span> = 7.14; H <span class="frac"><span class="num">14.3</span><span class="den">1</span></span> = 14.3. Dividing by 7.14 gives 1.00 and 2.00. Empirical formula CH<sub>2</sub>.</p></div>
+<div class="blk"><p><b>Reflection question.</b> Engines want short chains, and the crude oil holds more long chains than the market needs. Cracking turns the surplus into petrol-sized molecules and into alkenes for plastics.</p></div>
+<div class="blk ib-legend"><b>IB Chemistry badges.</b> <span class="ib-b">SL &middot; S1.4</span> marks an idea that belongs to the SL syllabus, which HL students also study, followed by the syllabus section. <span class="ib-b hl">HL &middot; R3.2</span> marks an idea that belongs to HL only. S is the Structure strand, R is the Reactivity strand and Tool is Tools for chemistry. An idea with no badge, including the history and the places, is context that sits outside the IB syllabus (guide first assessed 2025).</div></div><div id="pages"></div><script>
+(function(){
+var UN=10, HEADL="Industrial Chemistry \u00b7 <b>Case "+UN+"</b>", DATE="Week 20";
+var src=document.getElementById('src'), out=document.getElementById('pages');
+var blocks=[].slice.call(src.children), page=null, pb=null;
+function np(){ page=document.createElement('section'); page.className='page';
+ page.innerHTML='<div class="rh"><span>'+HEADL+'</span><span>'+DATE+'</span></div><div class="pb"></div><div class="pf"><span>Science Department \u00b7 Refined with AI</span><span class="pn"></span></div>';
+ out.appendChild(page); pb=page.querySelector('.pb'); }
+function over(){ return pb.scrollHeight>pb.clientHeight+1; }
+np();
+blocks.forEach(function(b){
+ if(b.classList.contains('np') && pb.children.length) np();
+ pb.appendChild(b);
+ if(over() && pb.children.length>1){
+  pb.removeChild(b);
+  var moved=[b];
+  while(pb.lastElementChild && pb.lastElementChild.classList.contains('keep')){ moved.unshift(pb.lastElementChild); pb.removeChild(pb.lastElementChild); }
+  np(); moved.forEach(function(m){pb.appendChild(m);});
+ }
+});
+[].forEach.call(out.querySelectorAll('.page'),function(p,i){p.querySelector('.pn').textContent=i+1;});
+src.parentNode.removeChild(src);
+})();
+</script></body></html>
