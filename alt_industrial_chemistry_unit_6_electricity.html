@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Industrial Chemistry (eight units) &mdash; Unit VI &mdash; The Magic of Electricity</title><style>
+:root{--ink:#1b1f24;--ink-soft:#4a545e;--rule:#dfe3e8;--paper:#fff;--wash:#f6f7f9;
+ --u1:#8a6d1f;--u1w:#fbf5e4;--u2:#b0412e;--u2w:#fbece8;--u3:#9a4a2a;--u3w:#fbeee8;--u4:#1f6b63;--u4w:#e6f3f1;
+ --u5:#2a5d9f;--u5w:#e8f0fa;--u6:#8a2f4d;--u6w:#fbebf0;--u7:#6d3a8c;--u7w:#f1eaf7;--u8:#3b7d3b;--u8w:#e9f4e9}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:var(--wash)}
+body{margin:0;color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:14.2px;line-height:1.52}
+.sans,.eyebrow,.kicker,.duration,.qh,.ct,h2.sec,.rh,.pf,table.tbl th,.cap{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif}
+#src{display:none}
+.page{width:210mm;height:297mm;margin:10mm auto;background:var(--paper);padding:13mm 15mm 10mm;display:flex;flex-direction:column;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 14px 44px rgba(0,0,0,.08);overflow:hidden;position:relative;border-top:6px solid var(--accent)}
+.rh{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:6px;margin-bottom:10px;border-bottom:1px solid var(--rule)}
+.rh b{color:var(--accent)}
+.pb{flex:1;min-height:0;overflow:hidden}
+.pf{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:6px}
+.pn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:12px;background:var(--wash-accent);color:var(--accent);border:1px solid var(--accent);font-weight:700}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:2px 0 14px}
+.unit-head{display:flex;gap:18px;align-items:flex-start}
+.numeral{flex:0 0 auto;min-width:64px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;background:var(--wash-accent);color:var(--accent);border:1.5px solid var(--accent);font-size:28px;font-weight:600;line-height:1}
+.unit-titles{flex:1;min-width:0}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
+h1{font-size:28px;line-height:1.16;margin:0;font-weight:600;letter-spacing:-.01em}
+.duration{display:inline-block;margin-top:9px;font-size:11.5px;color:var(--ink-soft);border:1px solid var(--rule);border-radius:999px;padding:3px 11px}
+h2.sec{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+h2.sec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:9px}
+p{margin:5px 0}
+.thread{margin:16px 0 0;padding:13px 18px;background:var(--wash-accent);border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
+ul{margin:4px 0 6px;padding:0;list-style:none}
+ul > li{position:relative;padding-left:19px;margin-bottom:7px}
+ul > li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
+ul ul > li::before{border-radius:0;height:2px;top:.75em}
+.eqnline{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+h4.oh,.outline h4{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.eq{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .35em;line-height:1.3}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .45em .12em}
+.frac .den{padding:.12em .45em 0}
+.bl{display:inline-block;min-width:52px;border-bottom:1.5px solid var(--accent);height:1.15em;vertical-align:baseline}
+.bl.s{min-width:30px}
+.bl.w{min-width:130px}
+.frac .bl{min-width:44px}
+.wl{border-bottom:1px solid var(--rule);height:26px}
+.q{margin:11px 0;padding:11px 16px 9px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:9px;background:#fff}
+.qh{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);background:var(--wash-accent);border-radius:999px;padding:2px 11px;margin-bottom:5px}
+.cheat{border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:9px;padding:9px 15px 7px;margin:10px 0;background:#fcfcfd}
+.ct{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:4px}
+table.tbl{border-collapse:separate;border-spacing:0;margin:7px 0;font-size:13px;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:4px 9px;text-align:center}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th:last-child,table.tbl td:last-child{border-right:0}
+table.tbl th{background:var(--wash-accent);color:var(--accent);font-size:11px;letter-spacing:.06em;font-weight:700}
+table.tbl th.rl{text-align:left}
+.ibwrap{display:inline-flex;gap:4px;margin-right:7px;vertical-align:middle}
+.ib-b{display:inline-block;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e7b34;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ib-b.hl{background:#b3261e}
+.ib-legend{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+.rlrow{margin:0 0 4px}
+.rlidea{margin:8px 0 4px;font-weight:600}
+.rlchips{display:flex;flex-wrap:wrap;gap:6px}
+.rlin{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px 0}.rlin a.rl{font-size:9.5px;padding:1px 7px;border-radius:5px;line-height:1.5}
+a.rl{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;text-decoration:none;color:var(--accent);background:var(--wash-accent);border:1px solid var(--accent);border-radius:6px;padding:4px 10px;line-height:1.4}
+table.syl td{text-align:left}
+table.syl td:nth-child(3){white-space:nowrap;text-align:center}
+table.syl th:first-child,table.syl th:nth-child(2){text-align:left}
+table.vt td{min-width:70px;height:28px}
+.cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:7px 0 0}
+.tickq{border:1px solid var(--accent);border-radius:7px;background:var(--wash-accent);padding:6px 11px;margin:8px 0;font-size:13px}
+.tb{display:inline-block;width:12px;height:12px;border:1.5px solid var(--accent);border-radius:3px;vertical-align:middle;background:#fff}
+.pics{display:flex;justify-content:center;gap:14px}
+figure{margin:0;text-align:center}
+figcaption{font-style:italic;font-size:12px;color:var(--ink-soft)}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;border-radius:0;page-break-after:always}}
+@page{size:A4;margin:0}
+
+.ib-legend{display:none}
+</style></head><body style="--accent:var(--u6);--wash-accent:var(--u6w)"><div id="src"><div class="blk"><p class="eyebrow">Science Department &middot; Industrial Chemistry</p><div class="unit-head"><div class="numeral">VI</div><div class="unit-titles"><p class="kicker">The 1890s</p><h1>The Magic of Electricity</h1><span class="duration">Weeks 17–18 · electrolysis · energy cost · energy flows</span></div></div></div>
+<div class="blk thread"><strong>The thread:</strong> In the 1890s an electric current became a chemical tool. It could pull the most reactive metals out of their compounds, which no furnace could do, and split salt into chlorine and sodium hydroxide (CARE: CORROSIVE!). The new electrochemical works were built where the electricity was, and the Frankfurt area was one of the places, with a chlorine works at Griesheim in the west of the city. The electricity bill is a major cost of every product in this unit, so the chemistry and the energy accounts go together.</div>
+<h2 class="sec keep">Learning objectives</h2>
+<div class="blk thread"><p><b>By the end of this unit you should be able to:</b></p><ul><li>write the half-equations for an electrolysis and predict the products at each electrode;</li><li>calculate the mass of a product from the current and the time;</li><li>estimate an enthalpy change from bond energies;</li><li>explain where an industrial process spends its energy.</li></ul></div>
+<h2 class="sec keep">In this unit</h2>
+<div class="blk keep"><h4 class="oh">Electrolysis</h4><ul class="content"><li><b>Molten and aqueous electrolytes</b> — which ions move to which electrode, and what is made at each.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Half-equations at each electrode</b> — reduction at the cathode, oxidation at the anode, using the half-equation skills from Unit IV.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Aluminium from bauxite</b> — <span class="eqn">Al<sub>2</sub>O<sub>3</sub></span> dissolved in molten cryolite so you do not have to melt it; the reactions at each electrode; why the carbon anodes burn away and have to be replaced; and why the electricity bill is the largest cost.<div class="eqnline">cathode: Al<sup>3+</sup> + 3e<sup>−</sup> → Al    anode: 2O<sup>2−</sup> → O<sub>2</sub> + 4e<sup>−</sup></div></li></ul></div>
+<div class="blk"><ul class="content"><li><b>Salt solution (brine)</b> — chlorine at the anode, hydrogen at the cathode, and sodium hydroxide solution (CARE: CORROSIVE!) left in the cell. Three products from one cheap raw material.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Quantitative electrolysis</h4><ul class="content"><li><b>Charge</b> is the current multiplied by the time, in seconds:<div class="eqnline">charge, Q (coulombs) = current, I (amps) × time, t (seconds)</div></li></ul></div>
+<div class="blk"><ul class="content"><li><b>Moles of electrons</b> pass in proportion to the charge:<div class="eqnline">moles of electrons = <span class="frac"><span class="num">charge, Q</span><span class="den">96 500</span></span></div></li></ul></div>
+<div class="blk"><ul class="content"><li>Then use the half-equation to turn moles of electrons into moles of product, and the molar mass to turn those into grams. Three electrons make one mole of aluminium, so it takes three times as much charge as sodium for the same number of moles.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Fuel cells</h4><ul class="content"><li>The hydrogen–oxygen fuel cell is electrolysis run backwards: the reaction between hydrogen and oxygen produces the current.<div class="eqnline">2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O</div></li></ul></div>
+<div class="blk"><ul class="content"><li>Where the hydrogen comes from, and what that does to the claim that the only product is water.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Energy flows in industry</h4><ul class="content"><li><b>Bond energies</b> — add up the energy taken in to break bonds and the energy given out in making bonds:<div class="eqnline">ΔH = energy taken in breaking bonds − energy given out making bonds</div></li></ul></div>
+<div class="blk"><ul class="content"><li><b>Energy cost per tonne</b> — the electricity for a tonne of aluminium compared with the heat for a tonne of iron, and why smelters sit beside cheap power.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Heat integration</b> — using the heat from one exothermic step to drive another, as the Contact plant of Unit III does with its steam.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Reading an energy-level diagram of a whole process</b> and finding where the energy goes.</li></ul></div>
+<h2 class="sec keep">Key ideas</h2>
+<div class="blk cheat"><div class="ct">From current to mass</div><div class="eq">charge, Q = current, I &times; time, t</div><div class="eq">moles of electrons = <span class="frac"><span class="num">charge, Q</span><span class="den">96 500</span></span></div><p>The time must be in seconds. Use the half-equation to turn moles of electrons into moles of product.</p></div>
+<div class="blk cheat"><div class="ct">Bond energies</div><div class="eq">&Delta;H = energy taken in to break bonds &minus; energy given out making bonds</div></div>
+<h2 class="sec keep">Sample questions</h2>
+<div class="blk"><p>Working earns marks even when the final answer is wrong, so you should show every step.</p></div>
+<div class="blk q"><div class="qh">Question 1</div><p>A current of 60 000 A runs for 2.0 hours in an aluminium cell. You should find the mass of aluminium made (Al = 27 g per mole).</p><div class="eq">Al<sup>3+</sup> + 3e<sup>&minus;</sup> &rarr; Al</div><div class="eq">time = <span class="bl"></span> s &nbsp;&nbsp; charge, Q = <span class="bl"></span> C</div><div class="eq">moles of electrons = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den">96 500</span></span> = <span class="bl"></span> mol &nbsp;&nbsp; moles of aluminium = <span class="bl"></span> mol</div><div class="eq">mass of aluminium = <span class="bl"></span> &times; 27 = <span class="bl"></span> g</div></div>
+<div class="blk q"><div class="qh">Question 2</div><p>Bond energies in kJ mol<sup>&minus;1</sup>: H&ndash;H 436, Cl&ndash;Cl 243, H&ndash;Cl 432. You should estimate &Delta;H for the reaction below.</p><div class="eq">H<sub>2</sub> + Cl<sub>2</sub> &rarr; 2HCl</div><div class="eq">bonds broken: <span class="bl"></span> + <span class="bl"></span> = <span class="bl"></span> kJ &nbsp;&nbsp; bonds made: 2 &times; <span class="bl"></span> = <span class="bl"></span> kJ</div><div class="eq">&Delta;H = <span class="bl"></span> &minus; <span class="bl"></span> = <span class="bl"></span> kJ mol<sup>&minus;1</sup></div></div>
+<div class="blk q"><div class="qh">Question 3</div><p>Molten lead(II) bromide is electrolysed and 0.200 mol of electrons pass. You should write the half-equations, then find the mass of lead (Pb = 207 g per mole) and the volume of bromine vapour at room temperature and pressure.</p><div class="eq">cathode: <span class="bl w"></span> &nbsp;&nbsp; anode: <span class="bl w"></span></div><div class="eq">moles of lead = <span class="bl"></span> mol &nbsp;&nbsp; mass = <span class="bl"></span> g</div><div class="eq">moles of bromine = <span class="bl"></span> mol &nbsp;&nbsp; volume = <span class="bl"></span> dm<sup>3</sup></div></div>
+<h2 class="sec keep">Underlying ideas: definitions to learn</h2>
+<div class="blk"><ul><li><b>Electrolysis</b>: the use of an electric current to decompose a molten or dissolved ionic compound.</li><li><b>Cathode</b>: the electrode where reduction happens. The <b>anode</b> is where oxidation happens.</li><li><b>Charge</b>: current multiplied by time, in coulombs, with the time in seconds.</li><li><b>Fuel cell</b>: a cell in which the reaction of a fuel with oxygen produces an electric current.</li></ul></div>
+<h2 class="sec keep">Reflection question</h2>
+<div class="blk q"><p>You should write two sentences to explain why a hydrogen fuel cell does not always have water as its only environmental cost.</p><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+<h2 class="sec keep np">Answers for checking</h2>
+<div class="blk"><p><b>Question 1.</b> Time = 2.0 &times; 3600 = 7200 s. Q = 60 000 &times; 7200 = 4.32 &times; 10<sup>8</sup> C. Moles of electrons = <span class="frac"><span class="num">4.32 &times; 10<sup>8</sup></span><span class="den">96 500</span></span> = 4477 mol. Moles of aluminium = <span class="frac"><span class="num">4477</span><span class="den">3</span></span> = 1492 mol. Mass = 1492 &times; 27 = 40 300 g, about 40.3 kg.</p></div><div class="blk"><p><b>Question 2.</b> Broken: 436 + 243 = 679 kJ. Made: 2 &times; 432 = 864 kJ. &Delta;H = 679 &minus; 864 = &minus;185 kJ mol<sup>&minus;1</sup>.</p></div><div class="blk"><p><b>Question 3.</b> Cathode: Pb<sup>2+</sup> + 2e<sup>&minus;</sup> &rarr; Pb. Anode: 2Br<sup>&minus;</sup> &rarr; Br<sub>2</sub> + 2e<sup>&minus;</sup>. Moles of lead = <span class="frac"><span class="num">0.200</span><span class="den">2</span></span> = 0.100 mol, mass 0.100 &times; 207 = 20.7 g. Moles of bromine = 0.100 mol, volume 0.100 &times; 24 = 2.4 dm<sup>3</sup>.</p></div>
+<div class="blk"><p><b>Reflection question.</b> The cell itself makes only water, but the hydrogen has to be made somewhere, and most of it comes from steam reforming of methane, which releases carbon dioxide.</p></div></div><div id="pages"></div><script>
+(function(){
+var UN="VI", HEADL="Industrial Chemistry \u00b7 <b>Unit "+UN+"</b>", DATE="Weeks 17–18";
+var src=document.getElementById('src'), out=document.getElementById('pages');
+var blocks=[].slice.call(src.children), page=null, pb=null;
+function np(){ page=document.createElement('section'); page.className='page';
+ page.innerHTML='<div class="rh"><span>'+HEADL+'</span><span>'+DATE+'</span></div><div class="pb"></div><div class="pf"><span>Science Department \u00b7 Refined with AI</span><span class="pn"></span></div>';
+ out.appendChild(page); pb=page.querySelector('.pb'); }
+function over(){ return pb.scrollHeight>pb.clientHeight+1; }
+np();
+blocks.forEach(function(b){
+ if(b.classList.contains('np') && pb.children.length) np();
+ pb.appendChild(b);
+ if(over() && pb.children.length>1){
+  pb.removeChild(b);
+  var moved=[b];
+  while(pb.lastElementChild && pb.lastElementChild.classList.contains('keep')){ moved.unshift(pb.lastElementChild); pb.removeChild(pb.lastElementChild); }
+  np(); moved.forEach(function(m){pb.appendChild(m);});
+ }
+});
+[].forEach.call(out.querySelectorAll('.page'),function(p,i){p.querySelector('.pn').textContent=i+1;});
+src.parentNode.removeChild(src);
+})();
+</script></body></html>

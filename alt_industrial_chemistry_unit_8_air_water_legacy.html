@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Industrial Chemistry (eight units) &mdash; Unit VIII &mdash; Air, Water and the Industrial Legacy</title><style>
+:root{--ink:#1b1f24;--ink-soft:#4a545e;--rule:#dfe3e8;--paper:#fff;--wash:#f6f7f9;
+ --u1:#8a6d1f;--u1w:#fbf5e4;--u2:#b0412e;--u2w:#fbece8;--u3:#9a4a2a;--u3w:#fbeee8;--u4:#1f6b63;--u4w:#e6f3f1;
+ --u5:#2a5d9f;--u5w:#e8f0fa;--u6:#8a2f4d;--u6w:#fbebf0;--u7:#6d3a8c;--u7w:#f1eaf7;--u8:#3b7d3b;--u8w:#e9f4e9}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:var(--wash)}
+body{margin:0;color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:14.2px;line-height:1.52}
+.sans,.eyebrow,.kicker,.duration,.qh,.ct,h2.sec,.rh,.pf,table.tbl th,.cap{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif}
+#src{display:none}
+.page{width:210mm;height:297mm;margin:10mm auto;background:var(--paper);padding:13mm 15mm 10mm;display:flex;flex-direction:column;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 14px 44px rgba(0,0,0,.08);overflow:hidden;position:relative;border-top:6px solid var(--accent)}
+.rh{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:6px;margin-bottom:10px;border-bottom:1px solid var(--rule)}
+.rh b{color:var(--accent)}
+.pb{flex:1;min-height:0;overflow:hidden}
+.pf{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:6px}
+.pn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:12px;background:var(--wash-accent);color:var(--accent);border:1px solid var(--accent);font-weight:700}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:2px 0 14px}
+.unit-head{display:flex;gap:18px;align-items:flex-start}
+.numeral{flex:0 0 auto;min-width:64px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;background:var(--wash-accent);color:var(--accent);border:1.5px solid var(--accent);font-size:28px;font-weight:600;line-height:1}
+.unit-titles{flex:1;min-width:0}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
+h1{font-size:28px;line-height:1.16;margin:0;font-weight:600;letter-spacing:-.01em}
+.duration{display:inline-block;margin-top:9px;font-size:11.5px;color:var(--ink-soft);border:1px solid var(--rule);border-radius:999px;padding:3px 11px}
+h2.sec{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+h2.sec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:9px}
+p{margin:5px 0}
+.thread{margin:16px 0 0;padding:13px 18px;background:var(--wash-accent);border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
+ul{margin:4px 0 6px;padding:0;list-style:none}
+ul > li{position:relative;padding-left:19px;margin-bottom:7px}
+ul > li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
+ul ul > li::before{border-radius:0;height:2px;top:.75em}
+.eqnline{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+h4.oh,.outline h4{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.eq{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .35em;line-height:1.3}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .45em .12em}
+.frac .den{padding:.12em .45em 0}
+.bl{display:inline-block;min-width:52px;border-bottom:1.5px solid var(--accent);height:1.15em;vertical-align:baseline}
+.bl.s{min-width:30px}
+.bl.w{min-width:130px}
+.frac .bl{min-width:44px}
+.wl{border-bottom:1px solid var(--rule);height:26px}
+.q{margin:11px 0;padding:11px 16px 9px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:9px;background:#fff}
+.qh{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);background:var(--wash-accent);border-radius:999px;padding:2px 11px;margin-bottom:5px}
+.cheat{border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:9px;padding:9px 15px 7px;margin:10px 0;background:#fcfcfd}
+.ct{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:4px}
+table.tbl{border-collapse:separate;border-spacing:0;margin:7px 0;font-size:13px;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:4px 9px;text-align:center}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th:last-child,table.tbl td:last-child{border-right:0}
+table.tbl th{background:var(--wash-accent);color:var(--accent);font-size:11px;letter-spacing:.06em;font-weight:700}
+table.tbl th.rl{text-align:left}
+.ibwrap{display:inline-flex;gap:4px;margin-right:7px;vertical-align:middle}
+.ib-b{display:inline-block;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e7b34;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ib-b.hl{background:#b3261e}
+.ib-legend{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+.rlrow{margin:0 0 4px}
+.rlidea{margin:8px 0 4px;font-weight:600}
+.rlchips{display:flex;flex-wrap:wrap;gap:6px}
+.rlin{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px 0}.rlin a.rl{font-size:9.5px;padding:1px 7px;border-radius:5px;line-height:1.5}
+a.rl{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;text-decoration:none;color:var(--accent);background:var(--wash-accent);border:1px solid var(--accent);border-radius:6px;padding:4px 10px;line-height:1.4}
+table.syl td{text-align:left}
+table.syl td:nth-child(3){white-space:nowrap;text-align:center}
+table.syl th:first-child,table.syl th:nth-child(2){text-align:left}
+table.vt td{min-width:70px;height:28px}
+.cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:7px 0 0}
+.tickq{border:1px solid var(--accent);border-radius:7px;background:var(--wash-accent);padding:6px 11px;margin:8px 0;font-size:13px}
+.tb{display:inline-block;width:12px;height:12px;border:1.5px solid var(--accent);border-radius:3px;vertical-align:middle;background:#fff}
+.pics{display:flex;justify-content:center;gap:14px}
+figure{margin:0;text-align:center}
+figcaption{font-style:italic;font-size:12px;color:var(--ink-soft)}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;border-radius:0;page-break-after:always}}
+@page{size:A4;margin:0}
+
+.ib-legend{display:none}
+</style></head><body style="--accent:var(--u8);--wash-accent:var(--u8w)"><div id="src"><div class="blk"><p class="eyebrow">Science Department &middot; Industrial Chemistry</p><div class="unit-head"><div class="numeral">VIII</div><div class="unit-titles"><p class="kicker">The industrial legacy</p><h1>Air, Water and the Industrial Legacy</h1><span class="duration">Weeks 21–22 · air quality · climate · water · closing project</span></div></div></div>
+<div class="blk thread"><strong>The thread:</strong> From the industrial Rhine–Main region of 1930 to the air and water we live with now. Every plant we have read in this course made something we wanted, and also put something into the air or the water. Here the chemistry becomes the evidence for a decision, and the closing project asks you to make one.</div>
+<h2 class="sec keep">Learning objectives</h2>
+<div class="blk thread"><p><b>By the end of this unit you should be able to:</b></p><ul><li>explain how a pollutant forms and how chemistry removes it;</li><li>calculate the carbon dioxide from burning a given mass of fuel;</li><li>interpret a concentration in parts per million;</li><li>present a flowsheet, a mass balance and a reasoned decision for a plant.</li></ul></div>
+<h2 class="sec keep">In this unit</h2>
+<div class="blk keep"><h4 class="oh">Air quality</h4><ul class="content"><li><b>What is in clean air</b>, and the pollutants that come from burning fuels and running plants: carbon monoxide, nitrogen oxides, sulfur dioxide and particulates.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Acid rain</b> — sulfur dioxide, the same gas as Stage 1 of the Contact process in Unit III, dissolving and oxidising to sulfuric acid in the atmosphere.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>The catalytic converter</b> — platinum and rhodium turning carbon monoxide and nitrogen oxides into carbon dioxide and nitrogen:<div class="eqnline">2CO + 2NO → 2CO<sub>2</sub> + N<sub>2</sub></div>A transition metal catalyst again, as in Units IV and V.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Concentrations of pollutants</b> in parts per million, and what the figures mean.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Climate and the carbon cycle</h4><ul class="content"><li><b>The greenhouse effect</b> — which gases absorb infrared radiation and why.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>The carbon cycle</b> — where carbon dioxide comes from and where it goes.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Carbon dioxide from a fuel</b> — burning 114 g of octane, 1 mol, gives 8 mol of carbon dioxide, which is 352 g:<div class="eqnline">C<sub>8</sub>H<sub>18</sub> + 12.5O<sub>2</sub> → 8CO<sub>2</sub> + 9H<sub>2</sub>O</div><div class="eqnline">mass of carbon dioxide per tonne of octane = <span class="frac"><span class="num">352</span><span class="den">114</span></span> = 3.1 tonnes</div></li></ul></div>
+<div class="blk"><ul class="content"><li><b>The footprint of the processes we have studied</b> — the steam reforming behind ammonia, the coke in the blast furnace, the electricity for aluminium.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Water</h4><ul class="content"><li><b>Water treatment</b> — removing solids, killing microbes, and the chemistry of each stage.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Fertiliser run-off</b> — nitrate and phosphate in rivers, and what they do to the life in the water. It is the legacy of the nitrogen chemistry of Unit V.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Testing water</b> — the tests for ions and gases from earlier units, now used on a real sample.</li></ul></div>
+<div class="blk keep"><h4 class="oh">The closing project</h4><ul class="content"><li><b>Draw a flowsheet of your own</b> — a plant for a product from this course, with the symbols and streams of Unit III, a mass balance, the conditions and why you chose them.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Put it in its place</b> — where it would be built in the Rhine–Main region, what it needs from the rivers and railways, and what it puts into the air and water.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Decide</b> — using the chemistry, set out the case for and against building it.</li></ul></div>
+<h2 class="sec keep">Key ideas</h2>
+<div class="blk cheat"><div class="ct">Parts per million</div><div class="eq">volume of pollutant = <span class="frac"><span class="num">concentration in ppm &times; volume of air</span><span class="den">1 000 000</span></span></div></div>
+<div class="blk cheat"><div class="ct">The closing project</div><p>Your plant needs a flowsheet with the symbols and streams of Unit III, a mass balance, the conditions with reasons, a place in the Rhine&ndash;Main region, and a decision for or against building it.</p></div>
+<h2 class="sec keep">Sample questions</h2>
+<div class="blk"><p>Working earns marks even when the final answer is wrong, so you should show every step.</p></div>
+<div class="blk q"><div class="qh">Question 1</div><p>570 g of octane, C<sub>8</sub>H<sub>18</sub> (114 g per mole), burns completely. CO<sub>2</sub> = 44 g per mole.</p><div class="eq">C<sub>8</sub>H<sub>18</sub> + 12.5O<sub>2</sub> &rarr; 8CO<sub>2</sub> + 9H<sub>2</sub>O</div><div class="eq">moles of octane = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> mol &nbsp;&nbsp; moles of CO<sub>2</sub> = <span class="bl s"></span> &times; <span class="bl"></span> = <span class="bl"></span> mol</div><div class="eq">mass of CO<sub>2</sub> = <span class="bl"></span> &times; 44 = <span class="bl"></span> g</div></div>
+<div class="blk q"><div class="qh">Question 2</div><p>A room holds 40 000 dm<sup>3</sup> of air, which is 40 000 000 cm<sup>3</sup>. The air has 0.50 parts per million of sulfur dioxide by volume. You should find the volume of sulfur dioxide, and write the overall equation for its conversion to sulfuric acid in the atmosphere.</p><div class="eq">volume = <span class="frac"><span class="num"><span class="bl"></span> &times; 40 000 000</span><span class="den">1 000 000</span></span> = <span class="bl"></span> cm<sup>3</sup></div><div class="eq"><span class="bl w"></span></div></div>
+<div class="blk q"><div class="qh">Question 3</div><p>You should explain how fertiliser on a field can harm the life in a river, in three linked steps. <div class="wl"></div><div class="wl"></div><div class="wl"></div></p></div>
+<h2 class="sec keep">Underlying ideas: definitions to learn</h2>
+<div class="blk"><ul><li><b>Parts per million</b>: the number of volumes of a gas in every million volumes of air.</li><li><b>Greenhouse gas</b>: a gas that absorbs infrared radiation and so warms the atmosphere.</li><li><b>Catalytic converter</b>: a device that uses a platinum and rhodium catalyst to turn pollutant gases into harmless ones.</li><li><b>Run-off</b>: water that carries dissolved fertiliser from fields into streams and rivers.</li></ul></div>
+<h2 class="sec keep">Reflection question</h2>
+<div class="blk q"><p>You should write two sentences to set out one reason for and one reason against building your closing-project plant beside the Rhine.</p><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+<h2 class="sec keep np">Answers for checking</h2>
+<div class="blk"><p><b>Question 1.</b> Moles of octane = <span class="frac"><span class="num">570</span><span class="den">114</span></span> = 5.00 mol. Moles of CO<sub>2</sub> = 8 &times; 5.00 = 40.0 mol. Mass = 40.0 &times; 44 = 1760 g = 1.76 kg.</p></div><div class="blk"><p><b>Question 2.</b> Volume = <span class="frac"><span class="num">0.50 &times; 40 000 000</span><span class="den">1 000 000</span></span> = 20 cm<sup>3</sup>. 2SO<sub>2</sub> + O<sub>2</sub> + 2H<sub>2</sub>O &rarr; 2H<sub>2</sub>SO<sub>4</sub>.</p></div><div class="blk"><p><b>Question 3.</b> Nitrate and phosphate wash into the river and feed algae, which grow quickly and then die. Bacteria that break down the dead algae use up the dissolved oxygen, and fish and other animals die.</p></div>
+<div class="blk"><p><b>Reflection question.</b> For: the river gives cooling water and cheap bulk transport. Against: any leak or run-off reaches the river and everyone downstream. A reasoned answer uses the chemistry of the plant to weigh the two.</p></div></div><div id="pages"></div><script>
+(function(){
+var UN="VIII", HEADL="Industrial Chemistry \u00b7 <b>Unit "+UN+"</b>", DATE="Weeks 21–22";
+var src=document.getElementById('src'), out=document.getElementById('pages');
+var blocks=[].slice.call(src.children), page=null, pb=null;
+function np(){ page=document.createElement('section'); page.className='page';
+ page.innerHTML='<div class="rh"><span>'+HEADL+'</span><span>'+DATE+'</span></div><div class="pb"></div><div class="pf"><span>Science Department \u00b7 Refined with AI</span><span class="pn"></span></div>';
+ out.appendChild(page); pb=page.querySelector('.pb'); }
+function over(){ return pb.scrollHeight>pb.clientHeight+1; }
+np();
+blocks.forEach(function(b){
+ if(b.classList.contains('np') && pb.children.length) np();
+ pb.appendChild(b);
+ if(over() && pb.children.length>1){
+  pb.removeChild(b);
+  var moved=[b];
+  while(pb.lastElementChild && pb.lastElementChild.classList.contains('keep')){ moved.unshift(pb.lastElementChild); pb.removeChild(pb.lastElementChild); }
+  np(); moved.forEach(function(m){pb.appendChild(m);});
+ }
+});
+[].forEach.call(out.querySelectorAll('.page'),function(p,i){p.querySelector('.pn').textContent=i+1;});
+src.parentNode.removeChild(src);
+})();
+</script></body></html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Industrial Chemistry (eight units) &mdash; Unit II &mdash; Salts, Solutions and Crystals</title><style>
+:root{--ink:#1b1f24;--ink-soft:#4a545e;--rule:#dfe3e8;--paper:#fff;--wash:#f6f7f9;
+ --u1:#8a6d1f;--u1w:#fbf5e4;--u2:#b0412e;--u2w:#fbece8;--u3:#9a4a2a;--u3w:#fbeee8;--u4:#1f6b63;--u4w:#e6f3f1;
+ --u5:#2a5d9f;--u5w:#e8f0fa;--u6:#8a2f4d;--u6w:#fbebf0;--u7:#6d3a8c;--u7w:#f1eaf7;--u8:#3b7d3b;--u8w:#e9f4e9}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:var(--wash)}
+body{margin:0;color:var(--ink);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;font-size:14.2px;line-height:1.52}
+.sans,.eyebrow,.kicker,.duration,.qh,.ct,h2.sec,.rh,.pf,table.tbl th,.cap{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif}
+#src{display:none}
+.page{width:210mm;height:297mm;margin:10mm auto;background:var(--paper);padding:13mm 15mm 10mm;display:flex;flex-direction:column;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.06),0 14px 44px rgba(0,0,0,.08);overflow:hidden;position:relative;border-top:6px solid var(--accent)}
+.rh{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:6px;margin-bottom:10px;border-bottom:1px solid var(--rule)}
+.rh b{color:var(--accent)}
+.pb{flex:1;min-height:0;overflow:hidden}
+.pf{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--ink-soft);border-top:1px solid var(--rule);padding-top:6px}
+.pn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:12px;background:var(--wash-accent);color:var(--accent);border:1px solid var(--accent);font-weight:700}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft);margin:2px 0 14px}
+.unit-head{display:flex;gap:18px;align-items:flex-start}
+.numeral{flex:0 0 auto;min-width:64px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;background:var(--wash-accent);color:var(--accent);border:1.5px solid var(--accent);font-size:28px;font-weight:600;line-height:1}
+.unit-titles{flex:1;min-width:0}
+.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 6px}
+h1{font-size:28px;line-height:1.16;margin:0;font-weight:600;letter-spacing:-.01em}
+.duration{display:inline-block;margin-top:9px;font-size:11.5px;color:var(--ink-soft);border:1px solid var(--rule);border-radius:999px;padding:3px 11px}
+h2.sec{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+h2.sec::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:9px}
+p{margin:5px 0}
+.thread{margin:16px 0 0;padding:13px 18px;background:var(--wash-accent);border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
+ul{margin:4px 0 6px;padding:0;list-style:none}
+ul > li{position:relative;padding-left:19px;margin-bottom:7px}
+ul > li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.8}
+ul ul > li::before{border-radius:0;height:2px;top:.75em}
+.eqnline{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+h4.oh,.outline h4{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+.eq{display:block;text-align:center;white-space:nowrap;margin:9px 0;padding:7px 10px;background:var(--wash);border:1px solid var(--rule);border-radius:6px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .35em;line-height:1.3}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 .45em .12em}
+.frac .den{padding:.12em .45em 0}
+.bl{display:inline-block;min-width:52px;border-bottom:1.5px solid var(--accent);height:1.15em;vertical-align:baseline}
+.bl.s{min-width:30px}
+.bl.w{min-width:130px}
+.frac .bl{min-width:44px}
+.wl{border-bottom:1px solid var(--rule);height:26px}
+.q{margin:11px 0;padding:11px 16px 9px;border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:9px;background:#fff}
+.qh{display:inline-block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);background:var(--wash-accent);border-radius:999px;padding:2px 11px;margin-bottom:5px}
+.cheat{border:1px solid var(--rule);border-top:3px solid var(--accent);border-radius:9px;padding:9px 15px 7px;margin:10px 0;background:#fcfcfd}
+.ct{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:4px}
+table.tbl{border-collapse:separate;border-spacing:0;margin:7px 0;font-size:13px;border:1px solid var(--rule);border-radius:7px;overflow:hidden}
+table.tbl th,table.tbl td{border-bottom:1px solid var(--rule);border-right:1px solid var(--rule);padding:4px 9px;text-align:center}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl th:last-child,table.tbl td:last-child{border-right:0}
+table.tbl th{background:var(--wash-accent);color:var(--accent);font-size:11px;letter-spacing:.06em;font-weight:700}
+table.tbl th.rl{text-align:left}
+.ibwrap{display:inline-flex;gap:4px;margin-right:7px;vertical-align:middle}
+.ib-b{display:inline-block;font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#1e7b34;border-radius:4px;padding:1px 6px;line-height:1.5;white-space:nowrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ib-b.hl{background:#b3261e}
+.ib-legend{margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
+.rlrow{margin:0 0 4px}
+.rlidea{margin:8px 0 4px;font-weight:600}
+.rlchips{display:flex;flex-wrap:wrap;gap:6px}
+.rlin{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 2px 0}.rlin a.rl{font-size:9.5px;padding:1px 7px;border-radius:5px;line-height:1.5}
+a.rl{font-family:ui-sans-serif,"Helvetica Neue",Arial,sans-serif;font-size:12.5px;text-decoration:none;color:var(--accent);background:var(--wash-accent);border:1px solid var(--accent);border-radius:6px;padding:4px 10px;line-height:1.4}
+table.syl td{text-align:left}
+table.syl td:nth-child(3){white-space:nowrap;text-align:center}
+table.syl th:first-child,table.syl th:nth-child(2){text-align:left}
+table.vt td{min-width:70px;height:28px}
+.cap{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);margin:7px 0 0}
+.tickq{border:1px solid var(--accent);border-radius:7px;background:var(--wash-accent);padding:6px 11px;margin:8px 0;font-size:13px}
+.tb{display:inline-block;width:12px;height:12px;border:1.5px solid var(--accent);border-radius:3px;vertical-align:middle;background:#fff}
+.pics{display:flex;justify-content:center;gap:14px}
+figure{margin:0;text-align:center}
+figcaption{font-style:italic;font-size:12px;color:var(--ink-soft)}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;border-radius:0;page-break-after:always}}
+@page{size:A4;margin:0}
+
+.ib-legend{display:none}
+</style></head><body style="--accent:var(--u2);--wash-accent:var(--u2w)"><div id="src"><div class="blk"><p class="eyebrow">Science Department &middot; Industrial Chemistry</p><div class="unit-head"><div class="numeral">II</div><div class="unit-titles"><p class="kicker">The chemical works of the 1860s and 1870s</p><h1>Salts, Solutions and Crystals</h1><span class="duration">Weeks 4–6 · periodic table · electron structure · acids and bases · titration · ionic lattices</span></div></div></div>
+<div class="blk thread"><strong>The thread:</strong> In the 1860s chemists sorted the elements into a table without knowing why it worked, while the first large chemical works made acids, alkalis and salts by the tonne. Fifty years later the electron explained the table. You will follow that story in order, the pattern first and then the reason, and use it to understand salts: why they have the properties they do, how they are made, and how to measure them exactly.</div>
+<h2 class="sec keep">Learning objectives</h2>
+<div class="blk thread"><p><b>By the end of this unit you should be able to:</b></p><ul><li>explain a trend across a period or down a group using nuclear charge, shielding and distance;</li><li>choose the method that makes a given salt, and write the equation;</li><li>carry out a titration calculation from the volumes and one concentration;</li><li>predict the volume of gas a reaction gives.</li></ul></div>
+<h2 class="sec keep">In this unit</h2>
+<div class="blk keep"><h4 class="oh">The Periodic Table: the pattern</h4><ul class="content"><li><b>Newlands’ law of octaves (1866)</b> — a real pattern that was not taken seriously at the time, and which fell apart after calcium.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Lothar Meyer and Mendeleev (1869)</b> — putting the elements in order of atomic mass, leaving gaps, and predicting the missing elements. When eka-silicon turned up as germanium, the table was taken seriously.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Moseley</b> and the switch to <b>atomic number</b>, which sorted out the awkward pairs: argon and potassium, tellurium and iodine.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Inside the atom: the reason</h4><ul class="content"><li>Protons, neutrons and electrons; atomic number and mass number.</li></ul></div>
+<div class="blk"><ul class="content"><li>Shells, then <b>sub-shells</b> (s, p, d, f), then orbitals, and how many electrons fit in each.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>The Aufbau principle</b>, with Pauli and Hund’s rule; writing full and shorthand configurations and drawing orbital-box diagrams.</li></ul></div>
+<div class="blk"><ul class="content"><li>The odd <b>4s and 3d ordering</b>, the exceptions at <b>chromium and copper</b>, and the rule that transition metals lose their 4s electrons first when they form ions.</li></ul></div>
+<div class="blk"><ul class="content"><li>Reading the table as s, p, d and f blocks — once you see this, the shape of the periodic table is no longer arbitrary.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Periodicity: trends and their causes</h4><ul class="content"><li>Across a period and down a group: <b>atomic radius, ionisation energy</b> and <b>electronegativity</b>, explained by nuclear charge, shielding and distance. You will be asked for the explanation, not just the trend.</li></ul></div>
+<div class="blk keep"><h4 class="oh">The groups that make salts</h4><ul class="content"><li><b>Group I</b> — how reactivity with water changes down the group, and why losing that one electron gets easier.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Group VII</b> — trends in colour, volatility and reactivity, and <b>displacement reactions</b> as a direct test of which halogen is the more reactive. Unit IV explains these as electron transfer.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Group 0</b> — full outer shells, and what we use the noble gases for.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Ionic lattices and crystals</h4><ul class="content"><li>Why a crystal of sodium chloride is a cube: each ion is surrounded by six of the opposite charge in a repeating lattice.</li></ul></div>
+<div class="blk"><ul class="content"><li>Ionic radius and charge, and why they change the melting point of a salt.</li></ul></div>
+<div class="blk"><ul class="content"><li>Solubility, and predicting which combination of ions gives a precipitate.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Ammonia and ammonium salts</h4><ul class="content"><li><b>Ammonia is a weak base</b>. It is made by the Haber process, which we meet in Unit V:<div class="eqnline">NH<sub>3</sub> + H<sub>2</sub>O ⇌ NH<sub>4</sub><sup>+</sup> + OH<sup>−</sup></div>You will meet the ammonium ion and the dative covalent bond that makes it.</li></ul></div>
+<div class="blk"><ul class="content"><li>Ammonium salts as fertilisers, what NPK means, and the test for an ammonium ion using warm sodium hydroxide solution (CARE: CORROSIVE!).</li></ul></div>
+<div class="blk keep"><h4 class="oh">What an acid actually is</h4><ul class="content"><li><b>From Arrhenius to Brønsted–Lowry</b>: you move from “an acid makes <span class="eqn">H<sup>+</sup></span> in water” to the better idea of a <b>proton donor and a proton acceptor</b>, and conjugate acid–base pairs.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Strong and weak</b> is about how much the acid splits up. <b>Concentrated and dilute</b> is about how much water you added. These are not the same thing, and mixing them up is a common mistake in this topic.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>The pH scale</b> and what a logarithmic scale means; indicators and the ranges they work over; universal indicator against a pH probe.</li></ul></div>
+<div class="blk"><ul class="content"><li>The reactions of acids, with a balanced equation for each:<ul><li>acid + metal → salt + hydrogen</li><li>acid + base or alkali → salt + water</li><li>acid + carbonate ions (from a metal carbonate) → salt + water + carbon dioxide</li></ul></li></ul></div>
+<div class="blk"><ul class="content"><li><b>Neutralisation</b> is really just:<div class="eqnline">H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)</div>You will make salts by titration, by adding excess solid, and by precipitation.</li></ul></div>
+<div class="blk keep"><h4 class="oh">Measuring it</h4><ul class="content"><li><b>Titration</b> — making a standard solution, good technique, getting concordant titres, and choosing the right indicator.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Moles in solution</b>, with the volume in cm<sup>3</sup> and the concentration in mol dm<sup>−3</sup>:<div class="eqnline">number of moles, n = <span class="frac"><span class="num">concentration × volume</span><span class="den">1000</span></span></div></li></ul></div>
+<div class="blk"><ul class="content"><li><b>A worked titration</b>: 20.0 cm<sup>3</sup> of 0.100 mol dm<sup>−3</sup> hydrochloric acid neutralises 25.0 cm<sup>3</sup> of sodium hydroxide solution (CARE: CORROSIVE!).<div class="eqnline">moles of acid = <span class="frac"><span class="num">0.100 × 20.0</span><span class="den">1000</span></span> = 0.00200 mol</div>The equation is one to one, so 0.00200 mol of sodium hydroxide (CARE: CORROSIVE!) was in the 25.0 cm<sup>3</sup>:<div class="eqnline">concentration = <span class="frac"><span class="num">0.00200 × 1000</span><span class="den">25.0</span></span> = 0.0800 mol dm<sup>−3</sup></div></li></ul></div>
+<div class="blk"><ul class="content"><li><b>Gas volumes</b> from reactions: volume of gas in cm<sup>3</sup> = number of moles × 24 000, at room temperature and pressure.</li></ul></div>
+<div class="blk"><ul class="content"><li><b>Data logging with LoggerPro and a pH probe</b> — you will record your own titration curves, find the equivalence point in the steep section, and compare a strong acid with a weak one.</li></ul></div>
+<div class="blk"><ul class="content"><li>The words for this unit are assessed, so learn them as you go rather than the night before.</li></ul></div>
+<h2 class="sec keep">Key ideas</h2>
+<div class="blk cheat"><div class="ct">Explaining a trend</div><p>You should name the <b>nuclear charge</b>, the <b>shielding</b> and the <b>distance</b> of the outer electron, then say how the attraction changes and what that does to the property.</p></div>
+<div class="blk cheat"><div class="ct">Moles in solution and gas volumes</div><div class="eq">number of moles, n = <span class="frac"><span class="num">concentration &times; volume in cm<sup>3</sup></span><span class="den">1000</span></span></div><div class="eq">volume of gas in cm<sup>3</sup> = number of moles &times; 24 000</div></div>
+<h2 class="sec keep">Sample questions</h2>
+<div class="blk"><p>Working earns marks even when the final answer is wrong, so you should show every step.</p></div>
+<div class="blk q"><div class="qh">Question 1</div><p>The atomic radius falls from sodium to chlorine across Period 3. You should use nuclear charge, shielding and distance to explain why.</p><div class="wl"></div><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+<div class="blk q"><div class="qh">Question 2</div><p>25.0 cm<sup>3</sup> of sodium hydroxide solution (CARE: CORROSIVE!) is neutralised by 22.4 cm<sup>3</sup> of hydrochloric acid of concentration 0.0800 mol dm<sup>&minus;3</sup>. The equation is one to one.</p><div class="eq">moles of acid = <span class="frac"><span class="num"><span class="bl"></span> &times; <span class="bl"></span></span><span class="den">1000</span></span> = <span class="bl"></span> mol</div><div class="eq">concentration = <span class="frac"><span class="num"><span class="bl"></span> &times; 1000</span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> mol dm<sup>&minus;3</sup></div></div>
+<div class="blk q"><div class="qh">Question 3</div><p>1.00 g of calcium carbonate, CaCO<sub>3</sub> (100 g per mole), reacts with excess hydrochloric acid. You should find the volume of carbon dioxide made at room temperature and pressure.</p><div class="eq">CaCO<sub>3</sub> + 2HCl &rarr; CaCl<sub>2</sub> + H<sub>2</sub>O + CO<sub>2</sub></div><div class="eq">moles of CaCO<sub>3</sub> = <span class="frac"><span class="num">1.00</span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> mol &nbsp;&nbsp; volume = <span class="bl"></span> &times; 24 000 = <span class="bl"></span> cm<sup>3</sup></div></div>
+<h2 class="sec keep">Underlying ideas: definitions to learn</h2>
+<div class="blk"><ul><li><b>Atomic number</b>: the number of protons in the nucleus of an atom.</li><li><b>Ionisation energy</b>: the energy needed to remove one electron from each atom in a mole of gaseous atoms.</li><li><b>Brønsted–Lowry acid</b>: a proton donor. A <b>base</b> is a proton acceptor.</li><li><b>Concordant titres</b>: titre volumes that agree closely, usually to within 0.1 cm<sup>3</sup>.</li></ul></div>
+<h2 class="sec keep">Reflection question</h2>
+<div class="blk q"><p>A friend says that a strong acid is the same as a concentrated acid. You should write two sentences to explain why the friend is wrong.</p><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+<h2 class="sec keep np">Answers for checking</h2>
+<div class="blk"><p><b>Question 1.</b> Across the period the nuclear charge increases by one for each element, while the electrons are added to the same shell, so the shielding stays about the same and the distance changes little. The outer electrons are pulled in more strongly, and the radius falls.</p></div><div class="blk"><p><b>Question 2.</b> Moles of acid = <span class="frac"><span class="num">0.0800 &times; 22.4</span><span class="den">1000</span></span> = 0.001792 mol. One to one, so 0.001792 mol of sodium hydroxide (CARE: CORROSIVE!). Concentration = <span class="frac"><span class="num">0.001792 &times; 1000</span><span class="den">25.0</span></span> = 0.0717 mol dm<sup>&minus;3</sup>.</p></div><div class="blk"><p><b>Question 3.</b> Moles of CaCO<sub>3</sub> = <span class="frac"><span class="num">1.00</span><span class="den">100</span></span> = 0.0100 mol. One mole makes one mole of gas, so 0.0100 &times; 24 000 = 240 cm<sup>3</sup>.</p></div>
+<div class="blk"><p><b>Reflection question.</b> Strong describes how much the acid splits up into ions in water, and concentrated describes how much acid is dissolved in a given volume. A weak acid can be concentrated, and a strong acid can be dilute.</p></div></div><div id="pages"></div><script>
+(function(){
+var UN="II", HEADL="Industrial Chemistry \u00b7 <b>Unit "+UN+"</b>", DATE="Weeks 4–6";
+var src=document.getElementById('src'), out=document.getElementById('pages');
+var blocks=[].slice.call(src.children), page=null, pb=null;
+function np(){ page=document.createElement('section'); page.className='page';
+ page.innerHTML='<div class="rh"><span>'+HEADL+'</span><span>'+DATE+'</span></div><div class="pb"></div><div class="pf"><span>Science Department \u00b7 Refined with AI</span><span class="pn"></span></div>';
+ out.appendChild(page); pb=page.querySelector('.pb'); }
+function over(){ return pb.scrollHeight>pb.clientHeight+1; }
+np();
+blocks.forEach(function(b){
+ if(b.classList.contains('np') && pb.children.length) np();
+ pb.appendChild(b);
+ if(over() && pb.children.length>1){
+  pb.removeChild(b);
+  var moved=[b];
+  while(pb.lastElementChild && pb.lastElementChild.classList.contains('keep')){ moved.unshift(pb.lastElementChild); pb.removeChild(pb.lastElementChild); }
+  np(); moved.forEach(function(m){pb.appendChild(m);});
+ }
+});
+[].forEach.call(out.querySelectorAll('.page'),function(p,i){p.querySelector('.pn').textContent=i+1;});
+src.parentNode.removeChild(src);
+})();
+</script></body></html>
