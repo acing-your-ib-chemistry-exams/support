@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Medicinal Chemistry &mdash; Unit 4 &mdash; Comparing remedies fairly: the mole</title><style>
+*{box-sizing:border-box}
+html{background:#e9e9e9}
+body{margin:0;font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:#000;font-size:11.6pt;line-height:1.45}
+#src{display:none}
+#pages{counter-reset:sec}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;padding:12mm 16mm;display:flex;flex-direction:column;box-shadow:0 0 6px #0003;overflow:hidden}
+.rh{display:flex;justify-content:space-between;font-size:9.5pt;border-bottom:1px solid #000;padding-bottom:3px;margin-bottom:8px}
+.pb{flex:1;min-height:0;overflow:hidden;padding-left:88px}
+.pf{display:flex;justify-content:space-between;font-size:9pt;border-top:1px solid #000;padding-top:3px}
+.pn{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
+h1,h2{font-family:"Clear Gothic","ClearGothic","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400}
+h1{font-size:22pt;margin:6px 0 2px;margin-left:-88px;line-height:1.15}
+.sub{margin-left:-88px;font-size:10.5pt;margin-bottom:10px}
+h2.sec{font-size:14pt;margin:14px 0 6px;margin-left:-88px;counter-increment:sec}
+h2.sec::before{content:counter(sec) "\00a0\00a0"}
+p{margin:5px 0}
+ul{margin:4px 0 6px 18px;padding:0}
+li{margin:2px 0}
+.eq{text-align:center;white-space:nowrap;margin:7px 0}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 3px}
+.frac .num{display:block;border-bottom:1px solid #000;padding:0 4px 1px}
+.frac .den{display:block;padding:1px 4px 0}
+.bl{display:inline-block;min-width:52px;border-bottom:1px solid #000;height:1.1em;vertical-align:baseline}
+.bl.s{min-width:30px}
+.bl.w{min-width:130px}
+.frac .bl{min-width:44px}
+.wl{border-bottom:1px solid #777;height:24px}
+.q{margin:10px 0 12px;padding:6px 0 4px;border-top:1px solid #aaa}
+.qh{font-family:"Clear Gothic","ClearGothic","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11.5pt;margin-bottom:2px}
+.cheat{border:1px solid #000;padding:5px 9px;margin:8px 0}
+.ct{font-family:"Clear Gothic","ClearGothic","Helvetica Neue",Helvetica,Arial,sans-serif;margin-bottom:2px}
+table.tbl{border-collapse:collapse;margin:6px 0;font-size:10.5pt}
+table.tbl th,table.tbl td{border:1px solid #000;padding:3px 7px;text-align:center}
+table.tbl th{font-weight:400;font-style:italic}
+table.tbl th.rl{text-align:left}
+table.vt td{min-width:70px;height:26px}
+.cap{font-size:10pt;font-style:italic;margin:6px 0 0}
+.tickq{border:1px solid #000;padding:4px 8px;margin:6px 0;font-size:10.5pt}
+.tb{display:inline-block;width:11px;height:11px;border:1px solid #000;vertical-align:middle}
+.pics{display:flex;justify-content:center;gap:12px}
+figure{margin:0;text-align:center}
+figcaption{font-style:italic;font-size:10pt}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;page-break-after:always}}
+@page{size:A4;margin:0}
+</style></head><body><div id="src"><h1>Unit 4 &middot; Comparing remedies fairly: the mole</h1><div class="sub">Weeks 7&ndash;8 &middot; Canvas topic D4 continued &middot; which antacid neutralises more acid per gram</div>
+<h2 class="sec keep">Learning objectives</h2>
+<div class="blk"><p>By the end of this unit you should be able to:</p><ul><li>say why chemists count particles in moles and not in grams;</li><li>calculate the molar mass of a compound from the molar masses of its atoms;</li><li>convert a mass to a number of moles, and a number of moles to a mass;</li><li>use an equation to compare how much acid two antacids neutralise per gram;</li><li>find an empirical formula from masses, and from percentages by mass, using a vertical table.</li></ul></div>
+<h2 class="sec keep">In this unit</h2>
+<div class="blk"><p><b>Chemical ideas</b></p><ul><li>Relative atomic mass and molar mass (atomic mass, Ar); relative formula mass</li><li>Number of moles, n = mass, m, over molar mass, M</li><li>The Avogadro constant as a conversion factor</li><li>Mole ratios from balanced equations; reacting masses</li><li>Percentage composition; empirical and molecular formulae (vertical tabulation)</li><li>Introduction to the limiting reagent</li><li>Molar volume of a gas at room conditions, used lightly</li></ul></div>
+<div class="blk"><p><b>Medicinal context</b></p><ul><li>Molar masses of paracetamol, aspirin, ibuprofen and caffeine; the number of molecules in one dose</li><li>Neutralising capacity per gram of each antacid: the rigorous version of the best-buy question from Unit 3, with new numbers</li><li>Hydrated salts used as medicines (Epsom salts) and what the water in the formula means</li><li>Percentage of active ingredient in a tablet</li></ul></div>
+<h2 class="sec keep np">Key ideas</h2>
+<div class="cap">molar mass (atomic mass, Ar)</div><table class="tbl mm"><tr><th>H</th><th>C</th><th>N</th><th>O</th><th>Na</th><th>Mg</th><th>Al</th><th>Cl</th><th>Ca</th><th>Fe</th></tr><tr><td>1</td><td>12</td><td>14</td><td>16</td><td>23</td><td>24</td><td>27</td><td>35.5</td><td>40</td><td>55.8</td></tr></table>
+<div class="blk cheat"><div class="ct">Number of moles</div><div class="eq">number of moles, n = <span class="frac"><span class="num">mass, m</span><span class="den">molar mass, M</span></span></div><div class="eq">mass, m = number of moles, n &times; molar mass, M</div><p>You should ask yourself: is my answer less than one mole or more than one mole, and does that fit the numbers I was given? If the mass is smaller than the molar mass, the answer must be less than one.</p></div>
+<div class="blk cheat"><div class="ct">Empirical formula, as a vertical table</div><p>You should write one column for each element. Going down the page: the mass (or percentage), the molar mass, the number of moles, then divide each by the smallest number of moles, and, if needed, multiply to reach whole numbers. For a percentage composition, begin: let us take 100 g of the compound.</p></div>
+<h2 class="sec keep np">Sample questions</h2>
+<div class="blk"><p>Working earns marks even when the final answer is wrong, so you should show every step.</p></div>
+<div class="blk q"><div class="qh">Question 1</div><p>(a) Sodium hydrogencarbonate, NaHCO<sub>3</sub>. You should calculate the molar mass first.</p><div class="eq">molar mass, M = <span class="bl s"></span> + <span class="bl s"></span> + <span class="bl s"></span> + <span class="bl s"></span> = <span class="bl s"></span> g per mole</div><div class="tickq">Think carefully before calculating. Are you given more than one mole, or less than one mole just looking at the numbers given? &nbsp; <span class="tb"></span> more than one mole &nbsp; <span class="tb"></span> less than one mole</div><p>You should calculate the number of moles in 4.20 g.</p><div class="eq">number of moles, n = <span class="frac"><span class="num">mass, m</span><span class="den">molar mass, M</span></span> = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> mol</div><p>(b) Aluminium hydroxide, Al(OH)<sub>3</sub>. You should calculate the molar mass, then the mass of 0.250 mol.</p><div class="eq">molar mass, M = <span class="bl"></span> g per mole &nbsp;&nbsp;&nbsp; mass, m = <span class="bl"></span> &times; <span class="bl"></span> = <span class="bl"></span> g</div></div>
+<div class="blk q"><div class="qh">Question 2</div><p>You should compare 1.00 g of aluminium hydroxide, Al(OH)<sub>3</sub>, with 1.00 g of sodium hydrogencarbonate, NaHCO<sub>3</sub>, as antacids. The equations are:</p><div class="eq">Al(OH)<sub>3</sub> + 3HCl &rarr; AlCl<sub>3</sub> + 3H<sub>2</sub>O</div><div class="eq">NaHCO<sub>3</sub> + HCl &rarr; NaCl + H<sub>2</sub>O + CO<sub>2</sub></div><p>Molar masses: Al(OH)<sub>3</sub> 78 g per mole; NaHCO<sub>3</sub> 84 g per mole.</p><div class="eq">Al(OH)<sub>3</sub>: n = <span class="frac"><span class="num">1.00</span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> mol &nbsp;&nbsp; acid neutralised = <span class="bl s"></span> &times; <span class="bl"></span> = <span class="bl"></span> mol</div><div class="eq">NaHCO<sub>3</sub>: n = <span class="frac"><span class="num">1.00</span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> mol &nbsp;&nbsp; acid neutralised = <span class="bl s"></span> &times; <span class="bl"></span> = <span class="bl"></span> mol</div><p>About how many times more acid does 1 g of aluminium hydroxide neutralise? <span class="bl"></span></p></div>
+<div class="blk q"><div class="qh">Question 3</div><p>2.00 g of calcium combines with 0.80 g of oxygen. You should find the empirical formula by completing the table.</p><table class="tbl vt"><tr><th></th><th>Ca</th><th>O</th></tr><tr><th class="rl">mass in g</th><td>2.00</td><td>0.80</td></tr><tr><th class="rl">molar mass</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr><tr><th class="rl">number of moles</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr><tr><th class="rl">divide by the smallest</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr><tr><th class="rl">whole-number ratio</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr></table><p>Empirical formula: <span class="bl w"></span></p></div>
+<div class="blk q"><div class="qh">Question 4</div><p>A compound is 52.9 % aluminium and 47.1 % oxygen by mass. Let us take 100 g of the compound. You should find its empirical formula.</p><table class="tbl vt"><tr><th></th><th>Al</th><th>O</th></tr><tr><th class="rl">mass in g</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr><tr><th class="rl">molar mass</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr><tr><th class="rl">number of moles</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr><tr><th class="rl">divide by the smallest</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr><tr><th class="rl">multiply to get whole numbers</th><td><span class="bl s"></span></td><td><span class="bl s"></span></td></tr></table><p>Empirical formula: <span class="bl w"></span></p></div>
+<h2 class="sec keep">Underlying ideas: definitions to learn</h2>
+<div class="blk"><ul><li><b>Mole</b>: the amount of a substance that contains the same number of particles as there are atoms in 12 g of carbon-12.</li><li><b>Molar mass</b>: the mass of one mole of a substance, in grams per mole.</li><li><b>Empirical formula</b>: the simplest whole-number ratio of the atoms of each element in a compound.</li><li><b>Per gram</b>: a fair comparison of two remedies uses the same mass of each.</li></ul></div>
+<h2 class="sec keep">Reflection question</h2>
+<div class="blk q"><p>A friend says a heavier tablet always neutralises more acid. You should write two sentences to explain, with one example from this unit, why the friend is wrong.</p><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+<h2 class="sec keep np">Answers for checking</h2>
+<div class="blk"><p><b>Question 1.</b> (a) M = 23 + 1 + 12 + 48 = 84 g per mole. Less than one mole. n = <span class="frac"><span class="num">4.20</span><span class="den">84</span></span> = 0.0500 mol. (b) M = 27 + 3 &times; 17 = 78 g per mole; mass = 0.250 &times; 78 = 19.5 g.</p></div><div class="blk"><p><b>Question 2.</b> Al(OH)<sub>3</sub>: n = <span class="frac"><span class="num">1.00</span><span class="den">78</span></span> = 0.0128 mol; acid neutralised = 3 &times; 0.0128 = 0.0384 mol. NaHCO<sub>3</sub>: n = <span class="frac"><span class="num">1.00</span><span class="den">84</span></span> = 0.0119 mol; acid neutralised = 1 &times; 0.0119 = 0.0119 mol. Aluminium hydroxide neutralises about 3.2 times as much acid per gram.</p></div><div class="blk"><p><b>Question 3.</b> Moles: Ca <span class="frac"><span class="num">2.00</span><span class="den">40</span></span> = 0.0500; O <span class="frac"><span class="num">0.80</span><span class="den">16</span></span> = 0.0500. Ratio 1 : 1. Empirical formula CaO.</p></div><div class="blk"><p><b>Question 4.</b> Moles: Al <span class="frac"><span class="num">52.9</span><span class="den">27</span></span> = 1.96; O <span class="frac"><span class="num">47.1</span><span class="den">16</span></span> = 2.94. Dividing by 1.96 gives 1.00 and 1.50. Multiplying by 2 gives 2 : 3. Empirical formula Al<sub>2</sub>O<sub>3</sub>.</p></div>
+<div class="blk"><p><b>Reflection question.</b> What matters is the number of moles of base and the number of moles of acid each mole can neutralise. One gram of aluminium hydroxide neutralises about 3.2 times as much acid as one gram of sodium hydrogencarbonate, because it has a smaller molar mass and each mole reacts with three moles of hydrochloric acid.</p></div></div><div id="pages"></div><script>
+(function(){
+var UN=4, HEADL="Medicinal Chemistry \u00b7 Unit "+UN, DATE="Sunday 6 December 2026";
+var src=document.getElementById('src'), out=document.getElementById('pages');
+var blocks=[].slice.call(src.children), page=null, pb=null;
+function np(){ page=document.createElement('section'); page.className='page';
+ page.innerHTML='<div class="rh"><span>'+HEADL+'</span><span>'+DATE+'</span></div><div class="pb"></div><div class="pf"><span>Science Department \u00b7 Refined with AI</span><span class="pn"></span></div>';
+ out.appendChild(page); pb=page.querySelector('.pb'); }
+function over(){ return pb.scrollHeight>pb.clientHeight+1; }
+np();
+blocks.forEach(function(b){
+ if(b.classList.contains('np') && pb.children.length) np();
+ pb.appendChild(b);
+ if(over() && pb.children.length>1){
+  pb.removeChild(b);
+  var moved=[b];
+  while(pb.lastElementChild && pb.lastElementChild.classList.contains('keep')){ moved.unshift(pb.lastElementChild); pb.removeChild(pb.lastElementChild); }
+  np(); moved.forEach(function(m){pb.appendChild(m);});
+ }
+});
+[].forEach.call(out.querySelectorAll('.page'),function(p,i){p.querySelector('.pn').textContent=i+1;});
+src.parentNode.removeChild(src);
+})();
+</script></body></html>

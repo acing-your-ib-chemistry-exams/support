@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Medicinal Chemistry &mdash; Unit 6 &mdash; Energy, rate and half-life</title><style>
+*{box-sizing:border-box}
+html{background:#e9e9e9}
+body{margin:0;font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;color:#000;font-size:11.6pt;line-height:1.45}
+#src{display:none}
+#pages{counter-reset:sec}
+.page{width:210mm;height:297mm;margin:10mm auto;background:#fff;padding:12mm 16mm;display:flex;flex-direction:column;box-shadow:0 0 6px #0003;overflow:hidden}
+.rh{display:flex;justify-content:space-between;font-size:9.5pt;border-bottom:1px solid #000;padding-bottom:3px;margin-bottom:8px}
+.pb{flex:1;min-height:0;overflow:hidden;padding-left:88px}
+.pf{display:flex;justify-content:space-between;font-size:9pt;border-top:1px solid #000;padding-top:3px}
+.pn{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
+h1,h2{font-family:"Clear Gothic","ClearGothic","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:400}
+h1{font-size:22pt;margin:6px 0 2px;margin-left:-88px;line-height:1.15}
+.sub{margin-left:-88px;font-size:10.5pt;margin-bottom:10px}
+h2.sec{font-size:14pt;margin:14px 0 6px;margin-left:-88px;counter-increment:sec}
+h2.sec::before{content:counter(sec) "\00a0\00a0"}
+p{margin:5px 0}
+ul{margin:4px 0 6px 18px;padding:0}
+li{margin:2px 0}
+.eq{text-align:center;white-space:nowrap;margin:7px 0}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 3px}
+.frac .num{display:block;border-bottom:1px solid #000;padding:0 4px 1px}
+.frac .den{display:block;padding:1px 4px 0}
+.bl{display:inline-block;min-width:52px;border-bottom:1px solid #000;height:1.1em;vertical-align:baseline}
+.bl.s{min-width:30px}
+.bl.w{min-width:130px}
+.frac .bl{min-width:44px}
+.wl{border-bottom:1px solid #777;height:24px}
+.q{margin:10px 0 12px;padding:6px 0 4px;border-top:1px solid #aaa}
+.qh{font-family:"Clear Gothic","ClearGothic","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11.5pt;margin-bottom:2px}
+.cheat{border:1px solid #000;padding:5px 9px;margin:8px 0}
+.ct{font-family:"Clear Gothic","ClearGothic","Helvetica Neue",Helvetica,Arial,sans-serif;margin-bottom:2px}
+table.tbl{border-collapse:collapse;margin:6px 0;font-size:10.5pt}
+table.tbl th,table.tbl td{border:1px solid #000;padding:3px 7px;text-align:center}
+table.tbl th{font-weight:400;font-style:italic}
+table.tbl th.rl{text-align:left}
+table.vt td{min-width:70px;height:26px}
+.cap{font-size:10pt;font-style:italic;margin:6px 0 0}
+.tickq{border:1px solid #000;padding:4px 8px;margin:6px 0;font-size:10.5pt}
+.tb{display:inline-block;width:11px;height:11px;border:1px solid #000;vertical-align:middle}
+.pics{display:flex;justify-content:center;gap:12px}
+figure{margin:0;text-align:center}
+figcaption{font-style:italic;font-size:10pt}
+@media print{html{background:#fff}.page{margin:0;box-shadow:none;page-break-after:always}}
+@page{size:A4;margin:0}
+</style></head><body><div id="src"><h1>Unit 6 &middot; Energy, rate and half-life</h1><div class="sub">Weeks 11&ndash;12 &middot; Canvas topic D8 &middot; nuclear medicine</div>
+<h2 class="sec keep">Learning objectives</h2>
+<div class="blk"><p>By the end of this unit you should be able to:</p><ul><li>say whether a reaction is exothermic or endothermic from a temperature change;</li><li>calculate a local energy change and an enthalpy change from a calorimetry experiment, with the sign set at the end;</li><li>calculate an average rate of reaction from the change on a graph in a time interval;</li><li>use half-life to find the amount of a radioactive isotope left after a given time, and the time needed to reach a given amount.</li></ul></div>
+<h2 class="sec keep">In this unit</h2>
+<div class="blk"><p><b>Chemical ideas</b></p><ul><li>Exothermic and endothermic change</li><li>Calorimetry: local energy change, q = volume × 4.2 × ∆temperature. Only water is used, so 4.2 is inserted automatically. The total volume of the mixture is its own step.</li><li>Enthalpy change, ΔH = q over the number of moles, with the sign set at the end: temperature rise means exothermic and ΔH negative; temperature fall means endothermic and ΔH positive</li><li>Rates of reaction: concentration, temperature, surface area, catalyst; rate from the gradient of a graph</li><li>Enzymes as biological catalysts; inhibition</li><li>Half-life as repeated halving</li></ul></div>
+<div class="blk"><p><b>Medicinal context</b></p><ul><li>Instant hot and cold packs</li><li>Why the antacid reaction warms the solution</li><li>Tablet formulation: effervescent, film-coated, crushed, time-release; dissolution rate</li><li>Aspirin blocking an enzyme in prostaglandin synthesis; penicillin blocking an enzyme in cell-wall construction (previewed here, completed in Unit 9)</li><li>Drug half-life, repeated doses, accumulation, and the loss of tolerance after a break</li><li>Shelf life and storage temperature</li></ul></div>
+<h2 class="sec keep np">Key ideas</h2>
+<div class="blk cheat"><div class="ct">Calorimetry, step by step</div><p>Only water is used, so 4.2 is inserted automatically. You should find the total volume of the mixture first, then the &#8710;temperature, then the energy.</p><div class="eq">local energy change, q = total volume &times; 4.2 &times; &#8710;temperature</div><div class="eq">number of moles, n = <span class="frac"><span class="num">concentration &times; volume</span><span class="den">1000</span></span></div><div class="eq">size of enthalpy change, &Delta;H (kJ per mole) = <span class="frac"><span class="num">local energy change, q (joules)</span><span class="den">1000 &times; number of moles, n</span></span></div><p>The temperature rise is a positive size and q is a positive size. The sign goes on &Delta;H only at the end: a temperature rise means exothermic and &Delta;H negative; a temperature fall means endothermic and &Delta;H positive.</p></div>
+<div class="blk cheat"><div class="ct">Average rate</div><div class="eq">average rate = <span class="frac"><span class="num">change in the amount</span><span class="den">time taken</span></span></div></div>
+<div class="blk cheat"><div class="ct">Half-life</div><p>The half-life is the time for the amount of a radioactive isotope to fall to half. After each half-life the amount halves again: 80, 40, 20, 10, and so on.</p></div>
+<h2 class="sec keep np">Sample questions</h2>
+<div class="blk"><p>Working earns marks even when the final answer is wrong, so you should show every step.</p></div>
+<div class="blk q"><div class="qh">Question 1</div><p>40.0 cm<sup>3</sup> of hydrochloric acid of concentration 2.00 mol dm<sup>&minus;3</sup> is mixed with 40.0 cm<sup>3</sup> of sodium hydroxide (CARE: CORROSIVE!) solution of concentration 2.00 mol dm<sup>&minus;3</sup>. The temperature rises by 13.5 &deg;C.</p><div class="eq">total volume of the mixture = <span class="bl"></span> cm<sup>3</sup></div><div class="eq">&#8710;temperature = <span class="bl"></span></div><div class="eq">local energy change, q = <span class="bl"></span> &times; 4.2 &times; <span class="bl"></span> = <span class="bl"></span> J</div><div class="eq">number of moles of acid, n = <span class="frac"><span class="num"><span class="bl"></span> &times; <span class="bl"></span></span><span class="den">1000</span></span> = <span class="bl"></span> mol</div><div class="eq">size of &Delta;H = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den">1000 &times; <span class="bl"></span></span></span> = <span class="bl"></span> kJ per mole</div><p>The temperature rose, so the reaction is <span class="bl w"></span> and &Delta;H = <span class="bl"></span> kJ per mole.</p></div>
+<div class="blk q"><div class="qh">Question 2</div><p>4.00 g of ammonium nitrate, NH<sub>4</sub>NO<sub>3</sub> (molar mass 80 g per mole), is dissolved in 50 cm<sup>3</sup> of water. The temperature falls by 6.0 &deg;C.</p><div class="eq">local energy change, q = <span class="bl"></span> &times; 4.2 &times; <span class="bl"></span> = <span class="bl"></span> J</div><div class="eq">number of moles, n = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> mol</div><div class="eq">size of &Delta;H = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den">1000 &times; <span class="bl"></span></span></span> = <span class="bl"></span> kJ per mole</div><p>The temperature fell, so the change is <span class="bl w"></span> and &Delta;H = <span class="bl"></span> kJ per mole.</p></div>
+<div class="blk q"><div class="qh">Question 3</div><p>Magnesium reacts with acid and the gas is collected in a syringe.</p><table class="tbl"><tr><th>Time in s</th><th>0</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th></tr><tr><td>Gas in cm<sup>3</sup></td><td>0</td><td>12</td><td>22</td><td>30</td><td>36</td><td>40</td></tr></table><p>You should calculate the average rate from 0 to 10 s and from 30 to 40 s, and say what happens to the rate.</p><div class="eq">rate, 0 to 10 s = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> cm<sup>3</sup> per s</div><div class="eq">rate, 30 to 40 s = <span class="frac"><span class="num"><span class="bl"></span></span><span class="den"><span class="bl"></span></span></span> = <span class="bl"></span> cm<sup>3</sup> per s</div><p>The rate <span class="bl w"></span> as the reaction goes on.</p></div>
+<div class="blk q"><div class="qh">Question 4</div><p>Iodine-131 has a half-life of 8 days. A sample has an activity of 160 units.</p><p>(a) You should write the activity after 8, 16 and 24 days: <span class="bl"></span>, <span class="bl"></span>, <span class="bl"></span>.<br>(b) You should find the time for the activity to fall to 5 units: <span class="bl"></span> days.</p></div>
+<div class="blk q"><div class="qh">Question 5</div><p>Technetium-99m has a half-life of 6 hours. A patient is given a dose with an activity of 64 units. You should calculate the activity after 24 hours.</p><div class="eq">number of half-lives = <span class="frac"><span class="num">24</span><span class="den">6</span></span> = <span class="bl"></span></div><div class="eq">64 &rarr; <span class="bl"></span> &rarr; <span class="bl"></span> &rarr; <span class="bl"></span> &rarr; <span class="bl"></span></div></div>
+<h2 class="sec keep">Underlying ideas: definitions to learn</h2>
+<div class="blk"><ul><li><b>Exothermic</b>: a reaction that gives out energy to the surroundings, so the temperature rises.</li><li><b>Endothermic</b>: a reaction that takes in energy from the surroundings, so the temperature falls.</li><li><b>Enthalpy change, &Delta;H</b>: the energy change per mole, negative when the reaction is exothermic.</li><li><b>Half-life</b>: the time for the amount of a radioactive isotope to halve.</li><li><b>Isotopes</b>: atoms of the same element with different numbers of neutrons.</li></ul></div>
+<h2 class="sec keep">Reflection question</h2>
+<div class="blk q"><p>Technetium-99m is used for imaging because its half-life is about 6 hours. You should write two sentences to explain why a half-life of 6 days would be a worse choice for the patient.</p><div class="wl"></div><div class="wl"></div><div class="wl"></div></div>
+<h2 class="sec keep np">Answers for checking</h2>
+<div class="blk"><p><b>Question 1.</b> Total volume 80 cm<sup>3</sup>; &#8710;temperature 13.5; q = 80 &times; 4.2 &times; 13.5 = 4536 J; n = <span class="frac"><span class="num">2.00 &times; 40.0</span><span class="den">1000</span></span> = 0.0800 mol; size of &Delta;H = <span class="frac"><span class="num">4536</span><span class="den">1000 &times; 0.0800</span></span> = 56.7 kJ per mole. Exothermic, &Delta;H = &minus;56.7 kJ per mole.</p></div><div class="blk"><p><b>Question 2.</b> q = 50 &times; 4.2 &times; 6.0 = 1260 J; n = <span class="frac"><span class="num">4.00</span><span class="den">80</span></span> = 0.0500 mol; size of &Delta;H = <span class="frac"><span class="num">1260</span><span class="den">1000 &times; 0.0500</span></span> = 25.2 kJ per mole. Endothermic, &Delta;H = +25.2 kJ per mole.</p></div><div class="blk"><p><b>Question 3.</b> 0 to 10 s: <span class="frac"><span class="num">12</span><span class="den">10</span></span> = 1.2 cm<sup>3</sup> per s. 30 to 40 s: <span class="frac"><span class="num">6</span><span class="den">10</span></span> = 0.6 cm<sup>3</sup> per s. The rate falls as the reaction goes on.</p></div><div class="blk"><p><b>Question 4.</b> (a) 80, 40, 20. (b) 160 &rarr; 80 &rarr; 40 &rarr; 20 &rarr; 10 &rarr; 5 is 5 half-lives, 5 &times; 8 = 40 days.</p></div><div class="blk"><p><b>Question 5.</b> Number of half-lives = <span class="frac"><span class="num">24</span><span class="den">6</span></span> = 4. 64 &rarr; 32 &rarr; 16 &rarr; 8 &rarr; 4 units.</p></div>
+<div class="blk"><p><b>Reflection question.</b> A half-life of 6 days would leave most of the radioactive isotope in the body for many days, so the patient would receive far more radiation overall. A short half-life means the activity has almost gone after a day.</p></div></div><div id="pages"></div><script>
+(function(){
+var UN=6, HEADL="Medicinal Chemistry \u00b7 Unit "+UN, DATE="Sunday 6 December 2026";
+var src=document.getElementById('src'), out=document.getElementById('pages');
+var blocks=[].slice.call(src.children), page=null, pb=null;
+function np(){ page=document.createElement('section'); page.className='page';
+ page.innerHTML='<div class="rh"><span>'+HEADL+'</span><span>'+DATE+'</span></div><div class="pb"></div><div class="pf"><span>Science Department \u00b7 Refined with AI</span><span class="pn"></span></div>';
+ out.appendChild(page); pb=page.querySelector('.pb'); }
+function over(){ return pb.scrollHeight>pb.clientHeight+1; }
+np();
+blocks.forEach(function(b){
+ if(b.classList.contains('np') && pb.children.length) np();
+ pb.appendChild(b);
+ if(over() && pb.children.length>1){
+  pb.removeChild(b);
+  var moved=[b];
+  while(pb.lastElementChild && pb.lastElementChild.classList.contains('keep')){ moved.unshift(pb.lastElementChild); pb.removeChild(pb.lastElementChild); }
+  np(); moved.forEach(function(m){pb.appendChild(m);});
+ }
+});
+[].forEach.call(out.querySelectorAll('.page'),function(p,i){p.querySelector('.pn').textContent=i+1;});
+src.parentNode.removeChild(src);
+})();
+</script></body></html>
