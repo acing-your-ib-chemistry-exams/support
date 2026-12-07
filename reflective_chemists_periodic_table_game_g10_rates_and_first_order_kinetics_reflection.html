@@ -900,6 +900,7 @@
     REFL_PROMPTS.forEach(function(p){ reflEl(p.id).addEventListener('input', updateGate); });
   }
   // Long British date, for example 6 November 2026 (no slashes).
+  function timeShort(d){ return d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit', hour12:false }); }
   function todayLong(){ return new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' }); }
 
   // The certificate and Part 2 unlock only when each of the seven written
@@ -944,22 +945,22 @@
     s3:{ title:'3 Collisions, temperature and catalysts', pdfTitle:'3 Collisions, temperature and catalysts', note:'' }
   };
   const TOPIC_LIST = [
-    { id:'s1-method',  group:'s1', label:'Choosing a method: gas syringe, loss in mass, colorimeter, stopclock, probe or titration, and why hydrogen is too light for a loss in mass' },
-    { id:'s1-average', group:'s1', label:'Average rate of reaction from the change in concentration and the change in time, or from a table of results, with its unit' },
-    { id:'s1-tangent', group:'s1', label:'Initial rate from the tangent to a curve at 0 s: rise over run' },
-    { id:'s1-colour',  group:'s1', label:'Using a colorimeter: a calibration line through the origin turns absorbance into concentration, and then into a rate' },
-    { id:'s1-falls',   group:'s1', label:'Explaining in terms of collisions why the rate falls as the reaction goes on' },
-    { id:'s2-halflife',group:'s2', label:'Half-life: finding it from a table of results, and recognising a first-order reaction because it is the same wherever you start' },
-    { id:'s2-halves',  group:'s2', label:'Concentration after a number of half-lives: a half, a quarter, an eighth' },
-    { id:'s2-k',       group:'s2', label:'Rate constant, k = 0.693 over the half-life, and its unit, s\u207B\u00B9 (not the unit of the rate)' },
-    { id:'s2-exp',     group:'s2', label:'Absorbance after a given time: starting absorbance \u00D7 e to the power of minus (rate constant \u00D7 time), with the calculator keys' },
-    { id:'s2-ln',      group:'s2', label:'A graph of ln(absorbance) against time is a straight line with gradient \u2212k' },
-    { id:'s2-pseudo',  group:'s2', label:'Pseudo-first-order: the other reactant is in such large excess that its concentration hardly changes' },
-    { id:'s3-mb',      group:'s3', label:'The Maxwell\u2013Boltzmann curve at a higher temperature: the peak moves right and is lower, and the area under the curve stays the same' },
-    { id:'s3-area',    group:'s3', label:'The area at or beyond the activation energy is the number of molecules able to react, and it grows with temperature' },
-    { id:'s3-conc',    group:'s3', label:'Why a higher concentration or pressure speeds up a reaction: more collisions each second, with the activation energy and the curve unchanged' },
-    { id:'s3-ten',     group:'s3', label:'Why a rise of 10 K can nearly double the rate when the average energy rises by only about 3 %' },
-    { id:'s3-cat',     group:'s3', label:'A catalyst: a different route with a lower activation energy, not used up, and the curve does not move' }
+    { id:'s1-method', ib:[["SL", "R2.2"]],  group:'s1', label:'Choosing a method: gas syringe, loss in mass, colorimeter, stopclock, probe or titration, and why hydrogen is too light for a loss in mass' },
+    { id:'s1-average', ib:[["SL", "R2.2"]], group:'s1', label:'Average rate of reaction from the change in concentration and the change in time, or from a table of results, with its unit' },
+    { id:'s1-tangent', ib:[["SL", "R2.2"]], group:'s1', label:'Initial rate from the tangent to a curve at 0 s: rise over run' },
+    { id:'s1-colour', ib:[["SL", "Tool 1"]],  group:'s1', label:'Using a colorimeter: a calibration line through the origin turns absorbance into concentration, and then into a rate' },
+    { id:'s1-falls', ib:[["SL", "R2.2"]],   group:'s1', label:'Explaining in terms of collisions why the rate falls as the reaction goes on' },
+    { id:'s2-halflife', ib:[["HL", "R2.2"]],group:'s2', label:'Half-life: finding it from a table of results, and recognising a first-order reaction because it is the same wherever you start' },
+    { id:'s2-halves', ib:[["HL", "R2.2"]],  group:'s2', label:'Concentration after a number of half-lives: a half, a quarter, an eighth' },
+    { id:'s2-k', ib:[["HL", "R2.2"]],       group:'s2', label:'Rate constant, k = 0.693 over the half-life, and its unit, s\u207B\u00B9 (not the unit of the rate)' },
+    { id:'s2-exp', ib:[["HL", "Tool 3"]],     group:'s2', label:'Absorbance after a given time: starting absorbance \u00D7 e to the power of minus (rate constant \u00D7 time), with the calculator keys' },
+    { id:'s2-ln', ib:[["HL", "Tool 3"]],      group:'s2', label:'A graph of ln(absorbance) against time is a straight line with gradient \u2212k' },
+    { id:'s2-pseudo', ib:[],  group:'s2', label:'Pseudo-first-order: the other reactant is in such large excess that its concentration hardly changes' },
+    { id:'s3-mb', ib:[["SL", "R2.2"]],      group:'s3', label:'The Maxwell\u2013Boltzmann curve at a higher temperature: the peak moves right and is lower, and the area under the curve stays the same' },
+    { id:'s3-area', ib:[["SL", "R2.2"]],    group:'s3', label:'The area at or beyond the activation energy is the number of molecules able to react, and it grows with temperature' },
+    { id:'s3-conc', ib:[["SL", "R2.2"]],    group:'s3', label:'Why a higher concentration or pressure speeds up a reaction: more collisions each second, with the activation energy and the curve unchanged' },
+    { id:'s3-ten', ib:[["SL", "R2.2"]],     group:'s3', label:'Why a rise of 10 K can nearly double the rate when the average energy rises by only about 3 %' },
+    { id:'s3-cat', ib:[["SL", "R2.2"]],     group:'s3', label:'A catalyst: a different route with a lower activation energy, not used up, and the curve does not move' }
   ];
   const STATUS_LABELS = {
     secure:   'Proficient',
@@ -1761,7 +1762,7 @@
     const data = computeCertificateData();
     const refl = (stage === 'phase1') ? readReflections() : mainReflections;
     const level = levelFor(data.masteredCount, data.totalRequired);
-    const dateLong = todayLong();
+    const dateLong = todayLong()+', '+timeShort(new Date());
     const followUpReflection = (stage === 'phase2')
       ? ((reflection2Input && reflection2Input.value.trim()) || '')
       : '';
@@ -1950,15 +1951,20 @@
       lines.forEach(function(line){ doc.text(line, 20, y2); y2 += 4.8; });
     }
 
-    y2 += 5;
+    y2 += 3;
     doc.setFont('helvetica','bold');
     doc.setFontSize(11.5);
     doc.setTextColor(30,60,110);
     doc.text('Key skills from the rates of reaction and first-order kinetics test', 20, y2);
-    y2 += 8;
+    y2 += 7;
 
+    // legend for the badges
+    doc.setFont('helvetica','normal'); doc.setFontSize(7.6); doc.setTextColor(90,90,90);
+    doc.splitTextToSize('Green SL badge: in the IB SL syllabus, which HL students also study. Red HL badge: IB HL only. The code is the syllabus section (S Structure, R Reactivity, Tool: Tools for chemistry). No badge: outside the IB syllabus.', W-40).forEach(function(line){ doc.text(line, 20, y2-3.5); y2 += 3.2; });
+    y2 += 1.5;
+    const IB_W = 19;
     const colW = 122, colXs = [20, 155];
-    const labelW = colW - 44;
+    const labelW = colW - 41;
     const colEnd = [y2, y2];
     [['s1','s2'],['s3']].forEach(function(groups, ci){
       const x = colXs[ci];
@@ -1975,21 +1981,37 @@
         TOPIC_LIST.filter(function(t){ return t.group === g; }).forEach(function(t){
           const status = topicRatings[t.id];
           doc.setFont('helvetica','normal');
-          doc.setFontSize(8.3);
+          doc.setFontSize(8);
           doc.setTextColor(60,60,60);
-          const lines = doc.splitTextToSize(t.pdfLabel || t.label, labelW);
-          lines.forEach(function(line, i){ doc.text(line, x, yy + i*3.6); });
+          // IB syllabus badges (green SL, red HL) with the syllabus section, before the skill
+          let bx = x;
+          (t.ib || []).forEach(function(b){
+            const txt = b[0] + ' \u00B7 ' + b[1];
+            doc.setFont('helvetica','bold'); doc.setFontSize(6.3);
+            const bw = doc.getTextWidth(txt) + 2.6;
+            if(b[0] === 'HL') doc.setFillColor(179,38,30); else doc.setFillColor(30,123,52);
+            doc.roundedRect(bx, yy-2.7, bw, 3.6, 0.8, 0.8, 'F');
+            doc.setTextColor(255,255,255);
+            doc.text(txt, bx+1.3, yy-0.1);
+            bx += bw + 1;
+          });
+          doc.setFont('helvetica','normal');
+          doc.setFontSize(8);
+          doc.setTextColor(60,60,60);
+          const lx = x + IB_W;
+          const lines = doc.splitTextToSize(t.pdfLabel || t.label, labelW - IB_W);
+          lines.forEach(function(line, i){ doc.text(line, lx, yy + i*3.4); });
           const rgb = statusColorFor(status);
           doc.setFont('helvetica','bold');
           doc.setTextColor(rgb[0], rgb[1], rgb[2]);
           doc.text(statusWordFor(status), x+colW, yy, { align:'right' });
-          const rowH = lines.length*3.6;
+          const rowH = lines.length*3.4;
           doc.setDrawColor(220,214,200);
           doc.setLineWidth(0.15);
           doc.line(x, yy+rowH-1.2, x+colW, yy+rowH-1.2);
-          yy += rowH + 1.3;
+          yy += rowH + 1.1;
         });
-        yy += 2;
+        yy += 1.5;
       });
       colEnd[ci] = yy;
     });
