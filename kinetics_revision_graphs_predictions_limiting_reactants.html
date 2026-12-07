@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinetics revision: graphs, predictions and limiting reactants</title>
+<style>
+:root{--ink:#111;--ok:#e3f2e3;--bad:#fbe3e3;--hd:"Clear Gothic","Gill Sans","Gill Sans MT",Carlito,"Gillius ADF No2",Calibri,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#e6e6e6;color:var(--ink);font-family:"Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L","TeX Gyre Pagella","Pagella TT",serif;font-size:10.5pt;line-height:1.38}
+.bar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #000;padding:6px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--hd);font-size:10.5pt}
+.bar .ttl{flex:1 1 220px}
+.bar button,.act button,.cf button{font-family:var(--hd);font-size:10pt;border:1px solid #000;background:#fff;color:#000;padding:3px 11px;border-radius:3px;cursor:pointer}
+.bar button:hover,.act button:hover,.cf button:hover{background:#eee}
+[hidden]{display:none!important}
+.act button[disabled]{opacity:.45;cursor:default}
+#status{font-size:9.5pt;min-width:9em}
+.page{position:relative;width:210mm;max-width:100%;min-height:297mm;margin:12px auto;background:#fff;padding:12mm 14mm 20mm;box-shadow:0 1px 6px #0004}
+.rh{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #000;padding-bottom:3px;margin-bottom:9px;font-family:var(--hd);font-size:9.5pt}
+.pf{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;font-family:var(--hd);font-size:8.5pt}
+.pn{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
+h1{font:400 25pt/1.15 var(--hd);margin:6px 0 2px}
+h2.sec{font:400 16pt/1.2 var(--hd);margin:2px 0 6px}
+h2.sec .sn{display:inline-block;min-width:1.4em}
+h3{font:400 12pt var(--hd);margin:8px 0 3px}
+.sub{font-family:var(--hd);font-size:12pt;margin:0 0 8px}
+.ind{margin-left:6mm}
+p{margin:4px 0}
+ul,ol{margin:3px 0 3px 18px;padding:0}
+.cheat{border:1.5px solid #000;padding:6px 11px 7px;margin:8px 0;break-inside:avoid;font-size:10pt}
+.cheat h3{margin:0 0 3px}
+.q{border:1px solid #000;padding:6px 10px 8px;margin:9px 0;break-inside:avoid}
+.qh{display:flex;gap:9px;align-items:baseline;font-family:var(--hd)}
+.qn{font-size:12.5pt}
+.qm{font-size:9.5pt}
+.qs{margin-left:auto;font-size:10pt}
+.qt{margin:2px 0 3px}
+.qb p{margin:5px 0}
+.eq{display:block;text-align:center;white-space:nowrap;margin:7px 0;overflow-x:auto}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.fr .n{border-bottom:1.3px solid #000;padding:0 5px 2px}
+.fr .d{padding:2px 5px 0}
+input.f,select.f,textarea.f{font:inherit;color:#000;border:1px solid #444;background:#fff;padding:1px 4px;border-radius:2px}
+input.f{text-align:center}
+select.f{max-width:100%;padding:1px 2px}
+textarea.f{width:100%;display:block;font-size:10.5pt;line-height:1.35;resize:vertical}
+.ok{background:var(--ok)!important;border-color:#1f6b1f!important}
+.bad{background:var(--bad)!important;border-color:#a22!important}
+.mk{font-family:Arial,sans-serif;font-weight:700;margin-left:2px}
+.mk.y{color:#1f6b1f}.mk.n{color:#a22}
+.shown{background:#eef !important}
+.u{white-space:nowrap}
+.fig{margin:6px 0 4px}
+svg.gr{width:100%;max-width:470px;height:auto;display:block;margin:2px auto}
+.gcap{text-align:center;font-family:var(--hd);font-size:9.5pt}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:6px 0}
+.mini{border:1px solid #000;text-align:center;font-family:var(--hd);padding:2px}
+.mini svg{width:100%;height:auto;display:block}
+.tb{border-collapse:collapse;width:100%;margin:5px 0}
+.tb td,.tb th{border:1px solid #000;padding:3px 6px;text-align:left;vertical-align:middle;font-size:10pt}
+.tb th{font:400 10pt var(--hd);background:#f1f1f1}
+.mm{border-collapse:collapse;margin:5px auto}
+.mm td{border:1px solid #000;padding:2px 9px;text-align:center;font-size:10pt}
+.mm tr:first-child td{font-family:var(--hd);background:#f1f1f1}
+.cf{font-family:var(--hd);font-size:9.5pt;margin:6px 0 2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cf button{padding:1px 9px;font-size:9.5pt}
+.cf button.on{background:#000;color:#fff}
+.act{display:flex;gap:7px;margin:6px 0 2px;flex-wrap:wrap}
+.hint{border-left:3px solid #000;background:#f6f6f6;padding:2px 9px;margin:4px 0;font-size:10pt}
+.fb{font-family:var(--hd);font-size:10pt;margin-top:4px}
+.ex{font-size:10pt;margin-top:4px;border-top:1px dashed #666;padding-top:3px}
+.ex:empty{display:none}
+.tt{border-bottom:1px dotted #000;cursor:help;position:relative}
+.tt:hover::after,.tt:focus::after{content:attr(data-d);position:absolute;left:0;top:1.5em;width:250px;background:#fff;border:1px solid #000;padding:5px 8px;font:400 9.5pt/1.3 var(--hd);z-index:60;white-space:normal;box-shadow:0 2px 6px #0005}
+.gl dt{font-family:var(--hd);font-size:11pt;margin-top:6px}
+.gl dd{margin:0 0 0 0}
+.xp{display:flex;gap:10px;flex-wrap:wrap;font-family:var(--hd);font-size:10pt;align-items:center;margin:4px 0}
+.xp select{font:inherit;padding:1px 3px}
+.note{font-size:9.5pt;font-family:var(--hd)}
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff;font-size:10pt}
+ .noprint,.bar{display:none!important}
+ .page{margin:0;box-shadow:none;width:210mm;height:auto;min-height:296mm;overflow:visible;break-after:page;page-break-after:always}
+ select.f{-webkit-appearance:none;appearance:none;background-image:none}
+ .tt{border-bottom:0}
+ .tt::after{display:none!important}
+ .eq{overflow:visible}
+}
+</style>
+</head>
+<body>
+<div class="bar noprint">
+ <span class="ttl"><b>Kinetics revision</b></span>
+ <button type="button" id="bSave">Save progress</button>
+ <button type="button" id="bLoad">Retrieve progress</button>
+ <button type="button" id="bPdf">Save as a .pdf file</button>
+ <span id="status" role="status" aria-live="polite"></span>
+</div>
+<main id="doc"></main>
+<input type="file" id="ldr" accept=".json,application/json" hidden>
+
+<script>
+'use strict';
+/* ================= helpers ================= */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+const FR=(n,d)=>`<span class="fr"><span class="n">${n}</span><span class="d">${d}</span></span>`;
+const EQ=h=>`<div class="eq">${h}</div>`;
+const fmt=(x,dp)=>{if(dp!=null)return x.toFixed(dp);return String(+x.toPrecision(6))};
+let UID=0;
+const IN=(id,k,w)=>`<input class="f" data-f="${id}|${k}" type="text" inputmode="decimal" autocomplete="off" name="n${id}${k}${UID++}" style="width:${w||4.6}em" aria-label="answer ${k}">`;
+const SL=(id,k,opts)=>`<select class="f" data-f="${id}|${k}" autocomplete="off" name="s${id}${k}${UID++}"><option value="">choose</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
+
+/* ================= glossary ================= */
+const GL={
+'rate of reaction':'How quickly reactants are used up or products are made. It is the change in the amount (or concentration) in a given time.',
+'average rate':'The change in a property (gas volume, mass or concentration) between two times, divided by the change in time.',
+'concentration':'The amount of dissolved substance in a given volume of solution. It is measured in moles in each dm³ (mol dm⁻³).',
+'collision theory':'Particles can only react when they collide with at least the activation energy and with the correct orientation.',
+'activation energy':'The minimum energy that colliding particles need for the collision to be successful.',
+'successful collision':'A collision in which the particles have at least the activation energy and the correct orientation, so that they react.',
+'catalyst':'A substance that speeds up a reaction by giving an alternative pathway with a lower activation energy. It is not used up.',
+'limiting reactant':'The reactant that is completely used up first. It decides how much product is made and when the reaction stops.',
+'excess':'The reactant that is left over when the limiting reactant has been used up.',
+'plateau':'The flat part of a graph. The reaction has stopped, so no more product is made.',
+'mole':'The unit for amount of substance. One mole of a substance has a mass equal to its molar mass in grams.',
+'molar mass':'The mass of one mole of a substance, in grams. For an element it is the atomic mass, Ar.',
+'molar gas volume':'The volume of one mole of any gas at room temperature and pressure (1 atm, 25 °C): 24000 cm³.'
+};
+const T=(k,txt)=>`<span class="tt" tabindex="0" data-d="${GL[k].replace(/"/g,'&quot;')}">${txt||k}</span>`;
+
+/* ================= graphs ================= */
+function pchip(pts){
+ const n=pts.length,x=pts.map(p=>p[0]),y=pts.map(p=>p[1]),h=[],d=[],m=new Array(n);
+ for(let i=0;i<n-1;i++){h[i]=x[i+1]-x[i];d[i]=(y[i+1]-y[i])/h[i]}
+ m[0]=d[0];m[n-1]=d[n-2];
+ for(let i=1;i<n-1;i++){ if(d[i-1]*d[i]<=0)m[i]=0; else {const w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i])} }
+ return t=>{ if(t<=x[0])return y[0]; if(t>=x[n-1])return y[n-1]; let i=0; while(t>x[i+1])i++;
+  const s=(t-x[i])/h[i],s2=s*s,s3=s2*s;
+  return (2*s3-3*s2+1)*y[i]+(s3-2*s2+s)*h[i]*m[i]+(-2*s3+3*s2)*y[i+1]+(s3-s2)*h[i]*m[i+1]; };
+}
+function graphSVG(o){
+ const mini=!!o.mini, W=o.w||(mini?220:520), H=o.h||(mini?150:300);
+ const L=mini?20:62,R=mini?8:14,Tp=mini?8:14,B=mini?20:46;
+ const pw=W-L-R,ph=H-Tp-B,[x0,x1,xs,xm]=o.x,[y0,y1,ys,ym]=o.y;
+ const X=v=>L+(v-x0)/(x1-x0)*pw, Y=v=>Tp+ph-(v-y0)/(y1-y0)*ph;
+ const xd=o.xd||0, yd=o.yd||0;
+ let s=`<svg class="gr" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${o.alt||'graph'}" font-family="Gill Sans,Carlito,Calibri,sans-serif">`;
+ s+=`<rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>`;
+ if(!mini){
+  for(let i=0,n=Math.round((x1-x0)/xm);i<=n;i++){const v=x0+i*xm;s+=`<line x1="${X(v)}" y1="${Tp}" x2="${X(v)}" y2="${Tp+ph}" stroke="#ddd" stroke-width=".6"/>`}
+  for(let i=0,n=Math.round((y1-y0)/ym);i<=n;i++){const v=y0+i*ym;s+=`<line x1="${L}" y1="${Y(v)}" x2="${L+pw}" y2="${Y(v)}" stroke="#ddd" stroke-width=".6"/>`}
+  for(let i=0,n=Math.round((x1-x0)/xs);i<=n;i++){const v=x0+i*xs;s+=`<line x1="${X(v)}" y1="${Tp}" x2="${X(v)}" y2="${Tp+ph}" stroke="#aaa" stroke-width=".9"/><text x="${X(v)}" y="${Tp+ph+14}" font-size="11" text-anchor="middle">${v.toFixed(xd)}</text>`}
+  for(let i=0,n=Math.round((y1-y0)/ys);i<=n;i++){const v=y0+i*ys;s+=`<line x1="${L}" y1="${Y(v)}" x2="${L+pw}" y2="${Y(v)}" stroke="#aaa" stroke-width=".9"/><text x="${L-5}" y="${Y(v)+4}" font-size="11" text-anchor="end">${v.toFixed(yd)}</text>`}
+ }
+ s+=`<rect x="${L}" y="${Tp}" width="${pw}" height="${ph}" fill="none" stroke="#000" stroke-width="1.2"/>`;
+ (o.curves||[]).forEach(c=>{
+  const f=c.f||pchip(c.pts), N=140; let d='';
+  for(let i=0;i<=N;i++){const t=x0+(x1-x0)*i/N; d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(f(t)).toFixed(1)}
+  s+=`<path d="${d}" fill="none" stroke="#000" stroke-width="${c.w||(mini?1.8:2.2)}" ${c.dash?`stroke-dasharray="${c.dash}"`:''} stroke-linejoin="round"/>`;
+  if(c.label){s+=`<text x="${X(c.label.x)}" y="${Y(c.label.y)}" font-size="${c.label.s||13}" font-weight="700" text-anchor="middle">${c.label.t}</text>`}
+ });
+ if(mini){
+  s+=`<text x="${L+pw/2}" y="${H-4}" font-size="10" text-anchor="middle">${o.xl||'time'}</text>`;
+  s+=`<text transform="translate(8 ${Tp+ph/2}) rotate(-90)" font-size="10" text-anchor="middle">${o.yl||'volume of gas'}</text>`;
+ } else {
+  s+=`<text x="${L+pw/2}" y="${H-5}" font-size="12" text-anchor="middle">${o.xl||''}</text>`;
+  s+=`<text transform="translate(13 ${Tp+ph/2}) rotate(-90)" font-size="12" text-anchor="middle">${o.yl||''}</text>`;
+ }
+ return s+'</svg>';
+}
+const fig=(svg,cap)=>`<div class="fig">${svg}<div class="gcap">${cap}</div></div>`;
+
+/* ---- fixed data ---- */
+const G1=[[0,0],[10,24],[20,38],[30,48],[40,54],[50,58],[60,60],[70,60],[80,60],[90,60]];
+const G2=[[0,103.20],[30,102.80],[60,102.62],[90,102.55],[120,102.52],[150,102.52],[180,102.52]];
+const G5=[[0,0],[10,30],[20,48],[30,60],[40,67],[50,71],[60,72],[70,72],[80,72]];
+const svg1=()=>graphSVG({x:[0,90,10,5],y:[0,70,10,2],xl:'Time (s)',yl:'Volume of hydrogen (cm³)',curves:[{pts:G1}],alt:'Graph 1: volume of hydrogen against time'});
+const svg2=()=>graphSVG({x:[0,180,30,10],y:[102.4,103.2,0.1,0.02],yd:2,xl:'Time (s)',yl:'Mass of flask and contents (g)',curves:[{pts:G2}],alt:'Graph 2: mass against time'});
+const rS=t=>0.8*Math.pow(2,-t/30), pS=t=>0.8*(1-Math.pow(2,-t/30));
+const svg3=()=>graphSVG({x:[0,120,20,10],y:[0,0.9,0.1,0.02],yd:2,xl:'Time (s)',yl:'Concentration (mol dm⁻³)',curves:[{f:pS,label:{t:'S',x:112,y:0.77}},{f:rS,label:{t:'T',x:112,y:0.13}}],alt:'Graph 3: concentrations against time'});
+const svg5=()=>graphSVG({x:[0,80,10,5],y:[0,80,10,2],xl:'Time (s)',yl:'Volume of hydrogen (cm³)',curves:[{pts:G5}],alt:'Graph 5: volume of hydrogen against time'});
+const P6=t=>0.5*Math.pow(2,-t/20), Q6=t=>0.3+P6(t);
+const svg6=()=>graphSVG({x:[0,100,20,10],y:[0,0.9,0.1,0.02],yd:2,xl:'Time (s)',yl:'Concentration (mol dm⁻³)',curves:[{f:Q6,label:{t:'Q',x:93,y:0.38}},{f:P6,label:{t:'P',x:93,y:0.09}}],alt:'Graph 6: concentrations of P and Q against time'});
+const V71=t=>48*(1-Math.exp(-0.04*t)),V72=t=>48*(1-Math.exp(-0.08*t)),V73=t=>96*(1-Math.exp(-0.04*t));
+const svg7=()=>graphSVG({x:[0,150,30,10],y:[0,100,10,2],xl:'Time (s)',yl:'Volume of hydrogen (cm³)',curves:[{f:V71,label:{t:'1',x:62,y:38}},{f:V72,label:{t:'2',x:28,y:46}},{f:V73,label:{t:'3',x:110,y:85}}],alt:'Graph 7: three experiments'});
+/* mini graphs */
+const V0=t=>60*(1-Math.exp(-0.05*t));
+const optsVol={A:t=>60*(1-Math.exp(-0.1*t)),B:t=>60*(1-Math.exp(-0.025*t)),C:t=>120*(1-Math.exp(-0.05*t)),D:t=>30*(1-Math.exp(-0.05*t))};
+const minisVol=()=>`<div class="minis">${Object.keys(optsVol).map(k=>`<div class="mini"><b>${k}</b>${graphSVG({mini:true,x:[0,120,60,60],y:[0,130,65,65],curves:[{f:V0,dash:'5 4',w:1.4},{f:optsVol[k]}],alt:'graph '+k})}</div>`).join('')}</div>`;
+const C0=t=>0.8*Math.pow(2,-t/30);
+const optsCon={W:t=>0.8*Math.pow(2,-t/15),X:t=>0.8*Math.pow(2,-t/60),Y:t=>0.4*Math.pow(2,-t/30),Z:t=>0.2+0.6*Math.pow(2,-t/15)};
+const minisCon=()=>`<div class="minis">${Object.keys(optsCon).map(k=>`<div class="mini"><b>${k}</b>${graphSVG({mini:true,x:[0,120,60,60],y:[0,0.9,0.45,0.45],yl:'concentration of reactant',curves:[{f:C0,dash:'5 4',w:1.4},{f:optsCon[k]}],alt:'graph '+k})}</div>`).join('')}</div>`;
+
+/* ================= question framework ================= */
+const QS={},ORDER=[],ST={};
+function defQ(id,num,part,make,o){QS[id]=Object.assign({id,num,part,make},o||{});ORDER.push(id)}
+const OP3=['increases','stays the same','decreases'];
+const ABCD=['A','B','C','D'];
+
+function parseNum(s){s=String(s==null?'':s).trim().replace(',','.');if(!s)return {v:null};
+ if(s.indexOf('/')>=0||s.indexOf('\u00f7')>=0)return {v:null,slash:true};
+ const m=s.match(/^[-+]?(\d+\.?\d*|\.\d+)/);return {v:m?parseFloat(m[0]):null}}
+function near(v,t,tol,rel){ if(v==null||t==null||!isFinite(v)||!isFinite(t))return false;
+ const tl=(tol||0)+(rel||0)*Math.abs(t), eps=Math.max(1e-9,Math.abs(t)*1e-6); return Math.abs(v-t)<=Math.max(tl,eps)}
+function readVals(id,m){const vals={},raw={};let slash=false;
+ for(const k in m.fields){const el=$(`[data-f="${id}|${k}"]`);raw[k]=el?el.value:'';
+  if(m.fields[k].kind==='sel'){vals[k]=raw[k]}else{const p=parseNum(raw[k]);vals[k]=p.v;if(p.slash)slash=true}}
+ return {vals,raw,slash}}
+function evaluate(id){
+ const st=ST[id],m=QS[id].make(st.seed,id),{vals,slash}=readVals(id,m),ok={},g={};
+ for(const k in m.fields){const f=m.fields[k];let r=false;
+  if(f.kind==='sel'){const acc=[].concat(f.ans);r=acc.indexOf(vals[k])>=0}
+  else{r=near(vals[k],f.ans,f.tol,f.rel);
+   if(!r&&f.alt){let a=null;try{a=f.alt(vals)}catch(e){} r=near(vals[k],a,f.atol,f.arel)}}
+  ok[k]=r;const gk=f.g||k;if(m.marks[gk]!==undefined)g[gk]=(g[gk]===undefined?true:g[gk])&&r}
+ let score=0,max=0;for(const gk in m.marks){max+=m.marks[gk];if(g[gk])score+=m.marks[gk]}
+ return {ok,score,max,slash,m}}
+function paint(id,res,revealed){
+ $$(`[data-f^="${id}|"]`).forEach(el=>{el.classList.remove('ok','bad','shown');const nx=el.nextElementSibling;if(nx&&nx.classList.contains('mk'))nx.remove();
+  const k=el.dataset.f.split('|')[1];if(!(k in res.ok))return;
+  if(revealed){el.classList.add('shown');return}
+  el.classList.add(res.ok[k]?'ok':'bad');const s=document.createElement('span');s.className='mk '+(res.ok[k]?'y':'n');s.textContent=res.ok[k]?'✓':'✗';el.after(s)});
+}
+function maxOf(id){const m=QS[id].make(ST[id].seed,id);let t=0;for(const k in m.marks)t+=m.marks[k];return t}
+
+function qHTML(id){
+ const d=QS[id],st=ST[id],m=d.make(st.seed,id),max=maxOf(id);
+ const cb=(k,l)=>`<button type="button" data-act="cb" data-v="${k}" class="${st.cb===k?'on':''}">${l}</button>`;
+ const ca=(k,l)=>`<button type="button" data-act="ca" data-v="${k}" class="${st.ca===k?'on':''}">${l}</button>`;
+ let h=`<section class="q" id="q-${id}" data-q="${id}"><div class="qh"><span class="qn">${d.num}</span>${max?`<span class="qm">[${max} mark${max>1?'s':''}]</span>`:''}<span class="qs"></span></div><div class="qt">${m.text}</div><div class="qb">${m.body}</div>`;
+ if(d.free){
+  h+=`<div class="act noprint"><button type="button" data-act="model">Show a model answer</button></div><div class="ex"></div></section>`;return h}
+ h+=`<div class="cf noprint">Before you answer, how sure are you? ${cb('sure','I can do this')}${cb('unsure','Not sure')}${cb('none','No idea')}</div>`;
+ h+=`<div class="act noprint"><button type="button" data-act="hint">Hint</button><button type="button" data-act="check">Check</button><button type="button" data-act="show" ${st.attempts?'':'hidden'}>Show answer</button>${d.gen?'<button type="button" data-act="new">New numbers</button>':''}</div>`;
+ h+=`<div class="hints noprint"></div><div class="fb"></div><div class="cf after noprint" ${st.attempts?'':'hidden'}>Now how secure do you feel about this? ${ca('secure','Secure')}${ca('notyet','Not yet secure')}</div><div class="ex"></div></section>`;
+ return h}
+function rerender(id){const el=$('#q-'+id);if(!el)return;const t=document.createElement('div');t.innerHTML=qHTML(id);el.replaceWith(t.firstElementChild);afterRender(id)}
+function afterRender(id){const st=ST[id],el=$('#q-'+id);if(!el)return;
+ const m=QS[id].make(st.seed,id);
+ const hb=$('.hints',el);if(hb&&m.hints){for(let i=0;i<st.hints;i++)hb.insertAdjacentHTML('beforeend',`<div class="hint"><b>Hint ${i+1}.</b> ${m.hints[i]}</div>`);
+  const b=$('[data-act="hint"]',el);if(b)hintLabel(b,m,st)}}
+function hintLabel(b,m,st){const n=m.hints?m.hints.length:0;b.textContent=st.hints>=n?'No more hints':(st.hints?`Hint ${st.hints+1} of ${n}`:'Hint');b.disabled=st.hints>=n}
+
+/* ================= questions ================= */
+/* ---------- Part 1 ---------- */
+defQ('q11','1.1',1,(seed,id)=>({
+ text:`<p>You should use Graph 1 to answer this question.</p>`,
+ body:`<p>(a) Volume of hydrogen collected after 20 s: ${IN(id,'a')} <span class="u">cm³</span></p>
+ <p>(b) Total volume of hydrogen collected: ${IN(id,'b')} <span class="u">cm³</span></p>
+ <p>(c) The reaction stopped at: ${IN(id,'c')} <span class="u">s</span></p>`,
+ fields:{a:{kind:'num',ans:38,tol:2},b:{kind:'num',ans:60,tol:2},c:{kind:'num',ans:60,tol:5}},marks:{a:1,b:1,c:1},
+ hints:['You could find 20 s on the horizontal axis, move up to the line, then move across to the vertical axis.','The reaction has stopped where the line becomes flat. The height of that flat part is the total volume.'],
+ ex:`<p>(a) 38 cm³. (b) 60 cm³, the height of the ${T('plateau')}. (c) 60 s, where the line first becomes flat.</p>`}));
+
+defQ('q12','1.2',1,(seed,id)=>({
+ text:`<p>You should decide when the reaction is fastest.</p>`,
+ body:`<p>(a) The reaction is fastest between ${SL(id,'a',['10 s and 20 s','50 s and 60 s','0 s and 10 s','30 s and 40 s'])}</p>
+ <p>(b) This is because ${SL(id,'b',['the line is highest','the line is flat','the line is steepest'])}</p>`,
+ fields:{a:{kind:'sel',ans:'0 s and 10 s'},b:{kind:'sel',ans:'the line is steepest'}},marks:{a:1,b:1},
+ hints:['You could compare how much the volume rises in each 10 s interval.','A steeper line means more gas is made in the same time.'],
+ ex:`<p>The volume rises by 24 cm³ in the first 10 s, more than in any other interval. The steepest part of the line is the fastest part of the reaction.</p>`}));
+
+defQ('q13','1.3',1,(seed,id)=>({
+ text:`<p>You should calculate the ${T('average rate','average rate')} of reaction during the first 10 s. Use the numbers on Graph 1 between 0 s and 10 s.</p>`,
+ body:EQ(`average rate of reaction = ${FR('change in volume of gas','change in time')}`)+
+ EQ(`average rate = ${FR(IN(id,'dv',3.2)+' cm³',IN(id,'dt',3.2)+' s')} = ${IN(id,'r',4)} cm³ per second`),
+ fields:{dv:{kind:'num',ans:24,tol:1.5,g:'w'},dt:{kind:'num',ans:10,tol:0.5,g:'w'},r:{kind:'num',ans:2.4,tol:0.2,alt:v=>v.dv/v.dt,atol:0.05,g:'r'}},marks:{w:1,r:1},
+ hints:['You could read the volume at 10 s and subtract the volume at 0 s. That gives the top line of the fraction.','The bottom line is the time interval. Your answer is the top number over the bottom number, using the fraction button on your calculator.'],
+ ex:`<p>Change in volume = 24 − 0 = 24 cm³. Change in time = 10 s.</p>${EQ(`average rate = ${FR('24','10')} = 2.4 cm³ per second`)}`}));
+
+defQ('q14','1.4',1,(seed,id)=>({
+ text:`<p>You should calculate the average rate of reaction between 30 s and 50 s, then compare it with the rate in question 1.3.</p>`,
+ body:EQ(`average rate = ${FR(IN(id,'dv',3.2)+' cm³',IN(id,'dt',3.2)+' s')} = ${IN(id,'r',4)} cm³ per second`)+
+ `<p>(a) The rate between 30 s and 50 s is ${SL(id,'c',['faster than','the same as','slower than'])} the rate in the first 10 s.</p>
+ <p>(b) This is because ${SL(id,'why',['the acid has been completely used up','the temperature has fallen','the magnesium is being used up, so fewer reactant particles remain to collide','the catalyst has been used up'])}</p>`,
+ fields:{dv:{kind:'num',ans:10,tol:1.5,g:'w'},dt:{kind:'num',ans:20,tol:0.5,g:'w'},r:{kind:'num',ans:0.5,tol:0.06,alt:v=>v.dv/v.dt,atol:0.02,g:'r'},
+  c:{kind:'sel',ans:'slower than'},why:{kind:'sel',ans:'the magnesium is being used up, so fewer reactant particles remain to collide'}},
+ marks:{w:1,r:1,c:1,why:1},
+ hints:['You could read the volume at 50 s and at 30 s. The change in volume is the difference between them.','The acid is in excess, so it cannot be the acid that has run out. You might think about what is being used up as the reaction goes on.'],
+ ex:`<p>Volume at 50 s is 58 cm³ and at 30 s is 48 cm³, so the change is 10 cm³ in 20 s.</p>${EQ(`average rate = ${FR('10','20')} = 0.5 cm³ per second`)}<p>This is slower than 2.4 cm³ per second. As the magnesium is used up there are fewer reactant particles, so fewer collisions each second.</p>`}));
+
+defQ('q15','1.5',1,(seed,id)=>({
+ text:`<p>You should use Graph 2 to answer this question.</p>`,
+ body:`<p>(a) Mass of the flask and contents at the start: ${IN(id,'a',5.5)} <span class="u">g</span></p>
+ <p>(b) Mass of the flask and contents at the end: ${IN(id,'b',5.5)} <span class="u">g</span></p>
+ <p>(c) Mass lost during the reaction: ${IN(id,'c',5.5)} <span class="u">g</span></p>`,
+ fields:{a:{kind:'num',ans:103.20,tol:0.02},b:{kind:'num',ans:102.52,tol:0.02},c:{kind:'num',ans:0.68,tol:0.03,alt:v=>v.a-v.b,atol:0.005}},marks:{a:1,b:1,c:1},
+ hints:['You could read the mass where the line meets the vertical axis for the start, and where the line becomes flat for the end.','The mass lost is the start mass minus the end mass.'],
+ ex:`<p>Start 103.20 g, end 102.52 g, so mass lost = 103.20 − 102.52 = 0.68 g.</p>`}));
+
+defQ('q16','1.6',1,(seed,id)=>({
+ text:`<p>You should explain the shape of Graph 2.</p>`,
+ body:`<p>(a) The reaction finished at about ${IN(id,'a')} <span class="u">s</span></p>
+ <p>(b) The mass goes down because ${SL(id,'b',['the marble chips dissolve and leave the flask','carbon dioxide gas escapes from the flask','the acid is used up and leaves as a gas'])}</p>
+ <p>(c) The line becomes flat because ${SL(id,'c',['the temperature has reached its highest value','the flask is full of gas','one reactant has been used up, so no more gas is made'])}</p>`,
+ fields:{a:{kind:'num',ans:120,tol:10},b:{kind:'sel',ans:'carbon dioxide gas escapes from the flask'},c:{kind:'sel',ans:'one reactant has been used up, so no more gas is made'}},marks:{a:1,b:1,c:1},
+ hints:['You could look for the time at which the line first becomes flat.','The flask is open at the top, so any gas that is made can leave it.'],
+ ex:`<p>The line is flat from about 120 s. The mass falls because carbon dioxide escapes. It stops falling when the ${T('limiting reactant')} has been used up.</p>`}));
+
+defQ('q17','1.7',1,(seed,id)=>({
+ text:`<p>In a solution, reactant X changes into product Y. One mole of X makes one mole of Y. The starting concentration of X is 0.80 mol dm⁻³. You should use Graph 3, which shows the ${T('concentration')} of X and of Y against time.</p>`,
+ body:`<p>(a) The line that shows reactant X is ${SL(id,'a',['line S','line T'])}</p>
+ <p>(b) This is because ${SL(id,'b',['its line is the steeper line','its concentration falls as it is used up','its concentration is higher at the start'])}</p>
+ <p>(c) Concentration of X at 60 s: ${IN(id,'c',4.4)} <span class="u">mol dm⁻³</span></p>
+ <p>(d) Concentration of Y at 60 s: ${IN(id,'d',4.4)} <span class="u">mol dm⁻³</span></p>
+ <p>(e) Time taken for the concentration of X to fall from 0.80 to 0.40 mol dm⁻³: ${IN(id,'e')} <span class="u">s</span></p>`,
+ fields:{a:{kind:'sel',ans:'line T'},b:{kind:'sel',ans:'its concentration falls as it is used up'},c:{kind:'num',ans:0.20,tol:0.02},d:{kind:'num',ans:0.60,tol:0.02},e:{kind:'num',ans:30,tol:3}},
+ marks:{a:1,b:1,c:1,d:1,e:1},
+ hints:['A reactant is used up, so its concentration goes down as time goes on.','You could check your answers to (c) and (d). One mole of X makes one mole of Y, so the two concentrations should add up to 0.80 mol dm⁻³.'],
+ ex:`<p>X is line T because its concentration falls. At 60 s, X is 0.20 and Y is 0.60 mol dm⁻³, which add up to 0.80. X takes 30 s to fall to half its starting value.</p>`}));
+
+defQ('q18','1.8',1,(seed,id)=>({
+ text:`<p>You should calculate the average rate of reaction of X from Graph 3 for two different minutes.</p>`,
+ body:EQ(`rate of reaction = ${FR('change in concentration','change in time')}`)+
+ `<p><b>0 s to 60 s</b></p>`+EQ(`rate = ${FR(IN(id,'dc1',3.8)+' mol dm⁻³',IN(id,'dt1',3.2)+' s')} = ${IN(id,'r1',5)} mol dm⁻³ per second`)+
+ `<p><b>60 s to 120 s</b></p>`+EQ(`rate = ${FR(IN(id,'dc2',3.8)+' mol dm⁻³',IN(id,'dt2',3.2)+' s')} = ${IN(id,'r2',5)} mol dm⁻³ per second`),
+ fields:{dc1:{kind:'num',ans:0.60,tol:0.03,g:'w1'},dt1:{kind:'num',ans:60,tol:2,g:'w1'},r1:{kind:'num',ans:0.010,tol:0.001,alt:v=>v.dc1/v.dt1,atol:0.0005,g:'r1'},
+  dc2:{kind:'num',ans:0.15,tol:0.03,g:'w2'},dt2:{kind:'num',ans:60,tol:2,g:'w2'},r2:{kind:'num',ans:0.0025,tol:0.0005,alt:v=>v.dc2/v.dt2,atol:0.0002,g:'r2'}},
+ marks:{w1:1,r1:1,w2:1,r2:1},
+ hints:['The reactant concentration falls, so the change is the larger number minus the smaller number. You should give it as a positive size.','You could read the concentration of X at 0 s, 60 s and 120 s: 0.80, 0.20 and 0.05 mol dm⁻³.'],
+ ex:`<p>0 s to 60 s: change = 0.80 − 0.20 = 0.60 mol dm⁻³.</p>${EQ(`rate = ${FR('0.60','60')} = 0.010 mol dm⁻³ per second`)}<p>60 s to 120 s: change = 0.20 − 0.05 = 0.15 mol dm⁻³.</p>${EQ(`rate = ${FR('0.15','60')} = 0.0025 mol dm⁻³ per second`)}<p>The rate in the second minute is four times smaller, because the concentration of X is lower.</p>`}));
+
+defQ('q19','1.9',1,(seed,id)=>{
+ const r=mulberry(seed),Vm=pick(r,[40,50,60,70,80]),k=pick(r,[0.04,0.05,0.06,0.08]),t1=pick(r,[10,20]),t2=pick(r,[40,50,60]);
+ const V=t=>Vm*(1-Math.exp(-k*t)),v1=V(t1),v2=V(t2),tolR=Math.max(2,0.04*Vm),ym=Math.ceil((Vm+4)/10)*10;
+ const svg=graphSVG({x:[0,90,10,5],y:[0,ym,10,2],xl:'Time (s)',yl:'Volume of hydrogen (cm³)',curves:[{f:V}],alt:'Graph 4: volume of hydrogen against time'});
+ return {
+ text:`<p>Graph 4 shows the hydrogen collected when a different sample of magnesium reacts with excess sulfuric acid. You should read the volume at ${t1} s and at ${t2} s, then calculate the average rate of reaction between those two times.</p>`,
+ body:fig(svg,'Graph 4')+`<p>Volume at ${t1} s: ${IN(id,'v1')} <span class="u">cm³</span> &nbsp; Volume at ${t2} s: ${IN(id,'v2')} <span class="u">cm³</span></p>`+
+ EQ(`average rate = ${FR(IN(id,'dv',3.2)+' cm³',IN(id,'dt',3.2)+' s')} = ${IN(id,'r',4)} cm³ per second`),
+ fields:{v1:{kind:'num',ans:v1,tol:tolR},v2:{kind:'num',ans:v2,tol:tolR},dv:{kind:'num',ans:v2-v1,tol:2*tolR,alt:v=>v.v2-v.v1,atol:0.6,g:'w'},dt:{kind:'num',ans:t2-t1,tol:0.5,g:'w'},
+  r:{kind:'num',ans:(v2-v1)/(t2-t1),rel:0.12,alt:v=>v.dv/v.dt,arel:0.03,atol:0.005,g:'r'}},marks:{v1:1,v2:1,w:1,r:1},
+ hints:['You could read each volume by going up from the time to the line, then across to the vertical axis.','The change in volume is the second reading minus the first reading. The change in time is '+(t2-t1)+' s.'],
+ ex:`<p>The readings are about ${fmt(v1,0)} cm³ and ${fmt(v2,0)} cm³. The change in volume is about ${fmt(v2-v1,0)} cm³ in ${t2-t1} s.</p>${EQ(`average rate = ${FR(fmt(v2-v1,0),String(t2-t1))} = ${fmt((v2-v1)/(t2-t1),2)} cm³ per second`)}`}},{gen:true});
+
+/* ---------- Part 2 ---------- */
+defQ('q21','2.1',2,(seed,id)=>({
+ text:`<p><b>Experiment 1:</b> 0.06 g of magnesium and 20 cm³ of sulfuric acid, 0.50 mol dm⁻³, at 25 °C. The magnesium is limiting and the acid is in excess.<br><b>Experiment 2:</b> 0.24 g of magnesium and 20 cm³ of sulfuric acid, 0.10 mol dm⁻³, at 25 °C. The acid is limiting and the magnesium is in excess.</p>
+ <p>The dashed line in each of graphs A to D shows the original experiment. The solid line shows the result after one change. You should choose the graph for each change.</p>`,
+ body:`<p>(a) Experiment 1, with the temperature lowered to 15 °C: graph ${SL(id,'a',ABCD)}</p>
+ <p>(b) Experiment 2, with the acid concentration doubled to 0.20 mol dm⁻³: graph ${SL(id,'b',ABCD)}</p>
+ <p>(c) Experiment 2, with the acid concentration halved to 0.05 mol dm⁻³: graph ${SL(id,'c',ABCD)}</p>`,
+ fields:{a:{kind:'sel',ans:'B'},b:{kind:'sel',ans:'C'},c:{kind:'sel',ans:'D'}},marks:{a:1,b:1,c:1},
+ hints:['You could ask two questions for each change: does the line start more steeply or less steeply, and does it level off at the same height or at a different height?','The final volume changes only when the amount of the limiting reactant changes. In Experiment 2 the limiting reactant is the acid.'],
+ ex:`<p>(a) B: a lower temperature gives a slower reaction, but the same final volume.<br>(b) C: more acid means more hydrogen, and a higher concentration is faster at the start.<br>(c) D: less acid means less hydrogen, and a lower concentration is slower at the start.</p>`}));
+
+defQ('q22','2.2',2,(seed,id)=>({
+ text:`<p>Experiment 1 has magnesium as the limiting reactant and the acid in excess. What would happen to the rate at the start and to the final volume of hydrogen if each change were made on its own?</p>`,
+ body:`<table class="tb"><tr><th>Change</th><th>Rate at the start</th><th>Final volume of hydrogen</th></tr>
+ <tr><td>The acid concentration is doubled</td><td>${SL(id,'r1',OP3)}</td><td>${SL(id,'v1',OP3)}</td></tr>
+ <tr><td>The temperature is raised by 10 °C</td><td>${SL(id,'r2',OP3)}</td><td>${SL(id,'v2',OP3)}</td></tr>
+ <tr><td>A ${T('catalyst')} is added</td><td>${SL(id,'r3',OP3)}</td><td>${SL(id,'v3',OP3)}</td></tr></table>`,
+ fields:{r1:{kind:'sel',ans:'increases',g:'g1'},v1:{kind:'sel',ans:'stays the same',g:'g1'},r2:{kind:'sel',ans:'increases',g:'g2'},v2:{kind:'sel',ans:'stays the same',g:'g2'},r3:{kind:'sel',ans:'increases',g:'g3'},v3:{kind:'sel',ans:'stays the same',g:'g3'}},
+ marks:{g1:1,g2:1,g3:1},
+ hints:['Each row earns its mark only when both boxes are right.','You might think about what decides the final volume. If the magnesium is limiting, would any change to the acid alter how much magnesium there is?'],
+ ex:`<p>All three changes increase the rate. The final volume stays the same each time, because the amount of magnesium (the limiting reactant) has not changed.</p>`}));
+
+defQ('q23','2.3',2,(seed,id)=>({
+ text:`<p>Experiment 2 has the acid as the limiting reactant and the magnesium in excess. What would happen to the rate at the start and to the final volume of hydrogen if each change were made on its own?</p>`,
+ body:`<table class="tb"><tr><th>Change</th><th>Rate at the start</th><th>Final volume of hydrogen</th></tr>
+ <tr><td>The acid concentration is doubled</td><td>${SL(id,'r1',OP3)}</td><td>${SL(id,'v1',OP3)}</td></tr>
+ <tr><td>The temperature is raised by 10 °C</td><td>${SL(id,'r2',OP3)}</td><td>${SL(id,'v2',OP3)}</td></tr>
+ <tr><td>A catalyst is added</td><td>${SL(id,'r3',OP3)}</td><td>${SL(id,'v3',OP3)}</td></tr></table>`,
+ fields:{r1:{kind:'sel',ans:'increases',g:'g1'},v1:{kind:'sel',ans:'increases',g:'g1'},r2:{kind:'sel',ans:'increases',g:'g2'},v2:{kind:'sel',ans:'stays the same',g:'g2'},r3:{kind:'sel',ans:'increases',g:'g3'},v3:{kind:'sel',ans:'stays the same',g:'g3'}},
+ marks:{g1:1,g2:1,g3:1},
+ hints:['You could compare this table with question 2.2. Only one row is different.','Here the acid decides how much hydrogen is made. Which change alters the amount of acid?'],
+ ex:`<p>Doubling the acid concentration doubles the amount of the limiting reactant, so it increases both the rate and the final volume. Temperature and a catalyst change only the rate.</p>`}));
+
+defQ('q24','2.4',2,(seed,id)=>({
+ text:`<p>You should complete the explanation, using ${T('collision theory')}, of why raising the temperature increases the rate.</p>`,
+ body:`<p>At a higher temperature the particles move ${SL(id,'s1',['slower','faster'])} and collide ${SL(id,'s2',['less often','more often'])}. A ${SL(id,'s3',['smaller','larger'])} proportion of the collisions have at least the ${SL(id,'s4',['concentration','molar mass','activation energy'])}, so more collisions are ${SL(id,'s5',['unsuccessful','successful'])}.</p>`,
+ fields:{s1:{kind:'sel',ans:'faster',g:'g1'},s2:{kind:'sel',ans:'more often',g:'g1'},s3:{kind:'sel',ans:'larger',g:'g2'},s4:{kind:'sel',ans:'activation energy',g:'g2'},s5:{kind:'sel',ans:'successful',g:'g3'}},
+ marks:{g1:1,g2:1,g3:1},
+ hints:['You could think about two effects of heating: how often particles collide, and how much energy they have when they collide.'],
+ ex:`<p>At a higher temperature the particles move faster and collide more often. A larger proportion of the collisions have at least the ${T('activation energy')}, so more collisions are ${T('successful collision','successful')}.</p>`}));
+
+defQ('q25','2.5',2,(seed,id)=>({
+ text:`<p>You should complete the explanation of why increasing the concentration increases the rate.</p>`,
+ body:`<p>In a more concentrated solution there are ${SL(id,'s1',['fewer','more'])} particles in the same volume, so the particles collide ${SL(id,'s2',['less often','more often'])}. The proportion of collisions that have enough energy is ${SL(id,'s3',['larger','the same','smaller'])}, so the rate ${SL(id,'s4',['decreases','increases'])}.</p>`,
+ fields:{s1:{kind:'sel',ans:'more',g:'g1'},s2:{kind:'sel',ans:'more often',g:'g1'},s3:{kind:'sel',ans:'the same',g:'g2'},s4:{kind:'sel',ans:'increases',g:'g2'}},
+ marks:{g1:1,g2:1},
+ hints:['Changing the concentration does not change how fast each particle is moving.'],
+ ex:`<p>More particles in the same volume means more collisions each second. The energy of each particle has not changed, so the proportion of collisions with enough energy is the same.</p>`}));
+
+defQ('q26','2.6',2,(seed,id)=>({
+ text:`<p>You should complete the explanation of how a catalyst increases the rate.</p>`,
+ body:`<p>A catalyst provides an ${SL(id,'s1',['alternative pathway','higher temperature'])} with a ${SL(id,'s2',['higher','lower'])} activation energy. More collisions are ${SL(id,'s3',['unsuccessful','successful'])}, so the rate ${SL(id,'s4',['decreases','increases'])}. The catalyst is ${SL(id,'s5',['used up','not used up'])} in the reaction, so the final volume of product ${SL(id,'s6',['increases','stays the same'])}.</p>`,
+ fields:{s1:{kind:'sel',ans:'alternative pathway',g:'g1'},s2:{kind:'sel',ans:'lower',g:'g1'},s3:{kind:'sel',ans:'successful',g:'g2'},s4:{kind:'sel',ans:'increases',g:'g2'},s5:{kind:'sel',ans:'not used up',g:'g3'},s6:{kind:'sel',ans:'stays the same',g:'g3'}},
+ marks:{g1:1,g2:1,g3:1},
+ hints:['A catalyst does not make the particles move faster, and it is not a reactant.'],
+ ex:`<p>A catalyst gives an alternative pathway with a lower activation energy, so more collisions are successful. It is not used up, and it does not change how much limiting reactant there is, so the final volume is the same.</p>`}));
+
+defQ('q27','2.7',2,(seed,id)=>({
+ text:`<p>The dashed line in each of graphs W to Z shows the concentration of a reactant against time. The solid line shows the result after one change. You should choose the graph for each change.</p>`,
+ body:minisCon()+`<p>(a) The temperature is raised and the starting concentration is the same: graph ${SL(id,'a',['W','X','Y','Z'])}</p>
+ <p>(b) The starting concentration is halved and the temperature is the same: graph ${SL(id,'b',['W','X','Y','Z'])}</p>`,
+ fields:{a:{kind:'sel',ans:'W'},b:{kind:'sel',ans:'Y'}},marks:{a:1,b:1},
+ hints:['You could check where each solid line starts and how steeply it falls.','A reactant that is completely used up reaches zero. Raising the temperature changes how quickly it gets there, not where it ends.'],
+ ex:`<p>(a) W: the same start, falling faster, ending at the same level. (b) Y: it starts at half the original concentration, and because the concentration is lower it falls more slowly at first.</p>`}));
+
+const SCEN=[
+ ['Experiment 1 (magnesium limiting), with the acid concentration doubled','A'],
+ ['Experiment 1 (magnesium limiting), with the acid concentration halved','B'],
+ ['Experiment 2 (acid limiting), with the acid concentration doubled','C'],
+ ['Experiment 2 (acid limiting), with the acid concentration halved','D'],
+ ['Either experiment, with a catalyst added','A'],
+ ['Either experiment, with the temperature lowered','B'],
+ ['Either experiment, with the temperature raised','A']];
+defQ('q28','2.8',2,(seed,id)=>{
+ const r=mulberry(seed),idx=SCEN.map((s,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+ const ch=idx.slice(0,3).map(i=>SCEN[i]);
+ return {
+ text:`<p>Use graphs A to D from question 2.1 again. You should choose the graph that shows the result of each change.</p>`,
+ body:ch.map((c,i)=>`<p>(${'abc'[i]}) ${c[0]}: graph ${SL(id,'k'+i,ABCD)}</p>`).join(''),
+ fields:{k0:{kind:'sel',ans:ch[0][1]},k1:{kind:'sel',ans:ch[1][1]},k2:{kind:'sel',ans:ch[2][1]}},marks:{k0:1,k1:1,k2:1},
+ hints:['You could first decide whether the change affects the rate, the final volume, or both.','Only a change to the amount of the limiting reactant alters the final volume.'],
+ ex:`<p>${ch.map((c,i)=>`(${'abc'[i]}) graph ${c[1]}`).join('. ')}.</p><p>A: faster, same final volume. B: slower, same final volume. C: faster, larger final volume. D: slower, smaller final volume.</p>`}},{gen:true});
+
+/* ---------- Part 3 ---------- */
+defQ('q31','3.1',3,(seed,id)=>{
+ const r=mulberry(seed);let m,c,V,nM,nA;
+ for(let i=0;i<40;i++){m=pick(r,[0.06,0.12,0.18,0.24,0.30]);c=pick(r,[0.2,0.4,0.5,1.0]);V=pick(r,[10,15,20,25,30,40,50]);nM=Math.round(m/24*1e6)/1e6;nA=Math.round(c*V/1000*1e6)/1e6;if(Math.abs(nM-nA)>1e-9&&nA<0.03)break}
+ const lim=nM<nA?'magnesium':'sulfuric acid',nL=Math.min(nM,nA),vol=nL*24000,left=Math.abs(nM-nA),other=nM<nA?'sulfuric acid':'magnesium';
+ const f2=x=>fmt(x);
+ return {
+ text:`<p>A student reacts <b>${m.toFixed(2)} g</b> of magnesium with <b>${V} cm³</b> of sulfuric acid of concentration <b>${c.toFixed(1)} mol dm⁻³</b>. You should find the ${T('limiting reactant')}, the volume of hydrogen made at room temperature and pressure, and the amount of the ${T('excess','excess reactant')} left over.</p>`,
+ body:`<p>(a) Molar mass of magnesium (use the table): ${IN(id,'a',3.6)} <span class="u">g</span></p>
+ <p><b>Think carefully before calculating.</b> Are you given more than one mole, or less than one mole just looking at the numbers given?<br>${SL(id,'b',['more than one mole','exactly one mole','less than one mole'])}</p>
+ <p>(c) Moles of magnesium</p>`+
+ EQ(`number of moles, n = ${FR('mass, m','molar mass, M')}`)+
+ EQ(`n = ${FR(IN(id,'c1',4.2),IN(id,'c2',3.4))} = ${IN(id,'c3',5.4)} mol`)+
+ `<p>Is your answer less than one mole, which is sensible here? ${SL(id,'cr',['yes','no'])}</p>
+ <p>(d) Moles of sulfuric acid</p>`+
+ EQ(`number of moles, n = ${FR('concentration × volume (in cm³)','1000')}`)+
+ EQ(`n = ${FR(IN(id,'d1',3.6)+' × '+IN(id,'d2',3.6),'1000')} = ${IN(id,'d3',5.4)} mol`)+
+ `<p>(e) The limiting reactant is ${SL(id,'e',['magnesium','sulfuric acid'])}, because the equation shows that 1 mole of magnesium reacts with 1 mole of acid, so the reactant with fewer moles runs out first.</p>
+ <p>(f) Moles of hydrogen made: ${IN(id,'f',5.4)} <span class="u">mol</span></p>
+ <p>(g) Volume of hydrogen</p>`+
+ EQ(`volume of gas = number of moles × 24000`)+
+ EQ(`volume = ${IN(id,'g1',5.4)} × 24000 = ${IN(id,'g2',5.4)} cm³`)+
+ `<p>(h) Moles of the excess reactant left over at the end: ${IN(id,'h',5.4)} <span class="u">mol</span></p>`,
+ fields:{a:{kind:'num',ans:24},b:{kind:'sel',ans:'less than one mole'},
+  c1:{kind:'num',ans:m,tol:0.0001,g:'cw'},c2:{kind:'num',ans:24,g:'cw'},c3:{kind:'num',ans:nM,rel:0.02,alt:v=>v.c1/v.c2,arel:0.02,g:'ca'},cr:{kind:'sel',ans:'yes'},
+  d1:{kind:'num',ans:c,tol:0.0001,g:'dw'},d2:{kind:'num',ans:V,g:'dw'},d3:{kind:'num',ans:nA,rel:0.02,alt:v=>v.d1*v.d2/1000,arel:0.02,g:'da'},
+  e:{kind:'sel',ans:lim,alt:null},f:{kind:'num',ans:nL,rel:0.02,g:'f'},
+  g1:{kind:'num',ans:nL,rel:0.02,alt:v=>v.f,arel:0.02,g:'gw'},g2:{kind:'num',ans:vol,rel:0.02,alt:v=>v.g1*24000,arel:0.02,g:'ga'},
+  h:{kind:'num',ans:left,rel:0.02,alt:v=>Math.abs(v.c3-v.d3),arel:0.02,g:'h'}},
+ marks:{a:1,b:1,cw:1,ca:1,da:1,dw:1,e:1,f:1,gw:1,ga:1,h:1},
+ hints:['You could start by finding both amounts in moles. The reactant with fewer moles is the limiting reactant, because the ratio is one to one.','Check each calculation by asking whether the answer looks sensible. Both mole answers should be small decimals, less than one.','The moles of hydrogen equal the moles of the limiting reactant. The excess left over is the difference between the two mole amounts.'],
+ ex:`<p>Magnesium: ${m.toFixed(2)} over 24 = ${f2(nM)} mol. Acid: ${c.toFixed(1)} × ${V} over 1000 = ${f2(nA)} mol. The limiting reactant is ${lim} (${f2(nL)} mol).</p>${EQ(`volume = ${f2(nL)} × 24000 = ${f2(vol)} cm³`)}<p>Left over: ${f2(left)} mol of ${other}.</p>`}},{gen:true});
+
+defQ('q32','3.2',3,(seed,id)=>({
+ text:`<p>A student reacts 0.005 mol of magnesium (0.12 g) with 15 cm³ of sulfuric acid, 0.20 mol dm⁻³, which is 0.003 mol of acid. Graph 5 shows the hydrogen collected.</p>`,
+ body:fig(svg5(),'Graph 5')+`<p>(a) Final volume of hydrogen: ${IN(id,'a')} <span class="u">cm³</span></p>
+ <p>(b) Moles of hydrogen</p>`+EQ(`number of moles of gas = ${FR('volume of gas','24000')}`)+EQ(`n = ${FR(IN(id,'b1',3.4),'24000')} = ${IN(id,'b2',5.4)} mol`)+
+ `<p>(c) The limiting reactant is ${SL(id,'c',['magnesium','sulfuric acid'])}</p>
+ <p>(d) Moles of the excess reactant left over: ${IN(id,'d',5.4)} <span class="u">mol</span></p>
+ <p>(e) The student repeats the experiment with 0.24 g of magnesium, twice as much. Final volume of hydrogen: ${IN(id,'e')} <span class="u">cm³</span></p>
+ <p>(f) This is because ${SL(id,'f',['the magnesium is the limiting reactant, so twice as much hydrogen is made','the acid is still the limiting reactant, so the same volume of hydrogen is made','the reaction is faster, so more hydrogen is made'])}</p>`,
+ fields:{a:{kind:'num',ans:72,tol:2},b1:{kind:'num',ans:72,tol:2,g:'b'},b2:{kind:'num',ans:0.003,tol:0.0001,alt:v=>v.b1/24000,atol:0.00005,g:'b'},c:{kind:'sel',ans:'sulfuric acid'},d:{kind:'num',ans:0.002,tol:0.0001},e:{kind:'num',ans:72,tol:2},f:{kind:'sel',ans:'the acid is still the limiting reactant, so the same volume of hydrogen is made'}},
+ marks:{a:1,b:1,c:1,d:1,e:1,f:1},
+ hints:['You could read the height of the plateau. The plateau shows the total volume of hydrogen made.','The moles of hydrogen made equal the moles of the limiting reactant. Compare your answer to (b) with 0.005 mol and 0.003 mol.','More of the excess reactant gives no extra product.'],
+ ex:`<p>The plateau is at 72 cm³. ${EQ(`n = ${FR('72','24000')} = 0.003 mol`)}This equals the moles of acid, so the acid is limiting. Left over: 0.005 − 0.003 = 0.002 mol of magnesium. Doubling the magnesium changes only the amount of the excess reactant, so the final volume is still 72 cm³.</p>`}));
+
+defQ('q33','3.3',3,(seed,id)=>({
+ text:`<p>Solutions of P and Q react one to one. Graph 6 shows the concentration of each reactant after mixing.</p>`,
+ body:fig(svg6(),'Graph 6')+`<p>(a) The limiting reactant is ${SL(id,'a',['P','Q'])}</p>
+ <p>(b) This is because ${SL(id,'b',['its concentration is higher at the start','its concentration falls to almost zero, so it is used up','its line is the steeper line'])}</p>
+ <p>(c) Concentration of Q left over at the end: ${IN(id,'c',4.4)} <span class="u">mol dm⁻³</span></p>
+ <p>(d) Concentration of P that has reacted by the end: ${IN(id,'d',4.4)} <span class="u">mol dm⁻³</span></p>`,
+ fields:{a:{kind:'sel',ans:'P'},b:{kind:'sel',ans:'its concentration falls to almost zero, so it is used up'},c:{kind:'num',ans:0.30,tol:0.03},d:{kind:'num',ans:0.50,tol:0.04}},marks:{a:1,b:1,c:1,d:1},
+ hints:['You could look at which line falls to zero and which line levels off above zero.','P starts at 0.50 mol dm⁻³. If almost all of it has reacted, how much has been used?'],
+ ex:`<p>P is the limiting reactant. It starts at 0.50 and falls almost to zero, so about 0.50 mol dm⁻³ of P reacts. Q levels off at about 0.30 mol dm⁻³: this is the ${T('excess')}.</p>`}));
+
+defQ('q34','3.4',3,(seed,id)=>({
+ text:`<p>You should choose the correct statement each time.</p>`,
+ body:`<p>(a) A student doubles the amount of the excess reactant and expects twice as much product. This is wrong because ${SL(id,'a',['a catalyst is also needed','the amount of product depends on the limiting reactant, so it stays the same','the reaction would stop earlier'])}</p>
+ <p>(b) The graph of product against time becomes flat because ${SL(id,'b',['the limiting reactant has been used up, even though some excess reactant remains','all of both reactants have been used up','the temperature has fallen'])}</p>`,
+ fields:{a:{kind:'sel',ans:'the amount of product depends on the limiting reactant, so it stays the same'},b:{kind:'sel',ans:'the limiting reactant has been used up, even though some excess reactant remains'}},marks:{a:1,b:1},
+ hints:['You might think about what happens to the product once the limiting reactant has run out.'],
+ ex:`<p>The limiting reactant decides how much product is made and when the reaction stops. Some of the excess reactant is always left over.</p>`}));
+
+/* ---------- Part 4 ---------- */
+defQ('q41','4.1',4,(seed,id)=>({
+ text:`<p>Curve 1 in Graph 7 shows Experiment 2: 0.24 g of magnesium with 20 cm³ of sulfuric acid, 0.10 mol dm⁻³. The acid is limiting and 0.002 mol of acid makes 48 cm³ of hydrogen. Curves 2 and 3 each show one change to Experiment 2.</p>`,
+ body:fig(svg7(),'Graph 7')+`<p>(a) The temperature is raised by 10 °C: curve ${SL(id,'a',['1','2','3'])}</p>
+ <p>(b) The acid concentration is doubled to 0.20 mol dm⁻³: curve ${SL(id,'b',['1','2','3'])}</p>
+ <p>(c) A catalyst is added: curve ${SL(id,'c',['1','2','3'])}</p>
+ <p>(d) Moles of acid in 20 cm³ of 0.20 mol dm⁻³ acid are 0.004. Final volume of hydrogen for curve 3: ${IN(id,'d')} <span class="u">cm³</span></p>`,
+ fields:{a:{kind:'sel',ans:'2'},b:{kind:'sel',ans:'3'},c:{kind:'sel',ans:'2'},d:{kind:'num',ans:96,tol:2}},marks:{a:1,b:1,c:1,d:1},
+ hints:['You could compare where each curve flattens. Which change would alter the final volume, and which would not?','For (d) you could use: volume of gas = number of moles × 24000.'],
+ ex:`<p>Temperature and a catalyst only change the rate, so they give curve 2 (same final volume, faster). Doubling the acid doubles the limiting reactant, so it gives curve 3.</p>${EQ(`volume = 0.004 × 24000 = 96 cm³`)}`}));
+
+defQ('q42','4.2',4,(seed,id)=>({
+ text:`<p>A factory makes a fixed amount of a valuable product from two reactants. One reactant is cheap and the other is expensive. You should write a short answer to each part. This question is not marked.</p>`,
+ body:`<p>(a) Which reactant should the factory use in excess, and why?</p><textarea class="f" data-f="${id}|a" rows="2"></textarea>
+ <p>(b) Name two changes that would make the reaction finish sooner. What would each change do to the amount of product?</p><textarea class="f" data-f="${id}|b" rows="2"></textarea>`,
+ fields:{},marks:{},
+ ex:`<p><b>Model answer.</b> (a) The cheap reactant, so that the expensive reactant is the limiting reactant and is completely used up; none of it is wasted. (b) Raising the temperature, adding a catalyst, or increasing the concentration of the reactant that is in excess. Each of these increases the rate, but the amount of product is still decided by the limiting reactant, so it stays the same. Increasing the amount of the limiting reactant itself is the only change that gives more product.</p>`}),{free:true});
+
+/* ================= pages ================= */
+const PARTNAME={1:'Reading graphs of a property against time',2:'Predicting the effect of changes',3:'Limiting reactant and excess',4:'Putting it together'};
+let PG=0;
+const page=inner=>`<article class="page"><header class="rh"><span>Chemistry · Kinetics revision</span><span class="rd"></span></header>${inner}<footer class="pf"><span>Science Department · Refined with AI</span><span class="pn"></span></footer></article>`;
+const Q=id=>qHTML(id);
+const sec=(n)=>`<h2 class="sec"><span class="sn">${n}</span>${PARTNAME[n]}</h2>`;
+
+function explorerHTML(){return `<div class="noprint"><h3>Explore it first</h3><p>You should predict the graph before you change anything, then test your prediction. The dashed line is the original experiment; the solid line is the new one.</p>
+<div class="xp noprint" id="xp">
+ <label>Reactant in excess <select id="xm"><option value="mg">Acid (magnesium is limiting)</option><option value="ac">Magnesium (acid is limiting)</option></select></label>
+ <label>Acid concentration <select id="xc"><option value="1">same</option><option value="2">doubled</option><option value="0.5">halved</option></select></label>
+ <label>Temperature <select id="xt"><option value="1">same (25 °C)</option><option value="2">+10 °C</option><option value="4">+20 °C</option><option value="0.5">−10 °C</option></select></label>
+ <label>Catalyst <select id="xk"><option value="1">none</option><option value="2.5">added</option></select></label>
+</div><div id="xg"></div><p class="note" id="xr"></p></div>`}
+function drawExplorer(){
+ const m=$('#xm').value,c=+$('#xc').value,t=+$('#xt').value,k=+$('#xk').value;
+ const k0=0.05;let V0,V1,k1;
+ if(m==='mg'){V0=60;V1=60;k1=k0*c*t*k}else{V0=48;V1=48*c;k1=k0*t*k}
+ const f0=x=>V0*(1-Math.exp(-k0*x)),f1=x=>V1*(1-Math.exp(-k1*x));
+ $('#xg').innerHTML=fig(graphSVG({x:[0,120,20,10],y:[0,120,20,5],xl:'Time (s)',yl:'Volume of hydrogen (cm³)',curves:[{f:f0,dash:'6 4',w:1.6},{f:f1}],alt:'explorer graph'}),'Dashed line: original. Solid line: after your changes.');
+ $('#xr').textContent=`Final volume of hydrogen: ${fmt(V0,0)} cm³ before, ${fmt(V1,0)} cm³ after. Initial rate: ${fmt(V1*k1/(V0*k0),2)} times the original.`}
+
+const cheat1=`<div class="cheat"><h3>Cheat sheet: reading graphs of a property against time</h3><ul>
+<li>The property can be the volume of gas made, the mass lost, or the ${T('concentration')} of a reactant or product.</li>
+<li>To read a value: find the time on the horizontal axis, go up to the line, then go across to the vertical axis.</li>
+<li>The steeper the line, the faster the reaction. The line is steepest at the start, when the reactant concentrations are highest.</li>
+<li>A flat part (${T('plateau')}) means the reaction has stopped because the ${T('limiting reactant')} has been used up. Its height shows the total product made, or the total mass lost.</li>
+<li>A reactant concentration falls with time. A product concentration rises.</li></ul>
+${EQ(`average rate of reaction = ${FR('change in volume of gas','change in time')}`)}${EQ(`rate of reaction = ${FR('change in concentration','change in time')}`)}</div>`;
+const cheat2=`<div class="cheat"><h3>Cheat sheet: predicting the effect of a change</h3>
+<table class="tb"><tr><th>Change</th><th>Why the rate increases</th><th>Effect on the final amount of product</th></tr>
+<tr><td>Higher concentration</td><td>More particles in the same volume, so more collisions each second</td><td>Increases only if it is the limiting reactant that is increased</td></tr>
+<tr><td>Higher temperature</td><td>Particles move faster, collide more often, and more collisions have at least the ${T('activation energy')}</td><td>No change</td></tr>
+<tr><td>${T('catalyst','Catalyst')}</td><td>An alternative pathway with a lower activation energy, so more collisions are successful</td><td>No change; the catalyst is not used up</td></tr></table>
+<ul><li>A faster reaction gives a steeper line that reaches the plateau sooner.</li><li>The plateau is higher only when more of the limiting reactant is used. Lowering the temperature or the concentration does the opposite.</li></ul></div>`;
+const molarTable=`<table class="mm"><tr><td colspan="8">molar mass (atomic mass, Ar), in grams</td></tr><tr><td>H</td><td>C</td><td>O</td><td>Mg</td><td>S</td><td>Cl</td><td>Ca</td><td>Zn</td></tr><tr><td>1</td><td>12</td><td>16</td><td>24</td><td>32</td><td>35.5</td><td>40</td><td>65</td></tr></table>`;
+const cheat3=`<div class="cheat"><h3>Cheat sheet: limiting reactant and excess</h3>
+<ul><li>The ${T('limiting reactant')} is used up first. It decides how much product is made and when the reaction stops. The reactant that is left over is in ${T('excess')}.</li>
+<li>One mole of magnesium reacts with one mole of sulfuric acid to make one mole of hydrogen, so the reactant with fewer ${T('mole','moles')} is the limiting reactant.</li>
+<li>Adding more of the excess reactant does not make more product.</li></ul>
+${EQ(`Mg + H₂SO₄ → MgSO₄ + H₂`)}${EQ(`number of moles, n = ${FR('mass, m','molar mass, M')}`)}${EQ(`number of moles, n = ${FR('concentration × volume (in cm³)','1000')}`)}${EQ(`volume of gas = number of moles × 24000`)}
+${molarTable}
+<p class="note">Method: moles of each reactant, then pick the smaller (limiting), then moles of hydrogen equal moles of the limiting reactant, then volume = moles × 24000 cm³ (${T('molar gas volume')}).</p></div>`;
+
+function buildPages(){
+ const P=[];
+ P.push(page(`<h1>Kinetics revision</h1><p class="sub">Graphs of a property against time, predicting the effect of changes, and limiting reactants</p>
+ <div class="ind">
+ <table class="tb"><tr><td>First name<br><input class="f" id="iName" style="width:98%;text-align:left" autocomplete="off" name="nm_${UID++}"></td><td>Set<br><select class="f" id="iSet" style="width:98%"><option value="">choose</option><option>01A</option><option>02A</option><option>04A</option><option>05A</option></select></td><td>Three-digit code<br><input class="f" id="iCode" maxlength="3" inputmode="numeric" style="width:6em;text-align:left" autocomplete="off" name="cd_${UID++}"></td></tr></table>
+ <h3>Before you start</h3><p>How are you finding kinetics so far? Which part do you feel least sure about?</p><textarea class="f" id="iRef1" rows="3"></textarea>
+ <h3>Learning objectives</h3><p>You should be able to:</p><ul>
+ <li>read values, steepness and plateaus from graphs of gas volume, mass and concentration against time;</li>
+ <li>calculate an average rate from a graph;</li>
+ <li>predict how a graph changes when the concentration, the temperature or a catalyst changes, and explain each change with collision theory;</li>
+ <li>identify the limiting reactant and the excess, and work out how much product is made.</li></ul>
+ <h3>How this page works</h3><ul>
+ <li><b>Hint</b> gives one clue at a time. <b>Check</b> marks your answers and you may try again. <b>Show answer</b> appears after your first check.</li>
+ <li>Answers that need working earn a mark for the working and a mark for the answer, so you should fill in every box.</li>
+ <li><b>New numbers</b> gives a fresh version of a question.</li>
+ <li><b>Save progress</b> makes a file on your computer. <b>Retrieve progress</b> loads it again, so you can stop and return later. The four parts can be done in any order and take about 80 minutes in all.</li></ul>
+ <h3>Your progress</h3><table class="tb" id="prog"></table></div>`));
+ P.push(page(`<h2 class="sec">Underlying ideas: definitions to learn</h2><div class="ind"><p>Hover over, or tap, a dotted word anywhere in this booklet to see its definition.</p><dl class="gl">${Object.keys(GL).map(k=>`<dt>${k}</dt><dd>${GL[k]}</dd>`).join('')}</dl></div>`));
+ P.push(page(`${sec(1)}<div class="ind">${cheat1}
+ <p><b>Experiment for Graph 1.</b> Magnesium ribbon (0.06 g) reacts with 20 cm³ of sulfuric acid, 0.50 mol dm⁻³, in a flask joined to a gas syringe. The acid is in excess.</p>
+ ${fig(svg1(),'Graph 1: hydrogen collected from magnesium and excess sulfuric acid')}${Q('q11')}</div>`));
+ P.push(page(`<div class="ind">${fig(svg1(),'Graph 1 (repeated)')}${Q('q12')}${Q('q13')}${Q('q14')}</div>`));
+ P.push(page(`<div class="ind"><p><b>Experiment for Graph 2.</b> Marble chips (calcium carbonate) react with excess hydrochloric acid in a flask on a balance. A plug of cotton wool lets gas escape but stops spray leaving the flask.</p>
+ ${fig(svg2(),'Graph 2: mass of the flask and contents against time')}${Q('q15')}${Q('q16')}</div>`));
+ P.push(page(`<div class="ind">${fig(svg3(),'Graph 3: concentration of X and Y against time')}${Q('q17')}${Q('q18')}</div>`));
+ P.push(page(`<div class="ind"><h3>More practice with a new graph</h3>${Q('q19')}</div>`));
+ P.push(page(`${sec(2)}<div class="ind">${cheat2}${explorerHTML()}</div>`));
+ P.push(page(`<div class="ind"><p><b>Graphs A to D</b>. Dashed line: the original experiment. Solid line: the experiment after one change.</p>${minisVol()}${Q('q21')}${Q('q22')}${Q('q23')}</div>`));
+ P.push(page(`<div class="ind">${Q('q24')}${Q('q25')}${Q('q26')}${Q('q27')}</div>`));
+ P.push(page(`<div class="ind"><h3>More practice with new changes</h3>${minisVol()}${Q('q28')}</div>${sec(3)}<div class="ind">${cheat3}</div>`));
+ P.push(page(`<div class="ind">${Q('q31')}</div>`));
+ P.push(page(`<div class="ind">${Q('q32')}</div>`));
+ P.push(page(`<div class="ind">${Q('q33')}${Q('q34')}</div>`));
+ P.push(page(`${sec(4)}<div class="ind">${Q('q41')}${Q('q42')}<h3>Looking back</h3><p>Questions to revisit: <span id="stuck">none yet</span></p><p>Where did you get stuck, and what will you do about it?</p><textarea class="f" id="iRef2" rows="3"></textarea></div>`));
+ return P.join('');
+}
+
+/* ================= tally ================= */
+function tally(){
+ const rows=[];let stuck=[];
+ [1,2,3,4].forEach(p=>{let s=0,mx=0,att=0;
+  ORDER.forEach(id=>{const d=QS[id];if(d.part!==p||d.free)return;const m=maxOf(id);mx+=m;s+=ST[id].score;if(ST[id].attempts)att++;
+   if(ST[id].attempts&&(ST[id].first<m||ST[id].hints>0||ST[id].revealed))stuck.push(d.num)});
+  const n=ORDER.filter(id=>QS[id].part===p&&!QS[id].free).length;
+  const st=att===0?'Not started':(s/mx>=0.75&&att===n?'Secure':(s/mx>=0.75?'Secure so far':'Not yet'));
+  rows.push(`<tr><td>${p}</td><td>${PARTNAME[p]}</td><td>${s} of ${mx}</td><td>${st}</td></tr>`)});
+ const pr=$('#prog');if(pr)pr.innerHTML=`<tr><th>Part</th><th>Topic</th><th>Marks</th><th>Mastery</th></tr>`+rows.join('');
+ const sk=$('#stuck');if(sk)sk.textContent=stuck.length?stuck.join(', '):'none yet';
+}
+
+/* ================= events ================= */
+function say(t){const s=$('#status');s.textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>s.textContent='',4000)}
+function checkQ(id){
+ const st=ST[id];if(st.revealed)return;
+ const res=evaluate(id);st.attempts++;if(st.first===null)st.first=res.score;st.score=res.score;st.checked=true;
+ paint(id,res,false);showFb(id,res);
+ const el=$('#q-'+id);$('[data-act="show"]',el).hidden=false;$('.cf.after',el).hidden=false;tally()}
+function showFb(id,res){const el=$('#q-'+id),max=res.max;
+ $('.qs',el).textContent=`${res.score} of ${max}`;
+ let t=`<b>${res.score} of ${max}.</b> `;
+ if(res.score===max)t+='Full marks.';else t+='The boxes marked ✗ need another look. You could press Hint, or try again.';
+ if(res.slash)t+=' You should enter a single number, using the fraction button on your calculator.';
+ $('.fb',el).innerHTML=t}
+function showAns(id){
+ const st=ST[id],m=QS[id].make(st.seed,id);st.revealed=true;
+ for(const k in m.fields){const f=m.fields[k],el=$(`[data-f="${id}|${k}"]`);if(!el)continue;
+  el.value=f.kind==='sel'?[].concat(f.ans)[0]:(function(x){return String(+Number(x).toPrecision(6))})(f.ans);el.disabled=true}
+ paint(id,{ok:{}},true);
+ const el=$('#q-'+id);$('.ex',el).innerHTML='<b>Answer shown.</b> '+m.ex;$('.fb',el).innerHTML=`Your mark stays at ${st.score} of ${maxOf(id)}. Press New numbers, where it is offered, to try a fresh version.`;
+ $$('[data-act="check"]',el).forEach(b=>b.disabled=true);tally()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const q=b.closest('[data-q]');const id=q&&q.dataset.q;const a=b.dataset.act;
+ if(a==='check')checkQ(id);
+ else if(a==='show')showAns(id);
+ else if(a==='model'){$('.ex',q).innerHTML=QS[id].make(ST[id].seed,id).ex;ST[id].revealed=true}
+ else if(a==='new'){ST[id]=Object.assign({},ST[id],{seed:(Math.random()*1e9)|0,checked:false,score:0,first:null,attempts:0,hints:0,revealed:false,cb:'',ca:''});rerender(id);tally()}
+ else if(a==='hint'){const st=ST[id],m=QS[id].make(st.seed,id);if(st.hints<m.hints.length){st.hints++;$('.hints',q).insertAdjacentHTML('beforeend',`<div class="hint"><b>Hint ${st.hints}.</b> ${m.hints[st.hints-1]}</div>`);hintLabel(b,m,st);tally()}}
+ else if(a==='cb'||a==='ca'){const st=ST[id];st[a]=b.dataset.v;$$(`[data-act="${a}"]`,q).forEach(x=>x.classList.toggle('on',x===b))}
+});
+document.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.f)return;el.classList.remove('ok','bad');const nx=el.nextElementSibling;if(nx&&nx.classList.contains('mk'))nx.remove()});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.f){el.classList.remove('ok','bad');const nx=el.nextElementSibling;if(nx&&nx.classList.contains('mk'))nx.remove()}
+ if(el.closest&&el.closest('#xp'))drawExplorer()});
+
+/* ================= save / retrieve / pdf ================= */
+function collect(id){const v={};$$(`[data-f^="${id}|"]`).forEach(el=>{v[el.dataset.f.split('|')[1]]=el.value});return v}
+function slug(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'')}
+function saveProgress(){
+ const name=$('#iName').value.trim(),set=$('#iSet').value,code=$('#iCode').value.trim();
+ if(!name||!set||!/^\d{3}$/.test(code)){say('Fill in your first name, set and three-digit code first.');$('#iName').scrollIntoView({block:'center'});return}
+ const out={v:1,saved:new Date().toISOString(),info:{name,set,code,ref1:$('#iRef1').value,ref2:$('#iRef2').value},q:{}};
+ ORDER.forEach(id=>{const s=ST[id];out.q[id]=Object.assign({},s,{vals:collect(id)})});
+ const blob=new Blob([JSON.stringify(out,null,1)],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=`kinetics_revision_${slug(name)}_${slug(set)}_${code}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);say('Progress saved.')}
+function applyProgress(o){
+ $('#iName').value=o.info.name||'';$('#iSet').value=o.info.set||'';$('#iCode').value=o.info.code||'';$('#iRef1').value=o.info.ref1||'';$('#iRef2').value=o.info.ref2||'';
+ ORDER.forEach(id=>{const s=o.q&&o.q[id];if(!s)return;const keep=Object.assign({},s);delete keep.vals;ST[id]=Object.assign(ST[id],keep);rerender(id);
+  const vals=s.vals||{};for(const k in vals){const el=$(`[data-f="${id}|${k}"]`);if(el)el.value=vals[k]}
+  const d=QS[id];
+  if(!d.free&&ST[id].revealed){const m=d.make(ST[id].seed,id);$$(`[data-f^="${id}|"]`).forEach(el=>el.disabled=true);paint(id,{ok:{}},true);const el=$('#q-'+id);$('.ex',el).innerHTML='<b>Answer shown.</b> '+m.ex;$$('[data-act="check"]',el).forEach(b=>b.disabled=true);$('.qs',el).textContent=`${ST[id].score} of ${maxOf(id)}`}
+  else if(!d.free&&ST[id].checked){const res=evaluate(id);paint(id,res,false);showFb(id,res)}
+  else if(d.free&&ST[id].revealed){$('#q-'+id+' .ex').innerHTML=d.make(ST[id].seed,id).ex}});
+ tally()}
+$('#bSave').onclick=saveProgress;
+$('#bLoad').onclick=()=>$('#ldr').click();
+$('#ldr').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.q||!o.info)throw 0;applyProgress(o);say('Progress retrieved.')}catch(x){say('That file could not be read.')}};r.readAsText(f);e.target.value=''};
+$('#bPdf').onclick=()=>{const old=document.title;const n=$('#iName').value.trim();if(n)document.title='kinetics_revision_'+slug(n);window.print();setTimeout(()=>document.title=old,500)};
+
+/* ================= start ================= */
+ORDER.forEach(id=>ST[id]={seed:(Math.random()*1e9)|0,checked:false,score:0,first:null,attempts:0,hints:0,revealed:false,cb:'',ca:''});
+$('#doc').innerHTML=buildPages();
+ORDER.forEach(afterRender);
+const pagesEls=$$('.page'),ds=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+pagesEls.forEach((p,i)=>{$('.rd',p).textContent=ds;$('.pn',p).textContent=(i+1)});
+drawExplorer();tally();
+</script>
+</body>
+</html>
