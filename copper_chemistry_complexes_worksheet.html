@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copper chemistry: opening up complexes</title>
+<style>
+
+* { box-sizing: border-box; }
+html { background: #e6e6e6; }
+body { margin: 0; color: #000; font-family: Palatino, "Palatino Linotype", "Book Antiqua", "URW Palladio L", serif; font-size: 16px; line-height: 1.5; counter-reset: sec q; }
+.gothic, h1, h2, h3, .runhead, .toolbar, .foot { font-family: "Clear Gothic", "Gill Sans", "Gill Sans MT", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.runhead { display: flex; justify-content: space-between; font-size: 13px; border-bottom: 1px solid #000; padding-bottom: 5px; }
+h1 { font-weight: normal; font-size: 30px; line-height: 1.2; margin: 24px 0 4px 0; }
+.sub { font-size: 14px; margin: 0 0 14px 0; font-family: "Clear Gothic", "Gill Sans", Helvetica, Arial, sans-serif; }
+h2 { font-weight: normal; font-size: 21px; margin: 30px 0 8px 0; counter-increment: sec; break-after: avoid; }
+h2::before { content: counter(sec) "   "; }
+h3 { font-weight: normal; font-size: 17px; margin: 22px 0 6px 0; border-bottom: 1px solid #888; padding-bottom: 2px; break-after: avoid; }
+.body, .body-block { margin-left: 88px; }
+.in { margin-left: 88px; }
+.in p { margin: 6px 0; }
+.in ul { margin: 6px 0 6px 20px; padding-left: 4px; }
+b, strong { font-weight: bold; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px 0; }
+.toolbar button { font: 14px "Clear Gothic", "Gill Sans", Helvetica, Arial, sans-serif; background: #fff; color: #000; border: 1px solid #000; padding: 5px 12px; border-radius: 3px; cursor: pointer; }
+.toolbar button:disabled { color: #777; border-color: #999; cursor: not-allowed; }
+.idrow { display: flex; gap: 18px; flex-wrap: wrap; margin: 8px 0 0 0; font-size: 15px; }
+.idrow label { display: flex; align-items: baseline; gap: 6px; }
+.box { border: 1px solid #000; padding: 8px 12px; margin: 10px 0 12px 0; break-inside: avoid; }
+.box .t { font-family: "Clear Gothic", "Gill Sans", Helvetica, Arial, sans-serif; font-size: 14px; margin-bottom: 3px; }
+.box ul { margin: 4px 0 4px 18px; padding: 0; }
+.box p { margin: 4px 0; }
+ol.steps { margin: 6px 0 8px 22px; padding: 0; }
+ol.steps li { margin: 3px 0; }
+.q { position: relative; margin: 14px 0; break-inside: avoid; counter-increment: q; }
+.q::before { content: counter(q) "."; position: absolute; left: -34px; top: 0; font-weight: bold; }
+.q p { margin: 4px 0; }
+.eq { text-align: center; white-space: nowrap; margin: 8px 0; font-size: 16px; overflow-x: auto; }
+.eq.sm { font-size: 15px; }
+input.f, textarea.f, select.f { font: 15px Palatino, "Palatino Linotype", "Book Antiqua", serif; color: #000; background: #fff; }
+input.f { border: none; border-bottom: 1px solid #000; padding: 1px 3px; text-align: center; border-radius: 0; }
+input.w3 { width: 3.2em; } input.w4 { width: 4.2em; } input.w6 { width: 6em; } input.w8 { width: 8.6em; } input.w10 { width: 10.5em; } input.w14 { width: 14em; } input.w20 { width: 20em; }
+textarea.f { display: block; width: 100%; border: 1px solid #777; padding: 4px 6px; resize: vertical; line-height: 1.4; overflow: hidden; }
+select.f { border: 1px solid #777; padding: 2px; max-width: 100%; }
+table.t { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 15px; break-inside: avoid; }
+table.t th, table.t td { border: 1px solid #000; padding: 4px 8px; vertical-align: top; text-align: left; }
+table.t th { font-family: "Clear Gothic", "Gill Sans", Helvetica, Arial, sans-serif; font-weight: normal; background: #eee; }
+table.t td.lab { width: 36%; }
+table.t td textarea.f { border: none; padding: 0; }
+table.t td input.f { width: 100%; text-align: left; }
+table.t.cnt td.n { text-align: center; }
+table.t.cnt input.f { text-align: center; }
+.hintbtn { font: 13px "Clear Gothic", "Gill Sans", Helvetica, Arial, sans-serif; border: 1px solid #555; background: #fff; border-radius: 3px; padding: 2px 9px; cursor: pointer; margin-top: 4px; }
+.hint { display: none; border-left: 3px solid #000; padding: 3px 10px; margin: 6px 0; background: #f5f5f5; font-size: 15px; }
+.hint.open { display: block; }
+.ans { display: none; border: 1px dashed #000; padding: 4px 10px; margin: 6px 0; font-size: 15px; }
+body.showans .ans { display: block; }
+.tt { border-bottom: 1px dotted #000; cursor: help; position: relative; }
+.tt:hover::after, .tt:focus::after { content: attr(data-tip); position: absolute; left: 0; top: 1.5em; width: 280px; background: #fff; color: #000; border: 1px solid #000; padding: 6px 9px; font-size: 13px; line-height: 1.35; font-family: Palatino, "Palatino Linotype", serif; z-index: 20; white-space: normal; box-shadow: 3px 3px 0 #bbb; }
+dl.gloss { margin: 6px 0; font-size: 15px; }
+dl.gloss dt { font-weight: bold; margin-top: 6px; break-after: avoid; }
+dl.gloss dd { margin: 0 0 0 0; break-inside: avoid; }
+figure { margin: 8px 0 12px 0; break-inside: avoid; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { font-size: 14px; }
+.in p { margin: 6px 0; }
+.page { width: 210mm; height: 297mm; margin: 14px auto; background: #fff; box-shadow: 0 0 0 1px #bbb; padding: 13mm 14mm 9mm 14mm; display: flex; flex-direction: column; position: relative; }
+.pbody { flex: 1; min-height: 0; }
+.runhead { margin-bottom: 4px; }
+.page .foot { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #888; padding-top: 5px; font-size: 12px; font-family: "Clear Gothic", "Gill Sans", "Gill Sans MT", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.page .foot span:first-child { width: 3em; }
+.page .foot .fc { flex: 1; text-align: center; }
+.page .foot .pn { width: 3em; text-align: right; font: bold 12px "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.blk.in { margin-left: 88px; }
+.blk.hd { margin: 0; }
+@page { size: A4; margin: 0; }
+@media print {
+  html { background: #fff; }
+  .page { margin: 0; box-shadow: none; height: 296mm; break-after: page; page-break-after: always; overflow: hidden; }
+  .page:last-child { break-after: auto; page-break-after: auto; }
+  .toolbar, .hintbtn, .hint, .ans, body.showans .ans { display: none !important; }
+  .tt { border-bottom: none; }
+  .tt:hover::after, .tt:focus::after { content: none; }
+}
+
+</style>
+</head>
+<body>
+<div id="pages"></div>
+<div id="stash">
+<div class="blk"><h1>Copper chemistry: opening up complexes</h1></div>
+<div class="blk"><p class="sub">Transition metal chemistry · five reactions of one copper(II) solution</p></div>
+<div class="blk"><div class="toolbar">
+<button id="btnSave" type="button">Save progress</button>
+<button id="btnLoad" type="button">Retrieve progress</button>
+<button id="btnPdf" type="button">Save as a .pdf file</button>
+<button disabled="" id="btnAns" title="Press 'Save as a .pdf file' first" type="button">Show model answers (advanced)</button>
+<input accept=".json,application/json" id="fileLoad" style="display:none" type="file"/>
+</div></div>
+<div class="blk"><div class="idrow"><label>First name <input class="f w14" type="text"/></label><label>Set <input class="f w6" type="text"/></label></div></div>
+<div class="blk hd"><h2>Safety</h2></div>
+<div class="blk in"><ul>
+<li>You must wear eye protection throughout, and keep it on until everything is cleared away.</li>
+<li>Sodium hydroxide (CARE: CORROSIVE!) solution can cause permanent eye damage, including blindness, and can burn skin. Dilute sulfuric acid irritates skin and eyes. If either touches your skin or eyes, you must wash with plenty of water at once (for the eyes, at least ten minutes) and tell your teacher.</li>
+<li>Ammonia solution (CARE: IRRITANT!) gives off a sharp vapour that irritates the eyes and lungs. You must keep the tube away from your face, must not sniff it, and must work where the room is well ventilated.</li>
+<li>A hot water bath scalds. You must move beakers with care and keep the bath away from the edge of the bench.</li>
+<li>Copper compounds are harmful if swallowed and harmful to aquatic life. No copper solution or solid may go down the sink: it must go into the labelled waste container. Iodine stains skin and clothes. You must wash your hands at the end.</li>
+</ul></div>
+<div class="blk hd"><h2>Learning objectives and key ideas</h2></div>
+<div class="blk in"><p>By the end of this worksheet you should be able to:</p></div>
+<div class="blk in"><ul>
+<li>make a <span class="tt" data-k="stock solution">stock solution</span> of copper(II) sulfate and explain why each step is done;</li>
+<li>describe the <span class="tt" data-k="complex ion">complex ion</span> [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>: central metal ion, <span class="tt" data-k="ligand">ligands</span>, <span class="tt" data-k="coordination number">coordination number</span> and overall charge;</li>
+<li>describe the shape of a complex and the angle between neighbouring ligands: octahedral (90°) and tetrahedral (109.5°);</li>
+<li>work out the charge on a complex by adding the charge on the central metal ion to the total charge on its ligands;</li>
+<li>explain what happens to the copper species in reactions with sodium hydroxide (CARE: CORROSIVE!), ammonia solution and sodium chloride, and why the colour changes;</li>
+<li>explain why the reaction with potassium iodide is a different kind of change, because the copper changes its charge.</li>
+</ul></div>
+<div class="blk in"><div class="box"><div class="t">Cheat sheet: a complex ion</div>
+<ul>
+<li>A <b>complex</b> is a central metal ion surrounded by ligands.</li>
+<li>A <b>ligand</b> has a <span class="tt" data-k="lone pair">lone pair</span> of electrons. It uses the lone pair to make a <span class="tt" data-k="dative covalent bond">dative covalent bond</span> to the metal ion.</li>
+<li>The <b>coordination number</b> is the number of dative bonds to the central metal ion.</li>
+<li>Square brackets enclose the whole complex. The overall charge is written outside the bracket.</li>
+</ul></div></div>
+<div class="blk in"><figure>
+<svg aria-label="Octahedral complex ion with a copper ion at the centre and six water ligands" role="img" viewbox="0 0 700 290">
+<defs><marker id="ar" markerheight="10" markerunits="userSpaceOnUse" markerwidth="10" orient="auto" refx="9" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#000"></path></marker></defs>
+<g fill="#000" font-family="Palatino, 'Palatino Linotype', serif">
+<g transform="translate(50,0)">
+<path d="M 24 10 H 14 V 280 H 24" fill="none" stroke="#000" stroke-width="2"></path>
+<path d="M 390 10 H 400 V 280 H 390" fill="none" stroke="#000" stroke-width="2"></path>
+<text font-size="19" x="408" y="26">2+</text>
+<text font-size="24" text-anchor="middle" x="220" y="154">Cu</text>
+<text font-size="17" text-anchor="middle" x="220" y="34">H₂O</text>
+<line marker-end="url(#ar)" stroke="#000" stroke-width="2" x1="220" x2="220" y1="46" y2="124"></line>
+<text font-size="17" text-anchor="middle" x="220" y="272">H₂O</text>
+<line marker-end="url(#ar)" stroke="#000" stroke-width="2" x1="220" x2="220" y1="248" y2="168"></line>
+<text font-size="17" text-anchor="end" x="104" y="152">H₂O</text>
+<line marker-end="url(#ar)" stroke="#000" stroke-width="2" x1="110" x2="190" y1="146" y2="146"></line>
+<text font-size="17" text-anchor="start" x="336" y="152">OH₂</text>
+<line marker-end="url(#ar)" stroke="#000" stroke-width="2" x1="330" x2="250" y1="146" y2="146"></line>
+<text font-size="17" text-anchor="end" x="112" y="244">H₂O</text>
+<line marker-end="url(#ar)" stroke="#000" stroke-width="5" x1="120" x2="198" y1="232" y2="170"></line>
+<text font-size="17" text-anchor="start" x="326" y="64">OH₂</text>
+<line marker-end="url(#ar)" stroke="#000" stroke-dasharray="6 4" stroke-width="2" x1="320" x2="244" y1="72" y2="130"></line>
+<path d="M 220 112 A 34 34 0 0 0 186 146" fill="none" stroke="#000" stroke-width="1.3"></path>
+<text font-size="14" text-anchor="end" x="182" y="126">90°</text>
+</g>
+<text font-size="14" x="500" y="66">ligand (water molecule)</text>
+<line stroke="#000" stroke-width="1" x1="496" x2="428" y1="62" y2="66"></line>
+<text font-size="14" x="500" y="112">dative bond: the arrow shows</text>
+<text font-size="14" x="500" y="129">the lone pair going to the metal ion</text>
+<line stroke="#000" stroke-width="1" x1="496" x2="346" y1="116" y2="142"></line>
+<text font-size="14" x="500" y="196">central metal ion</text>
+<line stroke="#000" stroke-width="1" x1="496" x2="290" y1="192" y2="160"></line>
+<text font-size="13" x="500" y="254">thick line: towards you</text>
+<text font-size="13" x="500" y="272">dashed line: away from you</text>
+</g>
+</svg>
+<figcaption>Figure 1. The hexaquacopper(II) ion, [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>. Hex means six (from Greek) and aqua means water ligand. The angle between neighbouring ligands is 90°, and ligands on opposite sides are 180° apart.</figcaption>
+</figure></div>
+<div class="blk hd pb"><h2>The Exploration</h2></div>
+<div class="blk hd"><h3>Part A · R1: making the stock solution</h3></div>
+<div class="blk in"><div class="box"><div class="t">Cheat sheet for R1</div>
+<ul>
+<li>An acid reacts with a metal oxide to make a salt and water. A metal oxide is a base, so this is <span class="tt" data-k="neutralisation">neutralisation</span>.</li>
+<li>Sulfuric acid makes salts called sulfates. Copper(II) means a copper ion with charge 2+. The oxide ion is O<sup>2−</sup>.</li>
+<li>An <span class="tt" data-k="excess">excess</span> is more than is needed, so some is left over.</li>
+</ul></div></div>
+<div class="blk in"><p><b>Method for R1</b></p></div>
+<div class="blk in"><ol class="steps">
+<li>You should pour about 20 cm³ of dilute sulfuric acid into a 100 cm³ beaker.</li>
+<li>You should stand the beaker in a hot water bath (a larger beaker of hot, not boiling, water) for two minutes so that the acid warms.</li>
+<li>You should add one spatula measure of black copper(II) oxide powder, stir with a glass rod and watch.</li>
+<li>You should keep adding copper(II) oxide, one spatula measure at a time and stirring after each, until some black powder stays undissolved however long you stir.</li>
+<li>You should filter the warm mixture into a clean beaker. The <span class="tt" data-k="filtrate">filtrate</span> would be your <b>stock solution</b>, and you should label it. The <span class="tt" data-k="residue">residue</span> must go into the waste container.</li>
+</ol></div>
+<div class="blk in"><div class="q"><p>You should record your observations.</p>
+<table class="t"><tr><th>Stage</th><th>What you see</th></tr>
+<tr><td class="lab">Copper(II) oxide, before</td><td><textarea class="f" rows="1"></textarea></td></tr>
+<tr><td class="lab">Dilute sulfuric acid, before</td><td><textarea class="f" rows="1"></textarea></td></tr>
+<tr><td class="lab">The mixture while warming and stirring</td><td><textarea class="f" rows="2"></textarea></td></tr>
+<tr><td class="lab">The filtrate (stock solution)</td><td><textarea class="f" rows="1"></textarea></td></tr>
+<tr><td class="lab">The residue on the filter paper</td><td><textarea class="f" rows="1"></textarea></td></tr></table>
+<button class="hintbtn" type="button">Hint</button><div class="hint">You might think about colour, solid or liquid, and clear or cloudy.</div>
+<div class="ans">Copper(II) oxide: black powder. Sulfuric acid: colourless liquid. Mixture: the black powder slowly disappears and the liquid turns blue. Filtrate: clear blue solution. Residue: black powder left on the filter paper (the excess copper(II) oxide).</div></div></div>
+<div class="blk in"><div class="q"><p>Why would we use a hot water bath to warm the acid?</p><textarea class="f" rows="3"></textarea>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Copper(II) oxide is a solid that does not dissolve in water. You might think about what warmth does to the particles and to their collisions.</div>
+<div class="ans">Warmer particles move faster, so they collide more often and with more energy. More collisions are successful, so the reaction at the surface of the solid is faster.</div></div></div>
+<div class="blk in"><div class="q"><p>Why do we keep adding copper(II) oxide until some is left over, instead of stopping early?</p><textarea class="f" rows="3"></textarea>
+<button class="hintbtn" type="button">Hint</button><div class="hint">What would be left in the beaker if you stopped early? What would that do to sodium hydroxide (CARE: CORROSIVE!) in R2?</div>
+<div class="ans">Copper(II) oxide that is left over proves that all the acid has been used up. Any acid left in the stock solution would react with sodium hydroxide (CARE: CORROSIVE!) first and hide the reaction with copper ions in R2. The excess solid is removed by filtering.</div></div></div>
+<div class="blk in"><div class="q"><p>You should write the equation for R1. The word equation is on the first line.</p>
+<div class="eq sm">copper(II) oxide + sulfuric acid → copper(II) sulfate + water</div>
+<p>(a) You should write the formulae of the two products.</p>
+<div class="eq">CuO + H<sub>2</sub>SO<sub>4</sub> → <input class="f w8" type="text"/> + <input class="f w8" type="text"/></div>
+<p>(b) You should add the state symbols: (s), (l) or (aq).</p>
+<div class="eq">CuO(<input class="f w3" type="text"/>) + H<sub>2</sub>SO<sub>4</sub>(<input class="f w3" type="text"/>) → CuSO<sub>4</sub>(<input class="f w3" type="text"/>) + H<sub>2</sub>O(<input class="f w3" type="text"/>)</div>
+<p>(c) You should check that it is balanced by counting atoms.</p>
+<table class="t cnt" style="width:60%;margin-left:auto;margin-right:auto"><tr><th>Atoms of</th><th>Left side</th><th>Right side</th></tr>
+<tr><td>Cu</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>S</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>H</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>O</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr></table>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Copper(II) means Cu<sup>2+</sup>, and sulfate is SO<sub>4</sub><sup>2−</sup>. For oxygen, count the O in CuO and the four O in H<sub>2</sub>SO<sub>4</sub> on the left, then the four O in the sulfate and the O in water on the right.</div>
+<div class="ans">(a) CuSO<sub>4</sub> and H<sub>2</sub>O. (b) CuO(s) + H<sub>2</sub>SO<sub>4</sub>(aq) → CuSO<sub>4</sub>(aq) + H<sub>2</sub>O(l). (c) Cu 1 and 1; S 1 and 1; H 2 and 2; O 5 and 5. It is balanced.</div></div></div>
+<div class="blk in"><div class="q"><p>Which type of reaction is R1?</p>
+<select class="f"><option value=""></option><option>precipitation</option><option>neutralisation</option><option>displacement</option><option>thermal decomposition</option></select>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Copper(II) oxide is a metal oxide, and metal oxides are bases.</div>
+<div class="ans">Neutralisation: the base copper(II) oxide reacts with the acid to give a salt and water.</div></div></div>
+<div class="blk hd pb"><h3>Part B · What is in the stock solution?</h3></div>
+<div class="blk in"><p>The blue stock solution does not contain bare Cu<sup>2+</sup> ions. Each copper ion is surrounded by six water molecules, as in Figure 1. The sulfate ions, SO<sub>4</sub><sup>2−</sup>, stay outside the bracket as free ions. The stock solution contains <b>[Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>(aq)</b> and <b>SO<sub>4</sub><sup>2−</sup>(aq)</b>.</p></div>
+<div class="blk in"><div class="q"><p>You should use Figure 1 to complete the table for [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>. A water molecule has no overall charge.</p>
+<table class="t"><tr><th>Question</th><th>Your answer</th></tr>
+<tr><td class="lab">Central metal ion (symbol and charge)</td><td><input class="f" type="text"/></td></tr>
+<tr><td class="lab">Ligand (formula)</td><td><input class="f" type="text"/></td></tr>
+<tr><td class="lab">Number of ligands (this is the coordination number)</td><td><input class="f" type="text"/></td></tr>
+<tr><td class="lab">Charge on one ligand</td><td><input class="f" type="text"/></td></tr>
+<tr><td class="lab">Total charge on all the ligands</td><td><input class="f" type="text"/></td></tr></table>
+<p>You should now work out the charge on the complex. The rule, in words, is:</p>
+<div class="eq sm">charge on the complex = charge on the central metal ion + total charge on the ligands</div>
+<div class="eq">charge on the complex = <input class="f w4" type="text"/> + <input class="f w4" type="text"/> = <input class="f w4" type="text"/></div>
+<button class="hintbtn" type="button">Hint</button><div class="hint">You could count the arrows in Figure 1 to find the coordination number. Six ligands each with charge 0 give a total of 0.</div>
+<div class="ans">Cu<sup>2+</sup>; H<sub>2</sub>O; 6; 0; 0. Charge on the complex = (+2) + 0 = 2+, so the complex is [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>.</div></div></div>
+<div class="blk in"><div class="q"><p>Anhydrous copper(II) sulfate (no water) is a white solid. It contains Cu<sup>2+</sup> ions and SO<sub>4</sub><sup>2−</sup> ions, yet the stock solution is blue. What does this tell you about the cause of the blue colour?</p><textarea class="f" rows="3"></textarea>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Both solid and solution contain copper ions and sulfate ions. What does the solution have that the white solid does not?</div>
+<div class="ans">The blue colour does not come from Cu<sup>2+</sup> or SO<sub>4</sub><sup>2−</sup> alone, because the white solid has both. It comes from water molecules bonded to the copper ion as ligands, in the complex [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>. The colour of a complex depends on its ligands.</div></div></div>
+<div class="blk hd pb"><h3>Part C · R2: copper(II) sulfate with sodium hydroxide (CARE: CORROSIVE!)</h3></div>
+<div class="blk in"><div class="box"><div class="t">Cheat sheet for R2</div>
+<ul>
+<li>A <span class="tt" data-k="precipitate">precipitate</span> is an insoluble solid that forms when two solutions are mixed.</li>
+<li>Our simplest source of hydroxide ions, OH<sup>−</sup>, is sodium hydroxide (CARE: CORROSIVE!), NaOH.</li>
+<li>Sodium salts are soluble. Most sulfates are soluble. Most metal hydroxides are insoluble.</li>
+<li><span class="tt" data-k="spectator ions">Spectator ions</span> are in the mixture before and after the reaction and do not take part.</li>
+</ul></div></div>
+<div class="blk in"><p><b>Method for R2</b></p></div>
+<div class="blk in"><ol class="steps">
+<li>You should pour stock solution into a test tube to a depth of about 2 cm (one inch).</li>
+<li>You should add sodium hydroxide (CARE: CORROSIVE!) solution from a dropping pipette, a few drops at a time, shaking gently after each addition and watching where the drops land.</li>
+<li>You should keep adding until nothing more changes, then add 1 cm³ more.</li>
+<li>You should stand the tube in a rack for two minutes and then look at the solid and at the liquid above it.</li>
+</ol></div>
+<div class="blk in"><div class="q"><p>You should record your observations.</p>
+<table class="t"><tr><th>Stage</th><th>What you see</th></tr>
+<tr><td class="lab">Stock solution, before</td><td><textarea class="f" rows="1"></textarea></td></tr>
+<tr><td class="lab">The first few drops</td><td><textarea class="f" rows="2"></textarea></td></tr>
+<tr><td class="lab">After adding more, and the extra 1 cm³</td><td><textarea class="f" rows="2"></textarea></td></tr>
+<tr><td class="lab">After standing: the solid</td><td><textarea class="f" rows="1"></textarea></td></tr>
+<tr><td class="lab">After standing: the liquid above the solid</td><td><textarea class="f" rows="1"></textarea></td></tr></table>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Where did the blue colour of the stock solution go? Does the solid dissolve again when you add more?</div>
+<div class="ans">Before: clear blue. First drops: a pale blue solid forms where the drops land. After more: a pale blue, jelly-like solid throughout, which does not dissolve in the extra sodium hydroxide (CARE: CORROSIVE!). After standing: pale blue solid settles; the liquid above is much paler than the stock solution, often colourless.</div></div></div>
+<div class="blk in"><div class="q"><p>(a) The pale blue precipitate is copper(II) hydroxide. Copper(II) means Cu<sup>2+</sup> and hydroxide is OH<sup>−</sup>. You should write its formula.</p>
+<div class="eq"><input class="f w10" type="text"/></div>
+<p>(b) You should complete the formula equation, with state symbols.</p>
+<div class="eq">CuSO<sub>4</sub>(aq) + 2NaOH(aq) → <input class="f w10" type="text"/> + <input class="f w10" type="text"/></div>
+<p>(c) You should complete the ionic equation and name the spectator ions.</p>
+<div class="eq">Cu<sup>2+</sup>(aq) + <input class="f w8" type="text"/> → Cu(OH)<sub>2</sub>(s)</div>
+<p>Spectator ions: <input class="f w6" type="text"/> and <input class="f w6" type="text"/></p>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Charges must add up to zero: one Cu<sup>2+</sup> needs how many OH<sup>−</sup>? Sodium ions are Na<sup>+</sup>, so sodium sulfate needs two of them for each SO<sub>4</sub><sup>2−</sup>. In the ionic equation, you should keep only the ions that change.</div>
+<div class="ans">(a) Cu(OH)<sub>2</sub>. (b) Cu(OH)<sub>2</sub>(s) + Na<sub>2</sub>SO<sub>4</sub>(aq). (c) Cu<sup>2+</sup>(aq) + 2OH<sup>−</sup>(aq) → Cu(OH)<sub>2</sub>(s). Spectator ions: Na<sup>+</sup> and SO<sub>4</sub><sup>2−</sup>.</div></div></div>
+<div class="blk hd pb"><h3>Part D · R2 again: opening up the precipitate</h3></div>
+<div class="blk in"><p>Hydroxide ions are bases. A hydroxide ion can pull a hydrogen ion, H<sup>+</sup>, off a water ligand. The water ligand that loses H<sup>+</sup> becomes an OH<sup>−</sup> ligand and stays bonded to the copper. Two of the six water ligands change like this:</p></div>
+<div class="blk in"><div class="eq">[Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>(aq) + 2OH<sup>−</sup>(aq) → [Cu(OH)<sub>2</sub>(H<sub>2</sub>O)<sub>4</sub>](s) + 2H<sub>2</sub>O(l)</div></div>
+<div class="blk in"><p>The ionic equation in Part C shows the same change with the water ligands left out.</p></div>
+<div class="blk in"><div class="q"><p>You should work out the charge on the new complex, [Cu(OH)<sub>2</sub>(H<sub>2</sub>O)<sub>4</sub>]. It has two OH<sup>−</sup> ligands and four H<sub>2</sub>O ligands.</p>
+<div class="eq sm" style="font-size:14px">total charge on the ligands = (number of OH<sup>−</sup> × charge on each) + (number of H<sub>2</sub>O × charge on each)</div>
+<div class="eq">total charge on the ligands = ( <input class="f w3" type="text"/> × <input class="f w3" type="text"/> ) + ( <input class="f w3" type="text"/> × <input class="f w3" type="text"/> ) = <input class="f w4" type="text"/></div>
+<div class="eq">charge on the complex = <input class="f w4" type="text"/> + <input class="f w4" type="text"/> = <input class="f w4" type="text"/></div>
+<button class="hintbtn" type="button">Hint</button><div class="hint">OH<sup>−</sup> has charge −1 and H<sub>2</sub>O has charge 0. The central metal ion is Cu<sup>2+</sup>.</div>
+<div class="ans">Total charge on the ligands = (2 × −1) + (4 × 0) = −2. Charge on the complex = (+2) + (−2) = 0.</div></div></div>
+<div class="blk in"><div class="q"><p>The complex [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> stays dissolved, but [Cu(OH)<sub>2</sub>(H<sub>2</sub>O)<sub>4</sub>] forms a solid. You should use the two charges to explain why.</p><textarea class="f" rows="3"></textarea>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Water molecules are attracted to charged particles and crowd round them. What happens to a particle with no overall charge?</div>
+<div class="ans">The 2+ complex is charged, so water molecules are attracted to it and it stays dissolved. The new complex has no overall charge, so water does not pull it into solution in the same way, and the complexes clump together as a solid. Neutral complexes tend to be insoluble.</div></div></div>
+<div class="blk in"><div class="q"><p>You should check that the complex equation is balanced by counting the atoms on each side.</p>
+<table class="t cnt" style="width:60%;margin-left:auto;margin-right:auto"><tr><th>Atoms of</th><th>Left side</th><th>Right side</th></tr>
+<tr><td>Cu</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>O</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>H</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr></table>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Left: six H<sub>2</sub>O inside the bracket, plus two OH<sup>−</sup>. Right: the new complex has two OH and four H<sub>2</sub>O, plus two free H<sub>2</sub>O molecules.</div>
+<div class="ans">Cu 1 and 1; O 8 and 8; H 14 and 14. Left: O = 6 + 2 = 8, H = 12 + 2 = 14. Right: O = 2 + 4 + 2 = 8, H = 2 + 8 + 4 = 14.</div></div></div>
+<div class="blk hd pb"><h3>Part E · R3: copper(II) sulfate with ammonia solution, then in excess</h3></div>
+<div class="blk in"><div class="box"><div class="t">Cheat sheet for R3</div>
+<ul>
+<li><span class="tt" data-k="ammonia solution">Ammonia solution</span> is NH<sub>3</sub> dissolved in water, written NH<sub>3</sub>(aq). Some NH<sub>3</sub> reacts with water to make a few hydroxide ions:</li>
+</ul>
+<div class="eq sm">NH<sub>3</sub>(aq) + H<sub>2</sub>O(l) ⇌ NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq)</div>
+<ul>
+<li>NH<sub>3</sub> has a lone pair on the nitrogen atom, so it can be a ligand. It has no charge.</li>
+<li><span class="tt" data-k="ligand substitution">Ligand substitution</span> means some ligands in a complex are replaced by different ligands.</li>
+</ul></div></div>
+<div class="blk in"><p><b>Method for R3</b></p></div>
+<div class="blk in"><ol class="steps">
+<li>You should pour stock solution into a clean test tube to a depth of about 2 cm (one inch).</li>
+<li>You should add ammonia solution (CARE: IRRITANT!) one drop at a time, shaking after each drop, until you see the first change, and record it.</li>
+<li>You should keep adding ammonia solution, a few drops at a time, until it is in excess and nothing more changes, and record it.</li>
+</ol></div>
+<div class="blk in"><div class="q"><p>You should record your observations.</p>
+<table class="t"><tr><th>Stage</th><th>What you see</th></tr>
+<tr><td class="lab">Stock solution, before</td><td><textarea class="f" rows="1"></textarea></td></tr>
+<tr><td class="lab">The first few drops of ammonia solution</td><td><textarea class="f" rows="2"></textarea></td></tr>
+<tr><td class="lab">Ammonia solution in excess</td><td><textarea class="f" rows="2"></textarea></td></tr></table>
+<button class="hintbtn" type="button">Hint</button><div class="hint">You could compare the first change with R2, then look at what happens to the solid when more ammonia solution is added.</div>
+<div class="ans">Before: clear blue. First drops: a pale blue precipitate, like R2. In excess: the precipitate dissolves and the solution turns a deep, dark blue.</div></div></div>
+<div class="blk in"><div class="q"><p>The first change looks the same as R2. You should name the solid, and say where its hydroxide ions came from.</p><textarea class="f" rows="3"></textarea>
+<button class="hintbtn" type="button">Hint</button><div class="hint">You could look at the reaction of NH<sub>3</sub> with water in the cheat sheet. Which product is the hydroxide ion?</div>
+<div class="ans">The solid is copper(II) hydroxide, Cu(OH)<sub>2</sub>, written as the complex [Cu(OH)<sub>2</sub>(H<sub>2</sub>O)<sub>4</sub>] in Part D. The hydroxide ions come from ammonia reacting with water, NH<sub>3</sub> + H<sub>2</sub>O ⇌ NH<sub>4</sub><sup>+</sup> + OH<sup>−</sup>. Ammonia gives only a few hydroxide ions, but enough to precipitate the copper.</div></div></div>
+<div class="blk in"><div class="q"><p>In excess ammonia solution the solid dissolves to give a deep blue complex, [Cu(NH<sub>3</sub>)<sub>4</sub>(H<sub>2</sub>O)<sub>2</sub>]<sup>2+</sup>. The overall change from the stock solution is:</p>
+<div class="eq">[Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>(aq) + 4NH<sub>3</sub>(aq) → [Cu(NH<sub>3</sub>)<sub>4</sub>(H<sub>2</sub>O)<sub>2</sub>]<sup>2+</sup>(aq) + 4H<sub>2</sub>O(l)</div>
+<table class="t"><tr><th>Question</th><th>Your answer</th></tr>
+<tr><td class="lab">How many water ligands are replaced?</td><td><input class="f" type="text"/></td></tr>
+<tr><td class="lab">Which ligand replaces them?</td><td><input class="f" type="text"/></td></tr>
+<tr><td class="lab">Coordination number before and after</td><td><input class="f" type="text"/></td></tr>
+<tr><td class="lab">Charge on the complex before and after</td><td><input class="f" type="text"/></td></tr></table>
+<button class="hintbtn" type="button">Hint</button><div class="hint">You could count the ligands inside each bracket. The complex on the right has four NH<sub>3</sub> and two H<sub>2</sub>O. NH<sub>3</sub> and H<sub>2</sub>O both have charge 0.</div>
+<div class="ans">Four water ligands are replaced, by NH<sub>3</sub>. The coordination number is 6 before and 6 after. The charge on the complex is 2+ before and 2+ after.</div></div></div>
+<div class="blk in"><div class="q"><p>You should check that this equation is balanced by counting the atoms and the total charge on each side.</p>
+<table class="t cnt" style="width:60%;margin-left:auto;margin-right:auto"><tr><th>Count of</th><th>Left side</th><th>Right side</th></tr>
+<tr><td>Cu</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>N</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>O</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>H</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>Total charge</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr></table>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Left: six H<sub>2</sub>O in the bracket, and four NH<sub>3</sub>. Right: four NH<sub>3</sub> and two H<sub>2</sub>O in the bracket, and four free H<sub>2</sub>O.</div>
+<div class="ans">Cu 1 and 1; N 4 and 4; O 6 and 6; H 24 and 24; total charge +2 and +2. Left: H = 12 + 12 = 24. Right: H = 12 + 4 + 8 = 24 and O = 2 + 4 = 6.</div></div></div>
+<div class="blk in"><div class="q"><p>In R2 the neutral complex would not dissolve in excess sodium hydroxide (CARE: CORROSIVE!). In R3 the solid does dissolve in excess ammonia solution. You should use the charge on the new complex to explain the difference.</p><textarea class="f" rows="3"></textarea>
+<button class="hintbtn" type="button">Hint</button><div class="hint">You could look back at your answer to the question about why the neutral complex forms a solid.</div>
+<div class="ans">The ammonia ligands replace the OH<sup>−</sup> and H<sub>2</sub>O ligands, and the new complex [Cu(NH<sub>3</sub>)<sub>4</sub>(H<sub>2</sub>O)<sub>2</sub>]<sup>2+</sup> is charged again (2+). Charged complexes are attracted to water, so it dissolves. The colour is a deeper blue because the ligands have changed.</div></div></div>
+<div class="blk hd pb"><h3>Part F · R4: copper(II) sulfate with solid sodium chloride</h3></div>
+<div class="blk in"><div class="box"><div class="t">Cheat sheet for R4</div>
+<ul>
+<li>Chloride ions, Cl<sup>−</sup>, have lone pairs, so they can be ligands. Each has charge −1.</li>
+<li>The sign ⇌ shows a reversible reaction. Adding more of a reactant pushes the <span class="tt" data-k="equilibrium">equilibrium</span> towards the products.</li>
+<li>Ligands arrange themselves as far apart as possible. Six ligands make an <span class="tt" data-k="octahedral">octahedral</span> complex, with 90° between neighbouring ligands. Four ligands make a <span class="tt" data-k="tetrahedral">tetrahedral</span> complex, with 109.5° between neighbouring ligands.</li>
+<li>The yellow complex [CuCl<sub>4</sub>]<sup>2−</sup> is a different shape and size from [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>. A blue and a yellow complex together in one solution look green.</li>
+</ul></div></div>
+<div class="blk in"><p><b>Method for R4</b></p></div>
+<div class="blk in"><ol class="steps">
+<li>You should pour stock solution into a clean test tube to a depth of about 2 cm (one inch).</li>
+<li>You should add solid sodium chloride crystals, one spatula tip at a time, shaking after each, until the colour stops changing. Some crystals might stay undissolved.</li>
+<li>You should compare the tube with a tube of stock solution that has nothing added.</li>
+</ol></div>
+<div class="blk in"><div class="q"><p>You should record your observations.</p>
+<table class="t"><tr><th>Stage</th><th>What you see</th></tr>
+<tr><td class="lab">Stock solution, before</td><td><textarea class="f" rows="1"></textarea></td></tr>
+<tr><td class="lab">As the crystals dissolve</td><td><textarea class="f" rows="2"></textarea></td></tr>
+<tr><td class="lab">When the colour stops changing</td><td><textarea class="f" rows="1"></textarea></td></tr>
+<tr><td class="lab">Is any solid formed besides the crystals you added?</td><td><textarea class="f" rows="1"></textarea></td></tr></table>
+<button class="hintbtn" type="button">Hint</button><div class="hint">You could use the cheat sheet: what colour does a mixture of blue and yellow look?</div>
+<div class="ans">Before: clear blue. As the crystals dissolve: the colour turns from blue towards green. At the end: a green solution (the shade depends on the concentration of the stock solution). No new solid forms: the change is in the solution. This is a mixture of blue [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> and yellow [CuCl<sub>4</sub>]<sup>2−</sup>.</div></div></div>
+<div class="blk in"><div class="q"><p>You should work out the charge on the new complex, [CuCl<sub>4</sub>]. It has four Cl<sup>−</sup> ligands around a Cu<sup>2+</sup> ion.</p>
+<div class="eq sm">total charge on the ligands = number of Cl<sup>−</sup> × charge on each</div>
+<div class="eq">total charge on the ligands = <input class="f w3" type="text"/> × <input class="f w3" type="text"/> = <input class="f w4" type="text"/></div>
+<div class="eq">charge on the complex = <input class="f w4" type="text"/> + <input class="f w4" type="text"/> = <input class="f w4" type="text"/></div>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Cu<sup>2+</sup> contributes +2. A negative total on the ligands can be bigger than the +2.</div>
+<div class="ans">Total charge on the ligands = 4 × (−1) = −4. Charge on the complex = (+2) + (−4) = −2, so the complex is [CuCl<sub>4</sub>]<sup>2−</sup>, a negative ion.</div></div></div>
+<div class="blk in"><p>Figure 2 shows the change in the shape of the complex as the water ligands are replaced by chloride ions.</p></div>
+<div class="blk in"><figure>
+<svg aria-label="An octahedral hexaquacopper(II) complex changing into a tetrahedral tetrachlorocuprate(II) complex" role="img" viewbox="0 0 700 310">
+<defs><marker id="ar2" markerheight="10" markerunits="userSpaceOnUse" markerwidth="10" orient="auto" refx="9" refy="5"><path d="M0,0 L10,5 L0,10 z" fill="#000"></path></marker></defs>
+<g fill="#000" font-family="Palatino, 'Palatino Linotype', serif">
+<path d="M 18 14 H 8 V 284 H 18" fill="none" stroke="#000" stroke-width="2"></path>
+<path d="M 272 14 H 282 V 284 H 272" fill="none" stroke="#000" stroke-width="2"></path>
+<text font-size="18" x="288" y="28">2+</text>
+<text font-size="22" text-anchor="middle" x="150" y="154">Cu</text>
+<text font-size="16" text-anchor="middle" x="150" y="50">H₂O</text>
+<line marker-end="url(#ar2)" stroke="#000" stroke-width="2" x1="150" x2="150" y1="60" y2="128"></line>
+<text font-size="16" text-anchor="middle" x="150" y="262">H₂O</text>
+<line marker-end="url(#ar2)" stroke="#000" stroke-width="2" x1="150" x2="150" y1="236" y2="172"></line>
+<text font-size="16" text-anchor="end" x="66" y="152">H₂O</text>
+<line marker-end="url(#ar2)" stroke="#000" stroke-width="2" x1="72" x2="126" y1="146" y2="146"></line>
+<text font-size="16" text-anchor="start" x="234" y="152">OH₂</text>
+<line marker-end="url(#ar2)" stroke="#000" stroke-width="2" x1="228" x2="174" y1="146" y2="146"></line>
+<text font-size="16" text-anchor="end" x="74" y="240">H₂O</text>
+<line marker-end="url(#ar2)" stroke="#000" stroke-width="5" x1="82" x2="134" y1="228" y2="172"></line>
+<text font-size="16" text-anchor="start" x="226" y="70">OH₂</text>
+<line marker-end="url(#ar2)" stroke="#000" stroke-dasharray="6 4" stroke-width="2" x1="222" x2="168" y1="78" y2="132"></line>
+<path d="M 150 116 A 30 30 0 0 0 120 146" fill="none" stroke="#000" stroke-width="1.3"></path>
+<text font-size="14" text-anchor="end" x="116" y="128">90°</text>
+<text font-size="17" text-anchor="middle" x="335" y="132">+ 4Cl<tspan dy="-6" font-size="11">−</tspan></text>
+<line x1="305" y1="152" x2="366" y2="152" stroke="#000" stroke-width="2" marker-end="url(#ar2)"/>
+<line x1="366" y1="170" x2="305" y2="170" stroke="#000" stroke-width="2" marker-end="url(#ar2)"/>
+<text font-size="17" text-anchor="middle" x="335" y="204">− 6H₂O</text>
+<path d="M 422 14 H 412 V 284 H 422" fill="none" stroke="#000" stroke-width="2"></path>
+<path d="M 662 14 H 672 V 284 H 662" fill="none" stroke="#000" stroke-width="2"></path>
+<text font-size="18" x="678" y="28">2−</text>
+<text font-size="22" text-anchor="middle" x="540" y="156">Cu</text>
+<text font-size="16" text-anchor="end" x="486" y="82">Cl<tspan dy="-6" font-size="11">−</tspan></text>
+<line marker-end="url(#ar2)" stroke="#000" stroke-width="2" x1="501" x2="529" y1="94" y2="132"></line>
+<text font-size="16" text-anchor="end" x="486" y="228">Cl<tspan dy="-6" font-size="11">−</tspan></text>
+<line marker-end="url(#ar2)" stroke="#000" stroke-width="2" x1="501" x2="529" y1="206" y2="168"></line>
+<text font-size="16" text-anchor="start" x="616" y="120">Cl<tspan dy="-6" font-size="11">−</tspan></text>
+<line marker-end="url(#ar2)" stroke="#000" stroke-width="5" x1="598" x2="560" y1="128" y2="142"></line>
+<text font-size="16" text-anchor="start" x="616" y="192">Cl<tspan dy="-6" font-size="11">−</tspan></text>
+<line marker-end="url(#ar2)" stroke="#000" stroke-dasharray="6 4" stroke-width="2" x1="598" x2="560" y1="172" y2="158"></line>
+<path d="M 520.4 122.2 A 34 34 0 0 0 520.4 177.8" fill="none" stroke="#000" stroke-width="1.3"></path>
+<text font-size="14" text-anchor="end" x="500" y="155">109.5°</text>
+<text font-size="15" text-anchor="middle" x="135" y="304">octahedral: 6 ligands, 90° apart</text>
+<text font-size="15" text-anchor="middle" x="540" y="304">tetrahedral: 4 ligands, 109.5° apart</text>
+</g>
+</svg>
+<figcaption>Figure 2. [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> (octahedral) changes to [CuCl<sub>4</sub>]<sup>2−</sup> (tetrahedral). The thick line points towards you and the dashed line points away from you. The angles are the ideal values.</figcaption>
+</figure></div>
+<div class="blk in"><div class="q"><p>The coordination number changes from 6 in [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> to 4 in [CuCl<sub>4</sub>]<sup>2−</sup>. You should suggest why only four chloride ions fit around the copper ion, when six water molecules did.</p><textarea class="f" rows="3"></textarea>
+<button class="hintbtn" type="button">Hint</button><div class="hint">You might think about how much room there is around the copper ion. A chloride ion is larger than a water molecule.</div>
+<div class="ans">Chloride ions are larger than water molecules, so fewer of them can fit round the central copper ion.</div></div></div>
+<div class="blk in"><div class="q"><p>You should use Figures 1 and 2 to complete the table. The <span class="tt" data-k="bond angle">bond angle</span> is the angle between two neighbouring ligands at the central metal ion.</p>
+<table class="t"><tr><th>Complex</th><th>Coordination number</th><th>Shape</th><th>Angle between neighbouring ligands</th></tr>
+<tr><td>[Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup></td><td><input class="f" type="text"/></td><td><select class="f"><option value=""></option><option>linear</option><option>square planar</option><option>tetrahedral</option><option>octahedral</option></select></td><td><input class="f" type="text"/></td></tr>
+<tr><td>[CuCl<sub>4</sub>]<sup>2−</sup></td><td><input class="f" type="text"/></td><td><select class="f"><option value=""></option><option>linear</option><option>square planar</option><option>tetrahedral</option><option>octahedral</option></select></td><td><input class="f" type="text"/></td></tr></table>
+<button class="hintbtn" type="button">Hint</button><div class="hint">You could look for the angle label drawn between two neighbouring arrows in each figure. Ligands spread out as far apart as they can.</div>
+<div class="ans">[Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>: coordination number 6, octahedral, 90°. [CuCl<sub>4</sub>]<sup>2−</sup>: coordination number 4, tetrahedral, 109.5°. The angles are ideal values: in the real ions the bonds are slightly distorted, so measured angles differ a little.</div></div></div>
+<div class="blk in"><div class="q"><p>The change is reversible:</p>
+<div class="eq">[Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>(aq) + 4Cl<sup>−</sup>(aq) ⇌ [CuCl<sub>4</sub>]<sup>2−</sup>(aq) + 6H<sub>2</sub>O(l)</div>
+<p>(a) You should check that it is balanced.</p>
+<table class="t cnt" style="width:60%;margin-left:auto;margin-right:auto"><tr><th>Count of</th><th>Left side</th><th>Right side</th></tr>
+<tr><td>Cu</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>Cl</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>O</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>H</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr>
+<tr><td>Total charge</td><td class="n"><input class="f" type="text"/></td><td class="n"><input class="f" type="text"/></td></tr></table>
+<p>(b) You should explain why the colour keeps changing as you add more crystals, and then stops.</p><textarea class="f" rows="3"></textarea>
+<button class="hintbtn" type="button">Hint</button><div class="hint">For (a), the six water ligands are all on the left and the six free water molecules are all on the right. For (b), more Cl<sup>−</sup> pushes the equilibrium in which direction? What limits how much Cl<sup>−</sup> can be added?</div>
+<div class="ans">(a) Cu 1 and 1; Cl 4 and 4; O 6 and 6; H 12 and 12; total charge −2 and −2. (b) Adding more chloride ions pushes the equilibrium to the right, so more [CuCl<sub>4</sub>]<sup>2−</sup> forms and the colour moves from blue towards yellow-green. It stops changing when no more sodium chloride can dissolve, so the concentration of chloride ions cannot rise further. The green colour is a mixture of both complexes.</div></div></div>
+<div class="blk hd pb"><h3>Part G · R5: copper(II) sulfate with potassium iodide — a different kind of change</h3></div>
+<div class="blk in"><div class="box"><div class="t">Cheat sheet for R5</div>
+<ul>
+<li><span class="tt" data-k="oxidation">Oxidation</span> is loss of electrons. <span class="tt" data-k="reduction">Reduction</span> is gain of electrons.</li>
+<li>For a simple ion, the <span class="tt" data-k="oxidation state">oxidation state</span> is the charge: Cu<sup>2+</sup> is copper in the +2 state and Cu<sup>+</sup> is copper in the +1 state.</li>
+<li>Transition metals often form ions with more than one charge.</li>
+<li>Iodide ions are I<sup>−</sup>. Iodine is I<sub>2</sub>. Iodine is only sparingly soluble in water. However, iodine crystals dissolve in potassium iodide solution to form a brown solution, which is often labelled “iodine solution”.</li>
+</ul></div></div>
+<div class="blk in"><p><b>Method for R5</b></p></div>
+<div class="blk in"><ol class="steps">
+<li>You should pour stock solution into a clean test tube to a depth of about 2 cm (one inch).</li>
+<li>You should add potassium iodide solution, a few drops at a time, shaking after each addition, until nothing more changes.</li>
+<li>You should stand the tube in a rack for two minutes and look at the solid and at the liquid.</li>
+</ol></div>
+<div class="blk in"><div class="q"><p>You should record your observations.</p>
+<table class="t"><tr><th>Stage</th><th>What you see</th></tr>
+<tr><td class="lab">Potassium iodide solution, before</td><td><textarea class="f" rows="1"></textarea></td></tr>
+<tr><td class="lab">The first few drops</td><td><textarea class="f" rows="2"></textarea></td></tr>
+<tr><td class="lab">After standing: the solid and the liquid</td><td><textarea class="f" rows="2"></textarea></td></tr></table>
+<button class="hintbtn" type="button">Hint</button><div class="hint">You could look for a colour that was not in the stock solution, and for a solid that may be hard to see against it.</div>
+<div class="ans">Potassium iodide solution: colourless. First drops: the mixture turns brown. After standing: a brown liquid with an off-white or cream solid that settles. The brown colour partly hides the solid.</div></div></div>
+<div class="blk in"><div class="q"><p>The brown colour is iodine, I<sub>2</sub>. The off-white solid is copper(I) iodide. Copper(I) means Cu<sup>+</sup> and iodide is I<sup>−</sup>. You should write the formula of copper(I) iodide.</p>
+<div class="eq"><input class="f w10" type="text"/></div>
+<button class="hintbtn" type="button">Hint</button><div class="hint">One Cu<sup>+</sup> and one I<sup>−</sup> already add up to zero charge.</div>
+<div class="ans">CuI.</div></div></div>
+<div class="blk in"><div class="q"><p>You should build the equation in small steps.</p>
+<p>(a) Copper half-equation: copper(II) becomes copper(I). You should add the missing particle.</p>
+<div class="eq">Cu<sup>2+</sup> + <input class="f w4" type="text"/> → Cu<sup>+</sup></div>
+<p>(b) Iodide half-equation. You should add the missing particles.</p>
+<div class="eq">2I<sup>−</sup> → I<sub>2</sub> + <input class="f w4" type="text"/></div>
+<p>(c) The iodide half-equation gives away 2 electrons. How many Cu<sup>2+</sup> ions are needed to take up those 2 electrons? <input class="f w3" type="text"/></p>
+<p>(d) Each I<sub>2</sub> needs 2 iodide ions. The 2 Cu<sup>+</sup> ions then combine with 2 more iodide ions to make 2 CuI. How many iodide ions are used in total?</p>
+<div class="eq">2Cu<sup>2+</sup>(aq) + <input class="f w3" type="text"/>I<sup>−</sup>(aq) → 2CuI(s) + I<sub>2</sub>(aq)</div>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Electrons are written e<sup>−</sup>. Charges must balance on each side of a half-equation: on the left of (a), 2+ plus one electron gives 1+.</div>
+<div class="ans">(a) Cu<sup>2+</sup> + e<sup>−</sup> → Cu<sup>+</sup>. (b) 2I<sup>−</sup> → I<sub>2</sub> + 2e<sup>−</sup>. (c) 2. (d) 4 iodide ions: 2 become I<sub>2</sub> and 2 end up in CuI. 2Cu<sup>2+</sup>(aq) + 4I<sup>−</sup>(aq) → 2CuI(s) + I<sub>2</sub>(aq).</div></div></div>
+<div class="blk in"><div class="q"><p>You should complete the sentences.</p>
+<p>The species that is oxidised is <input class="f w6" type="text"/> because it <input class="f w10" type="text"/> electrons. The species that is reduced is <input class="f w6" type="text"/> because it <input class="f w10" type="text"/> electrons.</p>
+<p>The oxidation state of copper changes from <input class="f w4" type="text"/> to <input class="f w4" type="text"/>. The oxidation state of the iodine that becomes I<sub>2</sub> changes from <input class="f w4" type="text"/> to <input class="f w4" type="text"/>.</p>
+<button class="hintbtn" type="button">Hint</button><div class="hint">You could use your half-equations: which one has electrons on the right, and which on the left?</div>
+<div class="ans">I<sup>−</sup> is oxidised because it loses electrons. Cu<sup>2+</sup> is reduced because it gains electrons. Copper changes from +2 to +1. Iodine changes from −1 to 0.</div></div></div>
+<div class="blk in"><div class="q"><p>Is R5 a ligand substitution like R3? You should use what happens to the charge on the copper ion to explain.</p><textarea class="f" rows="3"></textarea>
+<button class="hintbtn" type="button">Hint</button><div class="hint">In R3 the charge on the copper complex stayed the same. What happened to the charge here?</div>
+<div class="ans">No. In R5 the copper changes from Cu<sup>2+</sup> to Cu<sup>+</sup> by gaining an electron, so this is redox, not ligand substitution. The copper ends up in a simple solid, CuI, and not in a new complex. Not every colour change of a copper solution is a change of ligands.</div></div></div>
+<div class="blk hd pb"><h2>Underlying ideas: definitions to learn</h2></div>
+<div class="blk in"><p>You should hover over, or tap, any underlined word earlier in the worksheet to see its definition.</p></div>
+<div class="blk in"><dl class="gloss"><dt data-k="stock solution">stock solution</dt><dd>A solution made up once, in a larger amount, and then used for several experiments.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="excess">excess</dt><dd>More of a reactant than is needed. Some is left over when the reaction has finished.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="filtrate">filtrate</dt><dd>The liquid that passes through the filter paper.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="residue">residue</dt><dd>The solid left behind on the filter paper.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="neutralisation">neutralisation</dt><dd>An acid reacting with a base to make a salt and water. Metal oxides are bases.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="precipitate">precipitate</dt><dd>An insoluble solid that forms when two solutions are mixed.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="spectator ions">spectator ions</dt><dd>Ions that are in the mixture before and after a reaction and do not take part. They are left out of the ionic equation.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="transition metal">transition metal</dt><dd>A d-block metal that forms at least one ion with a partly filled d subshell. Copper is one, because Cu<sup>2+</sup> has the configuration [Ar] 3d<sup>9</sup>. Zinc is not, because Zn<sup>2+</sup> has a full 3d subshell.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="complex ion">complex ion</dt><dd>A central metal ion bonded to ligands by dative covalent bonds. It is written in square brackets with the overall charge outside, for example [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>. A complex can also have no overall charge.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="ligand">ligand</dt><dd>A molecule or ion with at least one lone pair of electrons that it uses to form a dative covalent bond to a central metal ion. Examples: H<sub>2</sub>O, NH<sub>3</sub>, OH<sup>−</sup>, Cl<sup>−</sup>.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="lone pair">lone pair</dt><dd>A pair of outer-shell electrons that is not used in bonding.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="dative covalent bond">dative covalent bond</dt><dd>A covalent bond in which both shared electrons come from the same atom. In a complex they come from the ligand's lone pair, and the bond is drawn as an arrow pointing at the metal ion.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="coordination number">coordination number</dt><dd>The number of dative covalent bonds from ligands to the central metal ion. It is 6 in [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> and 4 in [CuCl<sub>4</sub>]<sup>2−</sup>.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="ligand substitution">ligand substitution</dt><dd>A reaction in which one or more ligands in a complex are replaced by different ligands.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="ammonia solution">ammonia solution</dt><dd>Ammonia gas, NH<sub>3</sub>, dissolved in water, written NH<sub>3</sub>(aq). It is mostly NH<sub>3</sub> molecules with a few NH<sub>4</sub><sup>+</sup> and OH<sup>−</sup> ions. Older bottles may be labelled ammonium hydroxide, but NH<sub>4</sub>OH is not a particle present in the solution.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="octahedral">octahedral</dt><dd>The shape of a complex with six ligands around the central metal ion: one above, one below and four around the middle. Neighbouring ligands are 90° apart, and ligands on opposite sides are 180° apart.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="tetrahedral">tetrahedral</dt><dd>The shape of a complex with four ligands at the corners of a tetrahedron around the central metal ion. Neighbouring ligands are 109.5° apart.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="bond angle">bond angle</dt><dd>The angle between two bonds at the same central atom or ion.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="oxidation">oxidation</dt><dd>Loss of electrons.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="reduction">reduction</dt><dd>Gain of electrons.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="oxidation state">oxidation state</dt><dd>The charge an atom would have if its compound were ionic. For a simple ion it is the charge on the ion: Cu<sup>2+</sup> is copper in the +2 state.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="equilibrium">equilibrium</dt><dd>The balance reached in a reversible reaction, written with ⇌, when the forward and backward reactions go at the same rate. Adding more of a reactant moves the balance towards the products.</dd></dl></div>
+<div class="blk in"><dl class="gloss"><dt data-k="hexaquacopper(II)">hexaquacopper(II)</dt><dd>The name of [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>. Hex means six (from Greek), aqua means water ligand, and (II) shows the copper ion is 2+.</dd></dl></div>
+<div class="blk hd pb"><h2>Pulling it together</h2></div>
+<div class="blk in"><div class="q"><p>You should complete the summary table for the four reagents added to the stock solution.</p>
+<table class="t"><tr><th>Reagent added</th><th>What you saw at the end</th><th>Copper species formed (formula)</th><th>Type of change</th></tr>
+<tr><td>Sodium hydroxide (CARE: CORROSIVE!) (R2)</td><td><textarea class="f" rows="2"></textarea></td><td><textarea class="f" rows="2"></textarea></td><td><select class="f"><option value=""></option><option>neutral complex precipitates</option><option>ligand substitution, same coordination number</option><option>ligand substitution, coordination number changes</option><option>redox, copper changes charge</option></select></td></tr>
+<tr><td>Ammonia solution in excess (R3)</td><td><textarea class="f" rows="2"></textarea></td><td><textarea class="f" rows="2"></textarea></td><td><select class="f"><option value=""></option><option>neutral complex precipitates</option><option>ligand substitution, same coordination number</option><option>ligand substitution, coordination number changes</option><option>redox, copper changes charge</option></select></td></tr>
+<tr><td>Solid sodium chloride (R4)</td><td><textarea class="f" rows="2"></textarea></td><td><textarea class="f" rows="2"></textarea></td><td><select class="f"><option value=""></option><option>neutral complex precipitates</option><option>ligand substitution, same coordination number</option><option>ligand substitution, coordination number changes</option><option>redox, copper changes charge</option></select></td></tr>
+<tr><td>Potassium iodide (R5)</td><td><textarea class="f" rows="2"></textarea></td><td><textarea class="f" rows="2"></textarea></td><td><select class="f"><option value=""></option><option>neutral complex precipitates</option><option>ligand substitution, same coordination number</option><option>ligand substitution, coordination number changes</option><option>redox, copper changes charge</option></select></td></tr></table>
+<button class="hintbtn" type="button">Hint</button><div class="hint">You could use your answers to Parts C to G. In which reaction does the copper change its charge? In which does the coordination number change?</div>
+<div class="ans">R2: pale blue solid; [Cu(OH)<sub>2</sub>(H<sub>2</sub>O)<sub>4</sub>]; neutral complex precipitates. R3: deep blue solution; [Cu(NH<sub>3</sub>)<sub>4</sub>(H<sub>2</sub>O)<sub>2</sub>]<sup>2+</sup>; ligand substitution, same coordination number. R4: green solution; [CuCl<sub>4</sub>]<sup>2−</sup> together with [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>; ligand substitution, coordination number changes. R5: brown mixture with an off-white solid; CuI together with I<sub>2</sub>; redox, copper changes charge.</div></div></div>
+<div class="blk in"><div class="q"><p>You should predict what would happen if you added water to the green mixture from R4, a little at a time. What colour change would you expect, and which way would the equilibrium shift?</p><textarea class="f" rows="3"></textarea>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Adding water dilutes the chloride ions. You could use the equation with ⇌ from R4.</div>
+<div class="ans">The colour would move back towards blue. Water would dilute the chloride ions, so the equilibrium would shift to the left and [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> would form again.</div></div></div>
+<div class="blk in"><div class="q"><p>You should predict what would happen if you warmed the tube of pale blue copper(II) hydroxide from R2 in a hot water bath, looking back at R1. What solid would you expect to form, and what colour would it be? You should write the word equation.</p><textarea class="f" rows="3"></textarea>
+<button class="hintbtn" type="button">Hint</button><div class="hint">Which black solid did we start with in R1? The other product is water.</div>
+<div class="ans">Black copper(II) oxide would form. Copper(II) hydroxide → copper(II) oxide + water. This gets us back to the substance we started with in R1.</div></div></div>
+<div class="blk in"><div class="q"><p>Zinc sulfate solution is colourless, although zinc also forms a complex with six water ligands. Copper(II) sulfate solution is blue.</p>
+<div class="box"><div class="t">Cheat sheet: colour in complexes</div>
+<ul>
+<li>Copper atom: [Ar] 3d<sup>10</sup> 4s<sup>1</sup>. Cu<sup>2+</sup> loses the 4s electron and one 3d electron, leaving 3d<sup>9</sup>.</li>
+<li>Zinc atom: [Ar] 3d<sup>10</sup> 4s<sup>2</sup>. Zn<sup>2+</sup> loses both 4s electrons, leaving 3d<sup>10</sup>.</li>
+<li>The ligands split the 3d subshell into two levels with a small gap between them. An electron in a partly filled 3d subshell can absorb light to jump to the higher level.</li>
+<li>The [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> complex absorbs light from the red-orange end of the spectrum. The light that is left looks blue.</li>
+</ul></div>
+<p>(a) How many electrons are in the 3d subshell of Cu<sup>2+</sup>? <input class="f w3" type="text"/> And of Zn<sup>2+</sup>? <input class="f w3" type="text"/> (A d subshell holds up to 10.)</p>
+<p>(b) You should explain why the zinc complex is colourless.</p><textarea class="f" rows="3"></textarea>
+<button class="hintbtn" type="button">Hint</button><div class="hint">For an electron to jump to a higher 3d level, that level needs an empty place. Is there one in a full subshell?</div>
+<div class="ans">(a) 9 and 10. (b) The 3d subshell of Zn<sup>2+</sup> is full, so there is no empty place for an electron to jump to, no visible light is absorbed, and the solution is colourless. Cu<sup>2+</sup> has 3d<sup>9</sup>, so an electron can jump and light is absorbed. This is also why zinc is not counted as a transition metal.</div></div></div>
+<div class="blk in"><div class="q"><p>Reflection. You should write one idea about complexes that you now understand, and one that is still unclear, and say where you got stuck.</p><textarea class="f" rows="5"></textarea></div></div>
+</div>
+<script>
+
+(function () {
+  var SUBJ = 'Grade 10 Industrial Chemistry', DATE = 'Thursday 3 December 2026';
+  var stash = document.getElementById('stash'), pagesEl = document.getElementById('pages');
+  var blocks = [].slice.call(stash.children);
+  function newPage(n) {
+    var pg = document.createElement('div'); pg.className = 'page';
+    pg.innerHTML = '<div class="runhead"><span>' + SUBJ + '</span><span>' + DATE + '</span></div><div class="pbody"></div><div class="foot"><span></span><span class="fc">Science Department \u00b7 Refined with AI</span><span class="pn">' + n + '</span></div>';
+    pagesEl.appendChild(pg); return pg;
+  }
+  function paginate() {
+    var ae = document.activeElement;
+    blocks.forEach(function (b) { stash.appendChild(b); });
+    pagesEl.innerHTML = '';
+    var n = 1, pg = newPage(n), body = pg.querySelector('.pbody');
+    function fits() { return body.scrollHeight <= body.clientHeight + 1; }
+    function nextPage() { n++; pg = newPage(n); body = pg.querySelector('.pbody'); }
+    var i = 0;
+    while (i < blocks.length) {
+      var j = i, group = [blocks[i]];
+      while (blocks[j].classList.contains('hd') && j + 1 < blocks.length) { j++; group.push(blocks[j]); }
+      if (blocks[i].classList.contains('pb') && body.children.length > 0) { nextPage(); }
+      group.forEach(function (g) { body.appendChild(g); });
+      if (!fits() && body.children.length > group.length) {
+        nextPage(); group.forEach(function (g) { body.appendChild(g); });
+      }
+      i = j + 1;
+    }
+    if (ae && ae.id && document.getElementById(ae.id) && ae !== document.activeElement) { try { ae.focus(); } catch (e) { } }
+  }
+  window.paginate = paginate;
+  var fields = [].slice.call(document.querySelectorAll('input.f, textarea.f, select.f'));
+  var pdfDone = false;
+  function grow(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 3) + 'px'; }
+  fields.forEach(function (e, i) {
+    e.name = 'f' + i; e.id = 'f' + i; e.setAttribute('autocomplete', 'off');
+    if (e.tagName === 'TEXTAREA') { e.addEventListener('input', function () { grow(e); }); }
+  });
+  [].slice.call(document.querySelectorAll('.tt')).forEach(function (s) {
+    var k = s.getAttribute('data-k');
+    var dts = document.querySelectorAll('dl.gloss dt');
+    for (var i = 0; i < dts.length; i++) {
+      if (dts[i].getAttribute('data-k') === k) { s.setAttribute('data-tip', dts[i].nextElementSibling.textContent); break; }
+    }
+    s.setAttribute('tabindex', '0');
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target;
+    if (b.classList && b.classList.contains('hintbtn')) {
+      var h = b.nextElementSibling;
+      if (h && h.classList.contains('hint')) { h.classList.toggle('open'); }
+    }
+  });
+  function growAll() { fields.forEach(function (e) { if (e.tagName === 'TEXTAREA') { grow(e); } }); }
+  document.getElementById('btnPdf').addEventListener('click', function () {
+    pdfDone = true;
+    var a = document.getElementById('btnAns'); a.disabled = false; a.title = '';
+    growAll();
+    window.print();
+  });
+  document.getElementById('btnAns').addEventListener('click', function () {
+    if (!pdfDone) { return; }
+    document.body.classList.toggle('showans');
+  });
+  document.getElementById('btnSave').addEventListener('click', function () {
+    var data = { sheet: 'copper-chemistry-complexes', v: 1, pdf: pdfDone, fields: {} };
+    fields.forEach(function (e) { data.fields[e.id] = e.value; });
+    var nm = (fields[0].value || 'student').toLowerCase().replace(/[^a-z]/g, '') || 'student';
+    var blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'copper_chemistry_progress_' + nm + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  });
+  document.getElementById('btnLoad').addEventListener('click', function () { document.getElementById('fileLoad').click(); });
+  document.getElementById('fileLoad').addEventListener('change', function (ev) {
+    var f = ev.target.files[0]; if (!f) { return; }
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var data = JSON.parse(r.result);
+        if (data.sheet !== 'copper-chemistry-complexes') { return; }
+        fields.forEach(function (e) { if (data.fields && data.fields[e.id] !== undefined) { e.value = data.fields[e.id]; } });
+        if (data.pdf) { pdfDone = true; var a = document.getElementById('btnAns'); a.disabled = false; a.title = ''; }
+        growAll();
+      } catch (err) { }
+    };
+    r.readAsText(f);
+  });
+  window.addEventListener('beforeprint', function () { growAll(); paginate(); });
+  window.addEventListener('afterprint', paginate);
+  function fit() { document.body.style.zoom = window.innerWidth < 830 ? (window.innerWidth / 830) : ''; }
+  window.addEventListener('resize', fit); fit();
+  paginate();
+  window.addEventListener('load', paginate);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(paginate); }
+  document.addEventListener('focusout', function () {
+    setTimeout(function () {
+      var over = [].slice.call(document.querySelectorAll('.pbody')).some(function (b) { return b.scrollHeight > b.clientHeight + 1; });
+      if (over) { paginate(); }
+    }, 200);
+  });
+})();
+
+</script>
+</body>
+</html>
