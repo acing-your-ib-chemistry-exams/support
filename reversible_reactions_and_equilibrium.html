@@ -359,8 +359,9 @@ The molar mass of NH₃ is 14 + 3 × 1 = 17 g mol⁻¹.</li>
 <ul>
 <li>Blue circles are SO₂, red circles are O₂ and purple circles are SO₃. The box is closed, and you can compress it with the piston at the top.</li>
 <li>Two SO₂ and one O₂ that meet react to give two SO₃. Two SO₃ that meet can break apart into two SO₂ and one O₂. A reaction does not happen at every meeting: it happens with a certain probability.</li>
-<li>The top graph counts the molecules of each kind against time. The lower graph shows Q, calculated from the concentrations.</li>
-<li>Only about 200 molecules are in the box, so the lines wobble. A real flask holds about 10²² molecules and its lines are smooth.</li>
+<li>The top graph counts the molecules of each kind against time. The lower graph shows Q, calculated from the concentrations: the pale line is Q at each moment, the dark line is its recent average.</li>
+<li>The buttons <b>Take a snapshot</b> and <b>Store Q as Kc</b> average the molecule counts over the last 40 s of the run, because Q at a single moment wobbles too much to be useful. They work once the run has reached 100 s.</li>
+<li>About 600 molecules are in the box, so the lines still wobble. A real flask holds about 10²² molecules and its lines are smooth.</li>
 </ul></div>
 
 <div class="simbox" id="sim1">
@@ -374,7 +375,7 @@ The molar mass of NH₃ is 14 + 3 × 1 = 17 g mol⁻¹.</li>
     <tr><td>Molecules now: SO₂ · O₂ · SO₃</td><td id="s1n">–</td></tr>
     <tr><td>Reactions per second, forward</td><td id="s1rf">–</td></tr>
     <tr><td>Reactions per second, reverse</td><td id="s1rr">–</td></tr>
-    <tr><td>Q (average of the last 3 s)</td><td id="s1q">–</td></tr>
+    <tr><td>Q (recent average, up to 12 s)</td><td id="s1q">–</td></tr>
     <tr><td>Kc that you stored</td><td id="s1kc">not stored</td></tr>
    </table>
    <div class="cmp" id="s1cmp">Press <b>Run</b> to start.</div>
@@ -391,17 +392,17 @@ The molar mass of NH₃ is 14 + 3 × 1 = 17 g mol⁻¹.</li>
  <div class="controls">
   <button class="btn small dark" id="s1run">Run</button>
   <button class="btn small" id="s1reset">Reset</button>
-  <label>Start with <select id="s1preset"><option value="A">A: 100 SO₂ and 100 O₂</option><option value="B">B: 100 SO₃ only</option><option value="C">C: 100 SO₂ and 50 O₂</option></select></label>
-  <label>Speed <select id="s1speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select></label>
+  <label>Start with <select id="s1preset"><option value="A">A: 300 SO₂ and 300 O₂</option><option value="B">B: 300 SO₃ only</option><option value="C">C: 300 SO₂ and 150 O₂</option></select></label>
+  <label>Speed <select id="s1speed"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option></select></label>
   <span class="sep"></span>
   <label>Temperature <input type="range" id="s1T" min="350" max="650" step="10" value="450"> <span id="s1Tv">450 °C</span></label>
   <label>Volume <input type="range" id="s1V" min="40" max="100" step="5" value="100"> <span id="s1Vv">100 %</span></label>
   <label><input type="checkbox" id="s1cat"> catalyst ×5</label>
   <span class="sep"></span>
-  <button class="btn small" data-add="0:20">+20 SO₂</button>
-  <button class="btn small" data-add="1:20">+20 O₂</button>
-  <button class="btn small" data-add="2:20">+20 SO₃</button>
-  <button class="btn small" data-add="2:-20">remove 20 SO₃</button>
+  <button class="btn small" data-add="0:90">+90 SO₂</button>
+  <button class="btn small" data-add="1:180">+180 O₂</button>
+  <button class="btn small" data-add="2:90">+90 SO₃</button>
+  <button class="btn small" data-add="2:-90">remove 90 SO₃</button>
  </div>
  <table class="dt" style="margin-top:8px">
   <tr><th rowspan="2">Snapshot</th><th colspan="3">At the start</th><th colspan="3">At the snapshot</th><th rowspan="2">Q</th></tr>
@@ -489,7 +490,7 @@ The molar mass of NH₃ is 14 + 3 × 1 = 17 g mol⁻¹.</li>
 <div class="eq">reaction quotient, Q = <span class="frac"><span class="n">(concentration of SO₃)²</span><span class="d">(concentration of SO₂)² × (concentration of O₂)</span></span></div>
 <ul>
 <li>At equilibrium Q has a fixed value for a given temperature. We call that fixed value the <span class="gl" data-k="equilibrium constant">equilibrium constant</span>, Kc.</li>
-<li>In the simulation, a concentration is the number of molecules per 10 000 square pixels of the box.</li>
+<li>In the simulation, a concentration is the number of molecules per 10 000 square units of the box.</li>
 </ul></div>
 <div class="q">
 <div class="mcq" id="q27a" data-ans="a" data-hint="You could think about what the reverse reaction does when SO₃ is the only substance present, and what the forward reaction does once SO₂ and O₂ appear." data-why="SO₃ breaks down to SO₂ and O₂. As these appear the forward reaction starts, and the mixture settles at an equilibrium in which all three are present.">
@@ -500,14 +501,14 @@ The molar mass of NH₃ is 14 + 3 × 1 = 17 g mol⁻¹.</li>
 <div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
 </div>
 <div class="fill" id="q27b" style="margin-top:10px">
-<p>Now you should choose preset B and run it until the lines level. Press <b>Take a snapshot</b> for B. Then copy the two values of Q from the snapshot table (preset A is the first row).</p>
+<p>Now you should choose preset B and run it until the lines level. Let the run reach 100 s, then press <b>Take a snapshot</b> for B. Then copy the two values of Q from the snapshot table (preset A is the first row).</p>
 <p>Q when starting from SO₂ and O₂ = <input class="fi" type="text" data-src="snapA.Q" data-tol="0.06" style="width:6em"> &nbsp; Q when starting from SO₃ only = <input class="fi" type="text" data-src="snapB.Q" data-tol="0.06" style="width:6em"></p>
 <div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
 </div>
-<div class="mcq" id="q27c" style="margin-top:10px" data-ans="b" data-hint="You could compare the two values of Q. They come from very different starting mixtures." data-why="Q at equilibrium is the same whichever side you start from. It is a property of the reaction at that temperature. The small difference between your two values comes from the wobble of a box holding only about 200 molecules.">
+<div class="mcq" id="q27c" style="margin-top:10px" data-ans="b" data-hint="You could compare the two values of Q. They come from very different starting mixtures." data-why="Q at equilibrium is the same whichever side you start from. It is a property of the reaction at that temperature. The small difference between your two values comes from the wobble of a box holding only about 600 molecules.">
 <p>What do you notice about the two values of Q?</p>
 <label class="opt"><input type="radio" value="a"> They are very different, because the mixtures started differently.</label>
-<label class="opt"><input type="radio" value="b"> They are about the same, even though the mixtures started differently.</label>
+<label class="opt"><input type="radio" value="b"> They are about the same (usually within roughly 30%), even though the mixtures started differently.</label>
 <label class="opt"><input type="radio" value="c"> One is always exactly double the other.</label>
 <div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
 </div>
@@ -591,7 +592,7 @@ The molar mass of NH₃ is 14 + 3 × 1 = 17 g mol⁻¹.</li>
 <li>A catalyst speeds both reactions equally. It does not change Q or Kc.</li>
 </ul></div>
 <div class="q fill" id="q211">
-<p>You should fill in the prediction columns, then test each change in the simulation. Use this method: run preset A until the lines level, press <b>Store Q as Kc</b>, make one change, watch Q and the message, then press <b>Reset</b> before the next change.</p>
+<p>You should fill in the prediction columns, then test each change in the simulation. Use this method: run preset A until the lines level and the run has reached 100 s, press <b>Store Q as Kc</b>, make one change, watch Q and the message, then press <b>Reset</b> before the next change.</p>
 <table class="dt">
 <tr><th>Change applied to the mixture at equilibrium</th><th>Straight after the change</th><th>The position of equilibrium</th></tr>
 <tr><td class="l">Add more SO₂</td><td><select class="fi" data-set="qcmp" data-ans="lt"></select></td><td><select class="fi" data-set="shift" data-ans="right"></select></td></tr>
@@ -941,9 +942,10 @@ The molar mass of NH₃ is 14 + 3 × 1 = 17 g mol⁻¹.</li>
 /* ---------- Simulation 1 core: 2SO2 + O2 <=> 2SO3 (no DOM) ---------- */
 class SO3Sim {
   constructor() {
-    this.W = 360;            // box width in px
-    this.Hmax = 300;         // box height at full volume
-    this.H = 300;
+    this.k = Math.sqrt(3);   // the box is 3 times the area, so 3 times the molecules keep the same density
+    this.W = 360 * this.k;   // box width in model units
+    this.Hmax = 300 * this.k; // box height at full volume
+    this.H = this.Hmax;
     this.RR = 22;            // reaction distance in px
     this.T0 = 723.15;        // reference temperature (K)
     this.v0 = 60;            // typical speed at T0 (px per s)
@@ -954,7 +956,7 @@ class SO3Sim {
     this.catalyst = false;
     this.TC = 450;
     this.rad = [5, 4, 5.5];
-    this.reset(100, 50, 0);
+    this.reset(300, 150, 0);
   }
   reset(a, b, c) {
     this.p = []; this.t = 0; this.fwd = []; this.rev = [];
@@ -1526,13 +1528,14 @@ $('#bPdf').onclick = () => { status('In the print window, choose “Save as PDF�
   const boxC = $('#s1box'), gC = $('#s1graph'), qC = $('#s1qgraph');
   const bx = setupCanvas(boxC, 360, 300), gx = setupCanvas(gC, 680, 200), qx = setupCanvas(qC, 680, 120);
   boxC.style.width = '360px'; boxC.style.height = '300px';
-  const COL = ['#1f5fbf', '#d1362b', '#7a3cb0'], PRESETS = { A: [100, 100, 0], B: [0, 0, 100], C: [100, 50, 0] };
-  let running = false, speed = 2, acc = 0, hist = [], marks = [], lastEvent = 0, nextSample = 0, preset = 'A', startCounts = [100, 100, 0], myMark = null, plateauShown = null, visible = true, lastTs = 0;
+  const COL = ['#1f5fbf', '#d1362b', '#7a3cb0'], PRESETS = { A: [300, 300, 0], B: [0, 0, 300], C: [300, 150, 0] };
+  let evt = null, volPrev = 100, running = false, speed = 4, acc = 0, hist = [], marks = [], lastEvent = 0, nextSample = 0, preset = 'A', startCounts = [300, 300, 0], myMark = null, plateauShown = null, visible = true, lastTs = 0;
 
   function Qfrom(n1, n2, n3, A) { if (n1 < 0.5 || n2 < 0.5) return null; return (n3 * n3) / (n1 * n1 * n2) * A; }
   function sample() {
-    const c = sim.counts(), A = sim.W * sim.H / 1e4; hist.push({ t: sim.t, c, A, q: null });
-    const w = hist.slice(-12), m = k => w.reduce((a, h) => a + h.c[k], 0) / w.length;
+    const c = sim.counts(), A = sim.W * sim.H / 1e4; hist.push({ t: sim.t, c, A, q: null, qr: Qfrom(c[0], c[1], c[2], A) });
+    let since = 0; for (let i = hist.length - 1; i >= 0 && hist[i].t >= lastEvent; i--) since++;
+    const w = hist.slice(-Math.max(4, Math.min(48, since))), m = k => w.reduce((a, h) => a + h.c[k], 0) / w.length;
     hist[hist.length - 1].q = Qfrom(m(0), m(1), m(2), A);
   }
   function meanLast(n) { const w = hist.slice(-n); if (!w.length) return null; return [0, 1, 2].map(k => w.reduce((a, h) => a + h.c[k], 0) / w.length); }
@@ -1541,36 +1544,48 @@ $('#bPdf').onclick = () => { status('In the print window, choose “Save as PDF�
     const s = hist.filter(h => h.t >= lastEvent); if (s.length < 48) return { ok: false, young: true };
     const last = s.slice(-24), m = (arr, k) => arr.reduce((a, h) => a + h.c[k], 0) / arr.length;
     const F = [0, 1, 2].map(k => m(last, k)), h1 = last.slice(0, 12), h2 = last.slice(12);
-    const flat = [0, 1, 2].every(k => Math.abs(m(h1, k) - m(h2, k)) <= 6);
-    let idx = s.length - 1; const tol = 6;
+    const flat = [0, 1, 2].every(k => Math.abs(m(h1, k) - m(h2, k)) <= 12);
+    let idx = s.length - 1; const tol = 12;
     for (let i = s.length - 1; i >= 11; i--) { const w = s.slice(i - 11, i + 1); if ([0, 1, 2].some(k => Math.abs(m(w, k) - F[k]) > tol)) break; idx = i; }
     const t = Math.max(s[0].t, s[idx].t - 1.5);
     return { ok: flat, flat, t, F };
   }
   const cmpEl = $('#s1cmp'), msg = $('#s1msg');
+  function evMsg() {
+    if (evt.type === 'T') return 'You changed the temperature, so Kc itself has a new value. Q has not changed yet. Watch where Q settles.';
+    if (evt.type === 'cat') return 'A catalyst changes only how fast the lines move. Q still equals Kc, so the position of equilibrium does not change.';
+    const f = evt.f, t = 'Straight after the change, Q is about ' + numStr(f, 2) + ' times its value before the change.';
+    if (!evt.wasEq) return t + ' The lines were not level before the change, so you cannot compare Q with Kc yet.';
+    if (f < 0.85) return t + ' Q was equal to Kc before, so Q is now less than Kc: the net change is to the <b>right</b> (more SO₃).';
+    if (f > 1.18) return t + ' Q was equal to Kc before, so Q is now greater than Kc: the net change is to the <b>left</b> (more SO₂ and O₂).';
+    return t + ' Q still equals Kc.';
+  }
   function updateReadouts() {
     const c = sim.counts(); $('#s1t').textContent = sim.t.toFixed(0) + ' s'; $('#s1n').textContent = c[0] + ' · ' + c[1] + ' · ' + c[2];
     $('#s1rf').textContent = sim.rateOver(sim.fwd, 6).toFixed(1); $('#s1rr').textContent = sim.rateOver(sim.rev, 6).toFixed(1);
     const q = currentQ(); $('#s1q').textContent = q === null ? '–' : numStr(q, 3);
     $('#s1kc').textContent = WS.kc ? numStr(WS.kc.Q, 3) + ' (at ' + WS.kc.T + ' °C)' : 'not stored';
     if (!hist.length) cmpEl.innerHTML = running ? 'Starting…' : 'Press <b>Run</b> to start.';
-    else if (!WS.kc) cmpEl.innerHTML = 'When the lines are level, press <b>Store Q as Kc</b>. Then you can compare Q with Kc after a change.';
+    else if (evt && sim.t - evt.t < 6) cmpEl.innerHTML = evMsg();
+    else if (!WS.kc) cmpEl.innerHTML = 'When the lines are level and the run has reached 100 s, press <b>Store Q as Kc</b>. Then you can compare Q with Kc after a change.';
     else if (q === null) cmpEl.textContent = 'Q cannot be worked out while there is no SO₂ or no O₂.';
     else {
-      const r = q / WS.kc.Q; let t = r < 0.75 ? 'Q is less than Kc: the net change is to the <b>right</b> (more SO₃).' : (r > 1.33 ? 'Q is greater than Kc: the net change is to the <b>left</b> (more SO₂ and O₂).' : 'Q is about equal to Kc: the mixture is <b>at equilibrium</b>.');
+      const r = q / WS.kc.Q; let t = r < 0.7 ? 'Q is less than Kc: the net change is to the <b>right</b> (more SO₃).' : (r > 1.43 ? 'Q is greater than Kc: the net change is to the <b>left</b> (more SO₂ and O₂).' : 'Q is about equal to Kc: the mixture is <b>at equilibrium</b>.');
       if (WS.kc.T !== sim.TC) t = 'The temperature is not the one at which you stored Kc, so Kc has a different value now. Watch where Q settles. ' + t;
       cmpEl.innerHTML = t;
     }
   }
   function drawBox() {
-    const W = sim.W, H = sim.H, off = 300 - H; bx.clearRect(0, 0, 360, 300); bx.fillStyle = '#fff'; bx.fillRect(0, 0, 360, 300);
-    bx.fillStyle = '#e4e4e4'; bx.fillRect(0, 0, 360, off); bx.strokeStyle = '#999'; bx.lineWidth = 1;
-    for (let x = -20; x < 380; x += 12) { bx.beginPath(); bx.moveTo(x, off); bx.lineTo(x + 12, 0); bx.stroke(); }
-    bx.strokeStyle = '#111'; bx.lineWidth = 3; bx.beginPath(); bx.moveTo(0, off); bx.lineTo(W, off); bx.stroke();
-    bx.lineWidth = 1.5; bx.strokeRect(0.75, off, W - 1.5, H - 0.75);
+    const k = sim.k, W = sim.W, H = sim.H, Hm = sim.Hmax, off = Hm - H;
+    bx.setTransform(2 / k, 0, 0, 2 / k, 0, 0);
+    bx.clearRect(0, 0, W, Hm); bx.fillStyle = '#fff'; bx.fillRect(0, 0, W, Hm);
+    bx.fillStyle = '#e4e4e4'; bx.fillRect(0, 0, W, off); bx.strokeStyle = '#999'; bx.lineWidth = k;
+    for (let x = -20 * k; x < W + 20 * k; x += 12 * k) { bx.beginPath(); bx.moveTo(x, off); bx.lineTo(x + 12 * k, 0); bx.stroke(); }
+    bx.strokeStyle = '#111'; bx.lineWidth = 3 * k; bx.beginPath(); bx.moveTo(0, off); bx.lineTo(W, off); bx.stroke();
+    bx.lineWidth = 1.5 * k; bx.strokeRect(0.75 * k, off, W - 1.5 * k, H - 0.75 * k);
     for (const q of sim.p) {
-      const r = sim.rad[q.s] * 1.15; bx.beginPath(); bx.arc(q.x, q.y + off, r, 0, 6.283); bx.fillStyle = COL[q.s]; bx.fill(); bx.lineWidth = 1; bx.strokeStyle = '#111'; bx.stroke();
-      if (q.cd > 0.45) { bx.beginPath(); bx.arc(q.x, q.y + off, r + 3, 0, 6.283); bx.strokeStyle = '#e8a400'; bx.lineWidth = 2; bx.stroke(); }
+      const r = sim.rad[q.s] * 1.4; bx.beginPath(); bx.arc(q.x, q.y + off, r, 0, 6.283); bx.fillStyle = COL[q.s]; bx.fill(); bx.lineWidth = k * 0.9; bx.strokeStyle = '#111'; bx.stroke();
+      if (q.cd > 0.45) { bx.beginPath(); bx.arc(q.x, q.y + off, r + 3 * k, 0, 6.283); bx.strokeStyle = '#e8a400'; bx.lineWidth = 2 * k; bx.stroke(); }
     }
   }
   function drawGraphs() {
@@ -1583,7 +1598,7 @@ $('#bPdf').onclick = () => { status('In the print window, choose “Save as PDF�
     drawChart(gx, 680, 200, { x0: t0, x1: t1, y0: 0, y1: ymax, xlabel: 'time (s)', ylabel: 'number of molecules', vlines: vl,
       series: [{ pts: w.map(h => [h.t, h.c[0]]), color: COL[0], label: 'SO₂' }, { pts: w.map(h => [h.t, h.c[1]]), color: COL[1], label: 'O₂' }, { pts: w.map(h => [h.t, h.c[2]]), color: COL[2], label: 'SO₃' }] });
     const qs = w.map(h => h.q).filter(v => v !== null); let qm = 4; if (qs.length) { const tail = qs.slice(-12); qm = Math.max(4, 2.4 * tail.reduce((a, b) => a + b, 0) / tail.length); } if (WS.kc) qm = Math.max(qm, 2.4 * WS.kc.Q); qm = Math.min(qm, 80);
-    drawChart(qx, 680, 120, { x0: t0, x1: t1, y0: 0, y1: qm, xlabel: '', ylabel: 'Q', hlines: WS.kc ? [{ y: WS.kc.Q, label: 'Kc stored', color: '#0a6a2a' }] : [], vlines: vl.map(v => Object.assign({}, v, { label: '' })), series: [{ pts: w.map(h => [h.t, h.q]), color: '#222', w: 1.8, label: 'Q' }] });
+    drawChart(qx, 680, 120, { x0: t0, x1: t1, y0: 0, y1: qm, xlabel: '', ylabel: 'Q', hlines: WS.kc ? [{ y: WS.kc.Q, label: 'Kc stored', color: '#0a6a2a' }] : [], vlines: vl.map(v => Object.assign({}, v, { label: '' })), series: [{ pts: w.map(h => [h.t, h.qr]), color: '#c4c4c4', w: 1, label: 'Q at each moment' }, { pts: w.map(h => [h.t, h.q]), color: '#222', w: 2, label: 'Q, recent average' }] });
   }
   function frame(ts) {
     requestAnimationFrame(frame); if (!visible) { lastTs = ts; return; }
@@ -1596,7 +1611,7 @@ $('#bPdf').onclick = () => { status('In the print window, choose “Save as PDF�
   function applyPreset(runNow) {
     preset = $('#s1preset').value; const p = PRESETS[preset];
     sim.TC = 450; sim.catalyst = false; $('#s1T').value = 450; $('#s1Tv').textContent = '450 °C'; $('#s1cat').checked = false; $('#s1V').value = 100; $('#s1Vv').textContent = '100 %';
-    sim.H = sim.Hmax; sim.reset(p[0], p[1], p[2]); hist = []; marks = []; lastEvent = 0; nextSample = 0; myMark = null; plateauShown = null; acc = 0; startCounts = p.slice();
+    sim.H = sim.Hmax; sim.reset(p[0], p[1], p[2]); hist = []; marks = []; evt = null; volPrev = 100; lastEvent = 0; nextSample = 0; myMark = null; plateauShown = null; acc = 0; startCounts = p.slice();
     msg.textContent = ''; setRun(runNow);
   }
   function setRun(r) { running = r; $('#s1run').textContent = r ? 'Pause' : 'Run'; }
@@ -1605,14 +1620,16 @@ $('#bPdf').onclick = () => { status('In the print window, choose “Save as PDF�
   $('#s1preset').onchange = () => applyPreset(true);
   $('#s1speed').onchange = e => speed = parseFloat(e.target.value);
   $('#s1T').oninput = e => { sim.TC = parseInt(e.target.value, 10); $('#s1Tv').textContent = sim.TC + ' °C'; };
-  $('#s1T').onchange = () => { marks.push({ t: sim.t, label: sim.TC + ' °C' }); lastEvent = sim.t; };
+  $('#s1T').onchange = () => { evt = { t: sim.t, type: 'T', f: 1, wasEq: eqInfo().ok }; marks.push({ t: sim.t, label: sim.TC + ' °C' }); lastEvent = sim.t; };
   $('#s1V').oninput = e => { sim.setVolume(parseInt(e.target.value, 10) / 100); $('#s1Vv').textContent = e.target.value + ' %'; };
-  $('#s1V').onchange = e => { marks.push({ t: sim.t, label: 'volume ' + e.target.value + ' %' }); lastEvent = sim.t; };
-  $('#s1cat').onchange = e => { sim.catalyst = e.target.checked; marks.push({ t: sim.t, label: e.target.checked ? 'catalyst on' : 'catalyst off' }); lastEvent = sim.t; };
+  $('#s1V').onchange = e => { const nv = parseInt(e.target.value, 10); evt = { t: sim.t, type: 'V', f: nv / volPrev, wasEq: eqInfo().ok }; volPrev = nv; marks.push({ t: sim.t, label: 'volume ' + e.target.value + ' %' }); lastEvent = sim.t; };
+  $('#s1cat').onchange = e => { sim.catalyst = e.target.checked; evt = { t: sim.t, type: 'cat', f: 1, wasEq: true }; marks.push({ t: sim.t, label: e.target.checked ? 'catalyst on' : 'catalyst off' }); lastEvent = sim.t; };
   $$('[data-add]', root).forEach(b => b.onclick = () => {
     const [s, n] = b.dataset.add.split(':').map(Number); const names = ['SO₂', 'O₂', 'SO₃'];
-    if (n > 0) { if (sim.p.length + n > 420) { msg.textContent = 'The box is full.'; return; } sim.add(s, n, 0); marks.push({ t: sim.t, label: '+' + n + ' ' + names[s] }); }
+    const wasEq = eqInfo().ok, c0 = sim.counts(), A0 = sim.W * sim.H / 1e4;
+    if (n > 0) { if (sim.p.length + n > 1260) { msg.textContent = 'The box is full.'; return; } sim.add(s, n, 0); marks.push({ t: sim.t, label: '+' + n + ' ' + names[s] }); }
     else { const k = sim.remove(s, -n); marks.push({ t: sim.t, label: '−' + k + ' ' + names[s] }); }
+    { const c1 = sim.counts(), q0 = Qfrom(c0[0], c0[1], c0[2], A0), q1 = Qfrom(c1[0], c1[1], c1[2], A0); evt = { t: sim.t, type: 'add', f: (q0 && q1) ? q1 / q0 : 1, wasEq }; }
     lastEvent = sim.t; if (!running) { sample(); }
   });
   $('#s1mark').onclick = () => {
@@ -1621,19 +1638,29 @@ $('#bPdf').onclick = () => { status('In the print window, choose “Save as PDF�
     else if (e.flat) msg.innerHTML = '<b>Yes.</b> The three lines are level over the last 6 s. You should now read from the graph the time at which they first became level.';
     else msg.innerHTML = '<b>Not yet.</b> At least one line is still rising or falling. You could let it run for longer.';
   };
+  const WIN = 40, NEED = 100;
+  function blockQ() {
+    const w = hist.filter(h => h.t > sim.t - WIN && h.t >= lastEvent), A = sim.W * sim.H / 1e4;
+    const avg = arr => [0, 1, 2].map(k => arr.reduce((a, h) => a + h.c[k], 0) / arr.length);
+    const m = avg(w), Q = Qfrom(m[0], m[1], m[2], A);
+    const blocks = [0, 1, 2, 3].map(i => { const b = w.filter(h => h.t > sim.t - WIN + i * 10 && h.t <= sim.t - WIN + (i + 1) * 10); if (!b.length) return null; const mm = avg(b); return Qfrom(mm[0], mm[1], mm[2], A); }).filter(v => v !== null);
+    return { Q, blocks };
+  }
+  const waitMsg = wait => 'The lines are level, but Q is averaged over the last ' + WIN + ' s of the run to smooth out the wobble. You should let the run reach ' + NEED + ' s (about ' + wait + ' s more), then press the button again.';
   $('#s1snap').onclick = () => {
     const e = eqInfo(); if (!hist.length) { msg.textContent = 'Run the simulation first.'; return; }
     if (marks.length) { msg.innerHTML = 'You made a change after the start. You should press <b>Reset</b>, run again without changes, then take the snapshot.'; return; }
     if (!e.ok) { msg.innerHTML = 'The lines are not level yet. You could wait, then press the button again.'; return; }
-    const key = preset === 'B' ? 'B' : 'A', c = sim.counts(), q = currentQ();
-    WS.snap[key] = { start: startCounts.slice(), now: c, Q: Number(numStr(q, 3)), t: Number(sim.t.toFixed(0)), preset }; renderSnap();
-    msg.innerHTML = 'Snapshot ' + key + ' stored.';
+    const wait = Math.ceil(lastEvent + NEED - 0.5 - sim.t); if (wait > 0) { msg.innerHTML = waitMsg(wait); return; }
+    const key = preset === 'B' ? 'B' : 'A', c = sim.counts(), b = blockQ();
+    WS.snap[key] = { start: startCounts.slice(), now: c, Q: Number(numStr(b.Q, 3)), t: Number(sim.t.toFixed(0)), preset }; renderSnap();
+    msg.innerHTML = 'Snapshot ' + key + ' stored: Q = ' + numStr(b.Q, 3) + ', averaged over the last ' + WIN + ' s. Four 10 s blocks of the same run gave ' + b.blocks.map(v => numStr(v, 2)).join(', ') + ', so you can see how much a small box wobbles.';
   };
   $('#s1kcb').onclick = () => {
     const e = eqInfo(); if (!hist.length) { msg.textContent = 'Run the simulation first.'; return; }
     if (!e.ok) { msg.innerHTML = 'The lines are not level yet. You could wait, then press the button again.'; return; }
-    const w = hist.slice(-60), A = sim.W * sim.H / 1e4, m = k => w.reduce((a, h) => a + h.c[k], 0) / w.length;
-    const Q = Qfrom(m(0), m(1), m(2), A); WS.kc = { Q: Number(numStr(Q, 3)), T: sim.TC }; msg.innerHTML = 'Kc stored: ' + numStr(Q, 3) + '.';
+    const wait = Math.ceil(lastEvent + NEED - 0.5 - sim.t); if (wait > 0) { msg.innerHTML = waitMsg(wait); return; }
+    const b = blockQ(); WS.kc = { Q: Number(numStr(b.Q, 3)), T: sim.TC }; msg.innerHTML = 'Kc stored: ' + numStr(b.Q, 3) + ', averaged over the last ' + WIN + ' s.';
   };
   function renderSnap() {
     ['A', 'B'].forEach(k => {
