@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice test: reversible reactions and equilibrium</title>
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink:#111; --grey:#555; --pale:#f4f4f4; --rule:#222; --good:#17602b; --bad:#9c1f16; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; background:#cfcfcf; color:var(--ink); font-family:"Palatino","Palatino Linotype","Book Antiqua","URW Palladio L","P052",Georgia,serif; font-size:15px; line-height:1.5; counter-reset: pg; }
+.gothic, h1, h2, h3, .rh, .btn, .toolbar, label.lab { font-family:"Clear Gothic","Century Gothic","Avenir Next","Gill Sans","Trebuchet MS",Helvetica,Arial,sans-serif; font-weight:400; }
+h1, h2, h3, h4 { font-weight:400 !important; margin:0; }
+b, strong { font-weight:700; }
+
+/* toolbar (screen only) */
+.toolbar { position:sticky; top:0; z-index:60; background:#fff; border-bottom:1px solid #222; padding:8px 14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:13px; }
+.toolbar .sp { flex:1; }
+.toolbar .prog { font-size:13px; color:#333; }
+.btn { font-size:13px; border:1px solid #222; background:#fff; color:#111; padding:5px 11px; border-radius:2px; cursor:pointer; line-height:1.3; }
+.btn:hover { background:#e9e9e9; }
+.btn:disabled { color:#888; border-color:#aaa; cursor:not-allowed; background:#fafafa; }
+.btn.dark { background:#111; color:#fff; }
+.btn.dark:hover { background:#333; }
+.btn.small { font-size:12px; padding:3px 8px; }
+#retr { display:none; background:#f4f4f4; border-bottom:1px solid #222; padding:8px 14px; font-family:"Century Gothic","Gill Sans",Helvetica,Arial,sans-serif; font-size:13px; position:sticky; top:48px; z-index:59; }
+#status { font-size:12.5px; color:#333; }
+
+/* A4 pages */
+.page { position:relative; width:210mm; min-height:297mm; margin:14px auto; background:#fff; padding:14mm 15mm 18mm 15mm; box-shadow:0 1px 6px rgba(0,0,0,.35); counter-increment: pg; page-break-after: always; break-after: page; }
+.rh { display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; border-bottom:1px solid #111; padding-bottom:4px; margin-bottom:16px; color:#222; }
+.pf { position:absolute; left:15mm; right:15mm; bottom:9mm; display:flex; justify-content:space-between; align-items:baseline; font-size:12px; color:#333; border-top:1px solid #bbb; padding-top:4px; }
+.pf .pn { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700; font-size:12.5px; }
+.pn::after { content: counter(pg); }
+h1 { font-size:31px; line-height:1.15; margin:6px 0 4px; }
+.sub { font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:14px; color:#333; margin-bottom:18px; }
+h2 { font-size:22px; margin:18px 0 8px; padding-bottom:3px; border-bottom:1px solid #111; }
+h3 { font-size:16.5px; margin:20px 0 6px; }
+h3 .qn { display:inline-block; min-width:5.2em; }
+.ind { margin-left:88px; }
+p { margin:6px 0 8px; }
+.ind p:first-child { margin-top:0; }
+ul.tight { margin:4px 0 8px; padding-left:20px; }
+ul.tight li { margin:3px 0; }
+.q { margin-left:88px; margin-bottom:10px; }
+.q > p:first-child { margin-top:2px; }
+
+/* cheat sheet */
+.cheat { margin:8px 0 10px 88px; border:1.2px solid #222; background:var(--pale); padding:8px 12px 6px 12px; font-size:14px; break-inside:avoid; }
+.cheat .ct { font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:3px; border-bottom:1px dotted #777; padding-bottom:2px; }
+.cheat ul { margin:3px 0 4px; padding-left:18px; }
+.cheat li { margin:2px 0; }
+.cheat p { margin:4px 0; }
+.cheat table { border-collapse:collapse; margin:4px 0 6px; font-size:13.5px; }
+.cheat td, .cheat th { border:1px solid #444; padding:2px 8px; text-align:center; font-weight:400; }
+.cheat th { background:#e6e6e6; }
+
+/* equations */
+.eq { text-align:center; white-space:nowrap; margin:7px 0; font-size:15px; overflow:visible; }
+.eq .frac { vertical-align:middle; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 4px; line-height:1.25; }
+.frac .n { border-bottom:1.3px solid #111; padding:0 5px 1px; white-space:nowrap; }
+.frac .d { padding:1px 5px 0; white-space:nowrap; }
+sub, sup { line-height:0; }
+.eqn { text-align:center; white-space:nowrap; margin:8px 0; font-size:16px; }
+
+/* inputs */
+input.fi, select.fi { font:inherit; font-size:14px; border:1px solid #222; background:#fff; padding:1px 4px; border-radius:2px; }
+input.fi[type=text], input.fi[type=number] { width:5.2em; text-align:center; }
+input.fi.wide { width:8em; }
+input.fi.good, select.fi.good { border-color:var(--good); background:#eaf6ec; box-shadow:0 0 0 1px var(--good); }
+input.fi.bad, select.fi.bad { border-color:var(--bad); background:#fbecea; box-shadow:0 0 0 1px var(--bad); }
+.ansr { font-size:12px; color:#444; margin-left:3px; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; }
+textarea { width:100%; font:inherit; font-size:14.5px; border:1px solid #222; padding:6px 8px; min-height:92px; resize:vertical; border-radius:2px; }
+.row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:6px; }
+.fb { font-size:14px; }
+.fb .ok { color:var(--good); }
+.fb .no { color:var(--bad); }
+.opt { display:block; margin:1px 0; padding:2px 6px; border:1px solid transparent; border-radius:2px; cursor:pointer; }
+.opt:hover { background:#f0f0f0; }
+.opt.good { border-color:var(--good); background:#eaf6ec; }
+.opt.bad { border-color:var(--bad); background:#fbecea; }
+.opt.key { border:1px dashed #111; }
+details.hint { margin:6px 0; font-size:14px; }
+details.hint summary { cursor:pointer; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:13px; display:inline-block; border:1px solid #777; padding:1px 8px; border-radius:2px; background:#fff; }
+details.hint[open] summary { background:#eee; }
+details.hint > div { border-left:3px solid #777; padding:3px 10px; margin:5px 0 3px 4px; background:#fafafa; }
+details.model summary { background:#fff; }
+.keys { margin:6px 0 0; padding:6px 10px; border:1px dashed #555; background:#fafafa; font-size:14px; display:none; }
+.keys label { display:block; margin:2px 0; }
+.keys .note { font-size:12.5px; color:#444; margin-top:4px; }
+table.dt { border-collapse:collapse; margin:6px 0; font-size:13.5px; width:100%; }
+table.dt th, table.dt td { border:1px solid #333; padding:4px 6px; text-align:center; font-weight:400; vertical-align:middle; }
+table.dt th { background:#ececec; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; }
+table.dt td.l { text-align:left; }
+.q table.dt { table-layout:fixed; }
+table.dt select.fi { width:100%; max-width:100%; font-size:12.5px; }
+table.dt input.fi { max-width:100%; }
+
+/* glossary tips */
+.gl { border-bottom:1px dotted #111; cursor:help; }
+#tip { position:fixed; z-index:200; max-width:300px; background:#111; color:#fff; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; line-height:1.4; padding:7px 10px; border-radius:3px; display:none; pointer-events:none; }
+table.gloss { width:100%; border-collapse:collapse; font-size:14px; }
+table.gloss td { border-top:1px solid #aaa; padding:5px 6px; vertical-align:top; }
+table.gloss td:first-child { width:30%; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; }
+
+/* simulations */
+.simbox { margin:10px 0 12px; border:1.2px solid #222; padding:8px 10px 10px; background:#fff; break-inside:avoid; }
+.simbox .sh { font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; border-bottom:1px dotted #777; margin-bottom:6px; padding-bottom:2px; }
+.sim-top { display:flex; gap:12px; align-items:flex-start; }
+.sim-top canvas { border:1px solid #222; background:#fff; max-width:100%; height:auto; }
+canvas.gr { display:block; width:100%; height:auto; border:1px solid #222; margin-top:6px; background:#fff; }
+.sim-side { flex:1; font-size:13px; min-width:200px; }
+.legend { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:5px; font-size:13px; }
+.legend i { display:inline-block; width:11px; height:11px; border-radius:50%; border:1px solid #111; vertical-align:-1px; margin-right:3px; }
+.readout { width:100%; border-collapse:collapse; font-size:13px; }
+.readout td { border-bottom:1px solid #ddd; padding:1px 3px; line-height:1.25; }
+.readout td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.cmp { margin-top:5px; padding:4px 6px; border:1px solid #444; font-size:12.8px; background:#f6f6f6; }
+.controls { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; }
+.controls label { display:flex; gap:5px; align-items:center; }
+.controls input[type=range] { width:120px; }
+.controls select { font:inherit; font-size:12.5px; }
+.sep { width:100%; height:0; }
+.msg { margin-top:5px; font-size:13px; min-height:1.3em; }
+svg text { font-family:"Century Gothic","Gill Sans",Helvetica,Arial,sans-serif; }
+
+.mk { float:right; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; color:#444; border:1px solid #777; padding:0 7px; border-radius:2px; margin-left:8px; }
+.timer { display:flex; gap:6px; align-items:center; }
+.timer b { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:16px; min-width:3.2em; display:inline-block; }
+.timer.warn b { color:#b04400; }
+.bar { height:16px; border:1px solid #222; background:#fff; margin-top:4px; }
+.barfill { display:block; height:100%; width:0; background:#17a34a; transition:width .35s; }
+table.score { border-collapse:collapse; width:100%; font-size:14px; }
+table.score th, table.score td { border:1px solid #333; padding:4px 8px; text-align:left; font-weight:400; }
+table.score th { background:#ececec; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; }
+table.score td.r { text-align:center; }
+/* print */
+@media print {
+  body { background:#fff; }
+  .toolbar, #retr, .noprint, .controls, #tip { display:none !important; }
+  .page { margin:0; box-shadow:none; width:210mm; min-height:297mm; height:auto; }
+  details.hint:not([open]) { display:none; }
+  .btn { display:none !important; }
+  .simbox, .cheat, .q { break-inside:avoid; }
+}
+@media (max-width: 830px) {
+  .page { width:auto; min-height:0; margin:8px 0; padding:12px 12px 52px; }
+  .pf { left:12px; right:12px; }
+  .ind, .q, .cheat { margin-left:0; }
+  .sim-top { flex-direction:column; }
+  .eq { white-space:normal; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar noprint">
+  <button class="btn" id="bSave">Save progress</button>
+  <button class="btn" id="bRetr">Retrieve progress</button>
+  <button class="btn dark" id="bPdf">Save as a .pdf file</button>
+  <span id="status"></span>
+  <span class="timer"><b id="tm">20:00</b><button class="btn small" id="tmGo">Start timer</button><button class="btn small" id="tmReset">Reset timer</button></span>
+  <span class="sp"></span>
+  <span class="prog" id="prog"></span>
+</div>
+<div id="retr" class="noprint">
+  <span id="retrInfo">Choose where to load your progress from.</span>
+  <button class="btn small" id="bRetrLocal">Load the copy saved in this browser</button>
+  <button class="btn small" id="bRetrFile">Choose a saved file</button>
+  <button class="btn small" id="bRetrClose">Close</button>
+  <input type="file" id="fileIn" accept=".json,application/json" style="display:none">
+</div>
+<div id="tip"></div>
+<section class="page">
+<div class="rh"><span>Chemistry · Reversible reactions and equilibrium · practice test</span><span class="dt"></span></div>
+<h1>Reversible reactions and equilibrium</h1>
+<div class="sub">Grade 9 and Grade 10 · a self-marking practice test · 20 minutes · 24 marks</div>
+
+<h2>How this test works</h2>
+<div class="ind">
+<ul class="tight">
+<li>There are five parts. Each part starts with a cheat sheet that holds everything you need for its questions. You should read the cheat sheet first.</li>
+<li>You should press <b>Check</b> after each question. A wrong answer is outlined in red and the feedback gives a hint. After two tries you can press <b>Show the answers</b>.</li>
+<li>Your first-attempt marks are counted separately from your marks after hints. Both appear in the score table on the last page.</li>
+<li>The timer at the top is a guide. Nothing locks when it reaches zero. Questions with a <b>New numbers</b> button give fresh numbers for more practice.</li>
+</ul></div>
+
+<h2>Part A Reversible reactions</h2>
+<div class="cheat"><div class="ct">Cheat sheet for Part A</div>
+<ul>
+<li>A <span class="gl" data-k="reversible reaction">reversible reaction</span> can go forwards (→) and backwards (←). It is written with the symbol ⇌.</li>
+<li>A <b>physical change</b> makes no new substance (for example a solid turning into a gas). A <b>chemical change</b> makes a new substance.</li>
+</ul>
+<table><tr><th>Example</th><th>Forwards</th><th>Backwards</th></tr>
+<tr><td>Iodine, I₂(s) ⇌ I₂(g)</td><td>Heating</td><td>Cooling</td></tr>
+<tr><td>CuSO₄·5H₂O(s) ⇌ CuSO₄(s) + 5H₂O</td><td>Heating</td><td>Adding a drop of water</td></tr>
+<tr><td>Fizzy water, CO₂(aq) ⇌ CO₂(g)</td><td>Opening the bottle</td><td>Resealing the bottle</td></tr></table>
+<ul>
+<li>In a sealed bottle the CO₂ is dissolved under pressure. When the bottle is opened, gas escapes and the pressure falls.</li>
+</ul></div>
+<h3><span class="qn">A1</span> Physical or chemical? <span class="mk">3 marks</span></h3>
+<div class="q fill" id="qa1" data-marks="3" data-part="A">
+<p>You should complete the table.</p>
+<table class="dt">
+<tr><th style="width:42%">Reversible change</th><th>Physical or chemical change?</th><th>What makes it go backwards?</th></tr>
+<tr><td class="l">Iodine: I₂(s) ⇌ I₂(g)</td><td><select class="fi" data-set="pc" data-ans="physical"></select></td><td><select class="fi" data-set="cond" data-ans="cool"></select></td></tr>
+<tr><td class="l">Blue crystals: CuSO₄·5H₂O(s) ⇌ CuSO₄(s) + 5H₂O</td><td><select class="fi" data-set="pc" data-ans="chemical"></select></td><td><select class="fi" data-set="cond" data-ans="water"></select></td></tr>
+<tr><td class="l">Fizzy water: CO₂(aq) ⇌ CO₂(g)</td><td><select class="fi" data-set="pc" data-ans="physical"></select></td><td><select class="fi" data-set="cond" data-ans="reseal"></select></td></tr>
+</table>
+<details class="hint"><summary>Hint</summary><div>You could ask whether a new substance forms. White copper(II) sulfate is a different substance from the blue crystals. For the last column, you could ask what reverses the change you made to go forwards.</div></details>
+<div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
+</div>
+<h3><span class="qn">A2</span> The second opening <span class="mk">1 mark</span></h3>
+<div class="q mcq" id="qa2" data-ans="c" data-marks="1" data-part="A" data-hint="You could think about how much dissolved CO₂ is left after the first opening." data-why="Some dissolved CO₂ escaped when the bottle was first opened, so less is left to come out the second time.">
+<p>A bottle of fizzy water is opened, then resealed, then opened again. You should choose why the second opening is less fizzy.</p>
+<label class="opt"><input type="radio" value="a"> The reaction can only go forwards, so it has finished.</label>
+<label class="opt"><input type="radio" value="b"> Resealing the bottle destroys the carbon dioxide.</label>
+<label class="opt"><input type="radio" value="c"> Some dissolved CO₂ escaped the first time, so less is left to come out.</label>
+<label class="opt"><input type="radio" value="d"> The water has changed into a different substance.</label>
+<div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
+</div>
+
+<h2>Part B Equilibrium in a closed system</h2>
+<div class="cheat"><div class="ct">Cheat sheet for Part B</div>
+<ul>
+<li>In a <span class="gl" data-k="closed system">closed system</span> nothing enters or leaves.</li>
+<li><span class="gl" data-k="dynamic equilibrium">Dynamic equilibrium</span>: the forward and reverse reactions both continue, at the same rate. The concentrations stay constant. They are not always equal.</li>
+<li>On a graph of concentration against time, the lines go <b>level</b> at equilibrium.</li>
+<li>For A ⇌ B the <span class="gl" data-k="reaction quotient">reaction quotient</span> is the concentration of B over the concentration of A. At equilibrium Q has a fixed value for one temperature, called Kc.</li>
+</ul>
+<div class="eq">reaction quotient, Q = <span class="frac"><span class="n">concentration of B</span><span class="d">concentration of A</span></span></div></div>
+<h3><span class="qn">B1</span> Reading the graph <span class="mk">4 marks</span></h3>
+<div class="q gen" data-gen="eqgraph"><div class="gbody"></div></div>
+<h3><span class="qn">B2</span> Dynamic equilibrium <span class="mk">1 mark</span></h3>
+<div class="q mcq" id="qb2" data-ans="b" data-marks="1" data-part="B" data-hint="You could look for the statement in which both reactions continue." data-why="At dynamic equilibrium both reactions continue at the same rate. The concentrations are constant, but they are not usually equal.">
+<p>You should choose the correct statement about a reversible reaction at equilibrium in a closed system.</p>
+<label class="opt"><input type="radio" value="a"> Both reactions have stopped.</label>
+<label class="opt"><input type="radio" value="b"> Both reactions continue at the same rate, so the concentrations stay constant.</label>
+<label class="opt"><input type="radio" value="c"> The concentration of the reactants equals the concentration of the products.</label>
+<label class="opt"><input type="radio" value="d"> All the reactants have been used up.</label>
+<div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
+</div>
+
+<h2>Part C Q, Kc and moles</h2>
+<div class="cheat"><div class="ct">Cheat sheet for Part C</div>
+<ul>
+<li>To write Q, put the <b>products on the top</b> and the <b>reactants on the bottom</b>. Raise each concentration to the power of its number in the balanced equation.</li>
+</ul>
+<div class="eq">for aA + bB ⇌ cC, reaction quotient, Q = <span class="frac"><span class="n">(concentration of C)<sup>c</sup></span><span class="d">(concentration of A)<sup>a</sup> × (concentration of B)<sup>b</sup></span></span></div>
+<table><tr><th>Compare</th><th>The mixture</th><th>Position of equilibrium</th></tr>
+<tr><td>Q is less than Kc</td><td>needs more product</td><td>shifts to the right</td></tr>
+<tr><td>Q is greater than Kc</td><td>has too much product</td><td>shifts to the left</td></tr>
+<tr><td>Q equals Kc</td><td>is at equilibrium</td><td>does not shift</td></tr></table>
+<p>Moles: before dividing, look at the numbers. If the mass is smaller than the molar mass, you have less than one mole.</p>
+<div class="eq">number of moles, n = <span class="frac"><span class="n">mass, m</span><span class="d">molar mass, M</span></span> &nbsp;&nbsp;&nbsp; concentration = <span class="frac"><span class="n">number of moles, n</span><span class="d">volume, V, in dm³</span></span></div>
+<table><tr><th>N</th><th>H</th></tr><tr><td>14</td><td>1</td></tr></table>
+<p style="font-size:12.5px;margin:0">molar mass (atomic mass, Ar) in g mol⁻¹</p></div>
+<h3><span class="qn">C1</span> Calculating Q <span class="mk">3 marks</span></h3>
+<div class="q gen" data-gen="n2o4"><div class="gbody"></div></div>
+<h3><span class="qn">C2</span> Moles and concentration <span class="mk">4 marks</span></h3>
+<div class="q gen" data-gen="nh3conc"><div class="gbody"></div></div>
+
+<h2>Part D Le Chatelier’s principle</h2>
+<div class="cheat"><div class="ct">Cheat sheet for Part D</div>
+<p><span class="gl" data-k="Le Chatelier's principle">Le Chatelier’s principle</span>: when a change in conditions is applied to a chemical reaction at equilibrium, the position of equilibrium shifts to the left or to the right in such a way that it counteracts (cancels) the change you applied.</p>
+<table><tr><th>Change applied</th><th>The position shifts</th></tr>
+<tr><td>Add a reactant</td><td>to the right, using up the reactant</td></tr>
+<tr><td>Remove a product</td><td>to the right, making more product</td></tr>
+<tr><td>Raise the pressure</td><td>towards the side with fewer gas molecules</td></tr>
+<tr><td>Raise the temperature</td><td>in the <span class="gl" data-k="endothermic">endothermic</span> direction</td></tr>
+<tr><td>Add a <span class="gl" data-k="catalyst">catalyst</span></td><td>does not shift; equilibrium is reached sooner</td></tr></table>
+<p>When the forward reaction is <span class="gl" data-k="exothermic">exothermic</span>, the backward reaction is endothermic. To count gas molecules, add up the numbers in front of the gases on each side of the equation.</p></div>
+<h3><span class="qn">D1</span> Predicting the shift <span class="mk">4 marks</span></h3>
+<div class="q fill" id="qd1" data-marks="4" data-part="D">
+<p>The Contact process makes sulfur trioxide in a closed system at equilibrium. The forward reaction is exothermic. You should decide how the position of equilibrium shifts after each change.</p>
+<div class="eq">2SO₂(g) + O₂(g) ⇌ 2SO₃(g)</div>
+<table class="dt">
+<tr><th style="width:55%">Change applied to the mixture at equilibrium</th><th>The position of equilibrium</th></tr>
+<tr><td class="l">The pressure is raised</td><td><select class="fi" data-set="shift" data-ans="right"></select></td></tr>
+<tr><td class="l">The temperature is raised</td><td><select class="fi" data-set="shift" data-ans="left"></select></td></tr>
+<tr><td class="l">SO₃ is removed as it forms</td><td><select class="fi" data-set="shift" data-ans="right"></select></td></tr>
+<tr><td class="l">A catalyst is added</td><td><select class="fi" data-set="shift" data-ans="none"></select></td></tr>
+</table>
+<details class="hint"><summary>Hint</summary><div>You could count the gas molecules on each side for the pressure change. For the temperature change, you could ask which direction is endothermic, because that direction takes in the extra heat.</div></details>
+<div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
+</div>
+
+<h2>Part E The Haber process</h2>
+<div class="cheat"><div class="ct">Cheat sheet for Part E</div>
+<div class="eq">N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</div>
+<ul>
+<li>The forward reaction is exothermic. There are 4 gas molecules on the left and 2 on the right.</li>
+<li>A <b>high pressure</b> shifts the position to the right. A <b>low temperature</b> also shifts it to the right, but the reaction is then very slow. The plant uses about 450 °C with an iron catalyst as a compromise.</li>
+<li>The gas from the reactor goes through a <b>condenser</b>. Ammonia turns to a liquid and is removed. This lowers Q below Kc, so more ammonia forms.</li>
+<li>The unreacted nitrogen and hydrogen are <span class="gl" data-k="recycle">recycled</span> to the reactor, so they are not wasted.</li>
+</ul></div>
+<h3><span class="qn">E1</span> The condenser and the recycle <span class="mk">1 mark</span></h3>
+<div class="q mcq" id="qe1" data-ans="d" data-marks="1" data-part="E" data-hint="You could think about what happens to Q when a product is removed." data-why="Removing liquid ammonia lowers Q below Kc, so the position shifts to the right and more ammonia forms. Recycling the unreacted gases uses them again.">
+<p>You should choose why the gas leaving the Haber reactor goes through a condenser and the unreacted gas is recycled.</p>
+<label class="opt"><input type="radio" value="a"> The condenser heats the gas so that the reaction is faster.</label>
+<label class="opt"><input type="radio" value="b"> The condenser makes the reaction irreversible.</label>
+<label class="opt"><input type="radio" value="c"> The condenser removes the iron catalyst from the gas.</label>
+<label class="opt"><input type="radio" value="d"> Removing ammonia keeps Q below Kc so more ammonia forms, and the recycled gas gets another pass through the reactor.</label>
+<div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
+</div>
+<h3><span class="qn">E2</span> Temperature and pressure <span class="mk">3 marks</span></h3>
+<div class="q gen" data-gen="haberslide"><div class="gbody"></div></div>
+
+<h2>Your score</h2>
+<div class="q" id="scorebox"></div>
+<div class="pf"><span>Science Department · Refined with AI</span><span class="pn"></span></div>
+</section>
+<div class="glossbox" style="display:none"><table class="gloss" id="gloss"></table></div>
+<script>
+/* ---------- Haber process flow model (no DOM) ---------- */
+const HABER = (function () {
+  const R = 0.08206; // dm3 atm / (K mol)
+  function KpHalf(T) { // atm^-1 for 1/2 N2 + 3/2 H2 -> NH3 (Gillespie-Beattie form)
+    const l = -2.691122 * Math.log10(T) - 5.519265e-5 * T + 1.848863e-7 * T * T + 2001.6 / T + 2.6899;
+    return Math.pow(10, l);
+  }
+  function Kp(T) { const k = KpHalf(T); return k * k; } // atm^-2
+  function Kc(T) { return Kp(T) * Math.pow(R * T, 2); } // dm6 mol^-2
+  function psatNH3(tc) { return Math.exp(11.85 - 2842 / (tc + 273.15)); } // atm
+  function kappa(Tc, P, cat) {
+    const T = Tc + 273.15, T0 = 723.15, Ea = 100000;
+    const k = 1.0 * Math.exp(-Ea / 8.314 * (1 / T - 1 / T0)) * Math.pow(P / 200, 0.5);
+    return cat ? k : k * 0.001;
+  }
+  function solveX(n1, n2, n3, KpP2) { // extent at equilibrium per mole of feed
+    const g = x => Math.pow(n3 + 2 * x, 2) * Math.pow(1 - 2 * x, 2) - KpP2 * (n1 - x) * Math.pow(n2 - 3 * x, 3);
+    let lo, hi;
+    if (g(0) <= 0) { lo = 0; hi = Math.min(n1, n2 / 3) * 0.999999; }
+    else { lo = -n3 / 2; hi = 0; }
+    for (let i = 0; i < 80; i++) {
+      const mid = (lo + hi) / 2;
+      // g increases with x (rises from negative to positive) when searching forward; bisection on sign
+      if (g(mid) <= 0) { if (g(0) <= 0) lo = mid; else lo = lo; if (g(0) > 0) { /* decomposition branch */ hi = mid; } }
+      else { if (g(0) <= 0) hi = mid; else lo = mid; }
+    }
+    return (lo + hi) / 2;
+  }
+  function run(o) { // o: {Tc, P, F, Tcond, cat}
+    const T = o.Tc + 273.15, kp = Kp(T), kc = Kc(T);
+    const yc = Math.min(0.5, psatNH3(o.Tcond) / o.P);
+    let yF = 0, x = 0, xeq = 0, f = 0, g = 0, r = 0, n1, n2, n3;
+    f = 1 - Math.exp(-kappa(o.Tc, o.P, o.cat) / (o.F / 100));
+    // If the gas from a clean 1 : 3 feed never reaches the condenser's saturation level, nothing condenses and nothing is made.
+    const xe0 = solveX(0.25, 0.75, 0, kp * o.P * o.P), x00 = f * xe0, y30 = 2 * x00 / (1 - 2 * x00);
+    const noLiq = y30 <= yc;
+    for (let it = 0; it < (noLiq ? 0 : 60); it++) {
+      n3 = yF; n1 = (1 - yF) / 4; n2 = 3 * (1 - yF) / 4;
+      xeq = solveX(n1, n2, n3, kp * o.P * o.P);
+      x = f * xeq;
+      g = (1 - yF) - 4 * x;
+      r = yc * g / (1 - yc);
+      yF = r;
+    }
+    if (noLiq) { xeq = xe0; x = x00; yF = 0; }
+    n3 = yF; n1 = (1 - yF) / 4; n2 = 3 * (1 - yF) / 4;
+    const tot = 1 - 2 * x;
+    const y1 = (n1 - x) / tot, y2 = (n2 - 3 * x) / tot, y3 = (n3 + 2 * x) / tot;
+    const Qp = (y3 * y3) / (y1 * Math.pow(y2, 3)) / (o.P * o.P);
+    const Qc = Qp * Math.pow(R * T, 2);
+    const yEq3 = (n3 + 2 * xeq) / (1 - 2 * xeq);
+    const prodKmol = noLiq ? 0 : o.F * 2 * x;               // kmol NH3 per hour
+    const tonnes = prodKmol * 17.03 / 1000;     // tonnes per hour
+    const rawCost = o.F * (Math.log(o.P) + 0.04 * (20 - o.Tcond));
+    return { T, kp, kc, yc, f, x, xeq, y1, y2, y3, yEq3, Qp, Qc, prodKmol, tonnes, rawCost,
+      conv: n1 > 0 ? x / n1 : 0, feedNH3: yF, fresh: noLiq ? 0 : o.F * 4 * x, recycle: noLiq ? o.F : o.F * (1 - 4 * x), noLiq, cost: rawCost / Math.max(tonnes, 1e-9) };
+  }
+  const REF = { Tc: 450, P: 200, F: 100, Tcond: -20, cat: true };
+  function costIndex(o) { const r = run(o), ref = run(REF); return 100 * r.cost / ref.cost; }
+  function best(grid) {
+    let b = null;
+    for (let Tc = 300; Tc <= 1000; Tc += 5) for (let P = 50; P <= 400; P += 10) for (let F = 50; F <= 500; F += 10) for (let Tcond = -40; Tcond <= 0; Tcond += 5) {
+      const r = run({ Tc, P, F, Tcond, cat: true });
+      if (!b || r.tonnes > b.tonnes) b = { Tc, P, F, Tcond, tonnes: r.tonnes };
+    }
+    return b;
+  }
+  function eqNH3(Tc, P) { const xe = solveX(0.25, 0.75, 0, Kp(Tc + 273.15) * P * P); return 2 * xe / (1 - 2 * xe); }
+  return { Kp, Kc, run, costIndex, best, REF, psatNH3, eqNH3 };
+})();
+
+/* ================= small chart helper (canvas) ================= */
+function niceStep(range, target) {
+  const raw = range / (target || 5), p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p;
+}
+function setupCanvas(cv, w, h, scale) {
+  scale = scale || 2; cv.width = w * scale; cv.height = h * scale;
+  const ctx = cv.getContext('2d'); ctx.setTransform(scale, 0, 0, scale, 0, 0); return ctx;
+}
+/* o: {x0,x1,y0,y1, series:[{pts,color,dash,w,label,fill}], vlines:[{x,label,color,dash}], hlines:[{y,label,color,dash}],
+       xlabel, ylabel, y2:{y0,y1,label,series}, marker:{x,color} , xticks, yticks } */
+function drawChart(ctx, W, H, o) {
+  const L = 48, R = o.y2 ? 52 : 14, T = 12, B = 38, pw = W - L - R, ph = H - T - B;
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  const X = x => L + (x - o.x0) / (o.x1 - o.x0) * pw, Y = y => T + ph - (y - o.y0) / (o.y1 - o.y0) * ph;
+  ctx.font = '11px "Century Gothic","Gill Sans",Helvetica,Arial,sans-serif'; ctx.lineWidth = 1; ctx.strokeStyle = '#ddd'; ctx.fillStyle = '#333';
+  const xs = o.xstep || niceStep(o.x1 - o.x0, 7), ys = o.ystep || niceStep(o.y1 - o.y0, 5);
+  ctx.textAlign = 'center';
+  for (let x = Math.ceil(o.x0 / xs) * xs; x <= o.x1 + 1e-9; x += xs) { ctx.beginPath(); ctx.moveTo(X(x), T); ctx.lineTo(X(x), T + ph); ctx.stroke(); ctx.fillText(String(Math.round(x * 100) / 100), X(x), T + ph + 14); }
+  ctx.textAlign = 'right';
+  for (let y = Math.ceil(o.y0 / ys) * ys; y <= o.y1 + 1e-9; y += ys) { ctx.beginPath(); ctx.moveTo(L, Y(y)); ctx.lineTo(L + pw, Y(y)); ctx.stroke(); ctx.fillText(String(Math.round(y * 1000) / 1000), L - 5, Y(y) + 4); }
+  if (o.y2) { const y2s = o.y2.step || niceStep(o.y2.y1 - o.y2.y0, 5); ctx.textAlign = 'left'; ctx.fillStyle = o.y2.color || '#333'; for (let y = Math.ceil(o.y2.y0 / y2s) * y2s; y <= o.y2.y1 + 1e-9; y += y2s) { const yy = T + ph - (y - o.y2.y0) / (o.y2.y1 - o.y2.y0) * ph; ctx.fillText(String(Math.round(y * 1000) / 1000), L + pw + 5, yy + 4); } }
+  ctx.strokeStyle = '#111'; ctx.lineWidth = 1.2; ctx.strokeRect(L, T, pw, ph);
+  ctx.save(); ctx.beginPath(); ctx.rect(L, T, pw, ph); ctx.clip();
+  const drawSeries = (s, mapY) => {
+    if (!s.pts || !s.pts.length) return;
+    ctx.beginPath(); ctx.lineWidth = s.w || 2; ctx.strokeStyle = s.color; ctx.setLineDash(s.dash || []);
+    let pen = false; s.pts.forEach(p => { if (p[1] === null || isNaN(p[1])) { pen = false; return; } const px = X(p[0]), py = mapY(p[1]); if (!pen) { ctx.moveTo(px, py); pen = true; } else ctx.lineTo(px, py); });
+    ctx.stroke(); ctx.setLineDash([]);
+  };
+  (o.series || []).forEach(s => drawSeries(s, Y));
+  if (o.y2) o.y2.series.forEach(s => drawSeries(s, y => T + ph - (y - o.y2.y0) / (o.y2.y1 - o.y2.y0) * ph));
+  (o.hlines || []).forEach(h => { ctx.strokeStyle = h.color || '#111'; ctx.lineWidth = 1.3; ctx.setLineDash(h.dash || [6, 4]); ctx.beginPath(); ctx.moveTo(L, Y(h.y)); ctx.lineTo(L + pw, Y(h.y)); ctx.stroke(); ctx.setLineDash([]); if (h.label) { ctx.fillStyle = h.color || '#111'; ctx.textAlign = 'left'; ctx.fillText(h.label, L + 5, Y(h.y) - 4); } });
+  (o.vlines || []).forEach(v => { if (v.x < o.x0 || v.x > o.x1) return; ctx.strokeStyle = v.color || '#555'; ctx.lineWidth = 1.2; ctx.setLineDash(v.dash || [4, 3]); ctx.beginPath(); ctx.moveTo(X(v.x), T); ctx.lineTo(X(v.x), T + ph); ctx.stroke(); ctx.setLineDash([]); if (v.label) { ctx.fillStyle = v.color || '#333'; ctx.textAlign = 'left'; ctx.save(); ctx.translate(X(v.x) + 3, T + 10 + (v.dy || 0)); ctx.fillText(v.label, 0, 0); ctx.restore(); } });
+  ctx.restore();
+  // legend
+  let lx = L + 8, ly = T + ph + 30; ctx.textAlign = 'left';
+  const leg = (o.series || []).concat(o.y2 ? o.y2.series : []).filter(s => s.label);
+  ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.fillText(o.xlabel || '', L + pw / 2, H - 4);
+  ctx.save(); ctx.translate(11, T + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText(o.ylabel || '', 0, 0); ctx.restore();
+  if (o.y2) { ctx.save(); ctx.translate(W - 8, T + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillStyle = o.y2.color || '#111'; ctx.fillText(o.y2.label || '', 0, 0); ctx.restore(); }
+  // legend box top-right inside
+  let wmax = 0; leg.forEach(s => { wmax = Math.max(wmax, ctx.measureText(s.label).width); });
+  if (leg.length) { const bw = wmax + 38, bh = leg.length * 15 + 6, bx = L + pw - bw - 6, by = T + 6; ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(bx, by, bw, bh); ctx.strokeStyle = '#999'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, bh);
+    leg.forEach((s, i) => { const yy = by + 12 + i * 15; ctx.strokeStyle = s.color; ctx.lineWidth = 2.2; ctx.setLineDash(s.dash || []); ctx.beginPath(); ctx.moveTo(bx + 5, yy - 3); ctx.lineTo(bx + 26, yy - 3); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#111'; ctx.textAlign = 'left'; ctx.fillText(s.label, bx + 31, yy); }); }
+  if (o.marker) { ctx.strokeStyle = o.marker.color || '#111'; ctx.lineWidth = 1.5; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(X(o.marker.x), T); ctx.lineTo(X(o.marker.x), T + ph); ctx.stroke(); ctx.setLineDash([]); }
+}
+/* ================= worksheet framework ================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const frac = (n, d) => '<span class="frac"><span class="n">' + n + '</span><span class="d">' + d + '</span></span>';
+function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function numStr(x, sf) { sf = sf || 4; if (x === 0) return '0'; let s = Number(x.toPrecision(sf)); return String(s); }
+function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+const WS = { seeds: {}, snap: {}, kc: null, rows: { ab: [], haber: [] }, sims: {} };
+
+/* ---------- option lists for the drop-down answers ---------- */
+const OPTS = {
+  pc: [['physical', 'a physical change'], ['chemical', 'a chemical change']],
+  cond: [['heat', 'Heating'], ['cool', 'Cooling'], ['water', 'Adding a drop of water'], ['open', 'Opening the bottle'], ['reseal', 'Resealing the bottle']],
+  colour: [['blue', 'blue'], ['white', 'white']],
+  endo: [['endothermic', 'endothermic'], ['exothermic', 'exothermic']],
+  shift: [['right', 'shifts to the right'], ['left', 'shifts to the left'], ['none', 'does not shift']],
+  qcmp: [['lt', 'Q is less than Kc'], ['gt', 'Q is greater than Kc'], ['eq', 'Q equals Kc'], ['chg', 'The value of Kc itself changes']],
+  qcmp3: [['lt', 'Q is less than Kc'], ['gt', 'Q is greater than Kc'], ['eq', 'Q equals Kc']],
+  lessmore: [['less', 'less than one (sensible)'], ['more', 'more than one (check)']],
+  fr: [['system', 'system'], ['equilibrium', 'chemical equilibrium'], ['outside', 'a cause from outside the system'], ['inside', 'changes inside the system'], ['opposite', 'of the opposite kind (opposite direction)'], ['conditions', 'its temperature, its pressure, its concentration']]
+};
+function fillSelects(root) {
+  $$('select[data-set]', root).forEach(s => {
+    if (s.options.length) return;
+    s.add(new Option('choose…', ''));
+    (OPTS[s.dataset.set] || []).forEach(o => s.add(new Option(o[1], o[0])));
+  });
+}
+
+/* ---------- glossary and tool-tips ---------- */
+const GL = {
+  'reversible reaction': 'A reaction in which the products can react to form the reactants again. It is written with the symbol ⇌.',
+  'closed system': 'A system in which no matter enters or leaves. Energy as heat can still pass through the walls.',
+  'open system': 'A system in which matter can enter or leave, for example a gas escaping into the air.',
+  'dynamic equilibrium': 'The state of a reversible reaction in a closed system in which the forward and reverse reactions continue at the same rate, so the amounts of all the substances stay constant.',
+  'position of equilibrium': 'The proportions of reactants and products in the mixture at equilibrium. “To the right” means mostly products; “to the left” means mostly reactants.',
+  'reaction quotient': 'Q: the value of the Kc expression worked out for the concentrations at any moment, whether or not the mixture is at equilibrium.',
+  'equilibrium constant': 'Kc: the value that Q takes at equilibrium. At one temperature it has one fixed value, whatever the starting mixture.',
+  "Le Chatelier's principle": 'When a change in conditions is applied to a chemical reaction at equilibrium, the position of equilibrium shifts to the left or to the right in such a way that it counteracts (cancels) the change you applied.',
+  'catalyst': 'A substance that speeds up the forward and the reverse reactions equally. It does not change the position of equilibrium or the value of Kc.',
+  'endothermic': 'A reaction that takes in heat from the surroundings.',
+  'exothermic': 'A reaction that gives out heat to the surroundings.',
+  'recycle': 'To return unreacted gases to the reactor so that they can react on a later pass.'
+};
+(function glossary() {
+  const t = $('#gloss'); if (!t) return;
+  Object.keys(GL).forEach(k => { const tr = document.createElement('tr'); tr.innerHTML = '<td>' + k + '</td><td>' + GL[k] + '</td>'; t.appendChild(tr); });
+  const tip = $('#tip');
+  function show(el) { const r = el.getBoundingClientRect(); tip.textContent = GL[el.dataset.k] || ''; tip.style.display = 'block'; const w = tip.offsetWidth; let x = Math.min(window.innerWidth - w - 8, Math.max(8, r.left)); let y = r.bottom + 6; if (y + tip.offsetHeight > window.innerHeight - 8) y = r.top - tip.offsetHeight - 6; tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+  function hide() { tip.style.display = 'none'; }
+  $$('.gl').forEach(el => { el.tabIndex = 0; el.addEventListener('mouseenter', () => show(el)); el.addEventListener('mouseleave', hide); el.addEventListener('focus', () => show(el)); el.addEventListener('blur', hide); el.addEventListener('click', e => { e.stopPropagation(); show(el); }); });
+  document.addEventListener('click', hide);
+})();
+
+/* ---------- date in the running head ---------- */
+
+
+/* ---------- question generators (fresh numbers each time) ---------- */
+function inp(ans, extra) { return '<input class="fi" type="text" data-ans="' + ans + '" ' + (extra || '') + '>'; }
+function sel(set, ans) { return '<select class="fi" data-set="' + set + '" data-ans="' + ans + '"></select>'; }
+Object.assign(OPTS, {
+  moreless: [['more', 'more than one mole'], ['less', 'less than one mole']],
+  updown: [['rises', 'rises'], ['falls', 'falls'], ['same', 'stays the same']]
+});
+const GENDRAW = {};
+const mk = (n, part) => ' data-marks="' + n + '" data-part="' + part + '"';
+const chkrow = '<div class="row"><button class="btn chk">Check</button><button class="btn newn noprint">New numbers</button><span class="fb"></span></div>';
+function setFrac(el, f) { el.dataset.frac = f; if (el.dataset.first === undefined) el.dataset.first = f; }
+
+/* B1: graph of a closed A <=> B system */
+function bparams(rng) {
+  const p = pick(rng, [[1.0, 4], [1.0, 1.5], [0.8, 3], [1.2, 3], [1.2, 2], [0.6, 2], [1.2, 0.5]]);
+  const lam = pick(rng, [0.06, 0.08, 0.10, 0.12]);
+  const A0 = p[0], K = p[1], Aeq = A0 / (1 + K), Beq = A0 - Aeq;
+  return { A0, K, lam, Aeq, Beq, t: Math.log(50) / lam };
+}
+const GENS = {
+  eqgraph: function (rng) {
+    const q = bparams(rng);
+    return '<div class="fill"' + mk(4, 'B') + '>' +
+      '<p>A closed flask starts with only substance A. The reversible reaction A ⇌ B takes place at one temperature. The graph shows the concentration of each substance as time passes. You should read the graph to complete each answer.</p>' +
+      '<div class="legend"><span><i style="background:#1f5fbf"></i>substance A</span><span><i style="background:#c0392b"></i>substance B</span></div>' +
+      '<canvas class="gr eqg" width="1360" height="340" aria-label="Graph of the concentrations of A and B against time"></canvas>' +
+      '<p>The concentration of A at equilibrium is ' + inp(q.Aeq, 'data-abs="0.025"') + ' mol dm⁻³.</p>' +
+      '<p>The concentration of B at equilibrium is ' + inp(q.Beq, 'data-abs="0.025"') + ' mol dm⁻³.</p>' +
+      '<div class="eq">reaction quotient, Q = ' + frac('concentration of B', 'concentration of A') + ' = ' + inp(q.K, 'data-tol="0.06"') + '</div>' +
+      '<p>The two lines first become level at about ' + inp(q.t, 'data-abs="12"') + ' s.</p>' +
+      '<details class="hint"><summary>Hint</summary><div>You could find the part of each line that is flat and read across to the vertical axis. For the time, you could find where both lines stop changing and read down to the horizontal axis. Your two readings from the vertical axis go into the fraction for Q.</div></details>' +
+      chkrow + '</div>';
+  },
+  n2o4: function (rng) {
+    const c1 = pick(rng, [0.10, 0.20, 0.30, 0.40]), c2 = pick(rng, [0.05, 0.10, 0.20, 0.40]);
+    const Q = c1 * c1 / c2, f = pick(rng, [0.5, 2, 4, 0.25, 3, 1]), Kc = Q * f;
+    const cmp = f > 1 ? 'lt' : (f < 1 ? 'gt' : 'eq'), dir = f > 1 ? 'right' : (f < 1 ? 'left' : 'none');
+    return '<div class="fill"' + mk(3, 'C') + '>' +
+      '<p>Dinitrogen tetroxide changes to nitrogen dioxide in a closed flask.</p>' +
+      '<div class="eq">N₂O₄(g) ⇌ 2NO₂(g)</div>' +
+      '<p>At one moment the concentration of NO₂ is <b>' + c1.toFixed(2) + '</b> mol dm⁻³ and the concentration of N₂O₄ is <b>' + c2.toFixed(2) + '</b> mol dm⁻³. At this temperature the equilibrium constant, Kc, is <b>' + numStr(Kc, 3) + '</b> mol dm⁻³. You should calculate Q and decide which way the mixture changes.</p>' +
+      '<div class="eq">reaction quotient, Q = ' + frac('(concentration of NO₂)²', 'concentration of N₂O₄') + '</div>' +
+      '<div class="eq">reaction quotient, Q = ' + frac('(' + c1.toFixed(2) + ')²', c2.toFixed(2)) + ' = ' + inp(Q, 'data-tol="0.02" style="width:6em"') + ' mol dm⁻³</div>' +
+      '<p>Q compared with Kc: ' + sel('qcmp3', cmp) + '</p>' +
+      '<p>For this mixture the position of equilibrium ' + sel('shift', dir) + '.</p>' +
+      '<details class="hint"><summary>Hint</summary><div>You could square the concentration of NO₂ first, then use the fraction button on your calculator. Because the equation has 2NO₂, the concentration of NO₂ is squared. You could then use the table in the cheat sheet to turn the comparison into a direction.</div></details>' +
+      chkrow + '</div>';
+  },
+  nh3conc: function (rng) {
+    const m = pick(rng, [4.25, 8.5, 12.75, 34, 51, 68]), V = pick(rng, [2, 4, 5, 10]);
+    const n = m / 17, cc = n / V;
+    return '<div class="fill"' + mk(4, 'C') + '>' +
+      '<p>A closed flask of volume <b>' + V + ' dm³</b> holds <b>' + m + ' g</b> of ammonia, NH₃, at equilibrium. You should find the concentration of ammonia.</p>' +
+      '<p>Step 1. The molar mass of NH₃ is ' + inp(17, 'data-tol="0" style="width:4em"') + ' g mol⁻¹.</p>' +
+      '<p>Step 2. Think carefully before calculating. Are you given more than one mole, or less than one mole, just looking at the numbers given? ' + sel('moreless', n > 1 ? 'more' : 'less') + '</p>' +
+      '<p>Step 3. Calculate the number of moles.</p>' +
+      '<div class="eq">number of moles, n = ' + frac('mass, m', 'molar mass, M') + '</div>' +
+      '<div class="eq">number of moles, n = ' + frac(m, 17) + ' = ' + inp(n, 'data-tol="0.02"') + ' mol</div>' +
+      '<p>Step 4. Calculate the concentration of NH₃.</p>' +
+      '<div class="eq">concentration, in mol dm⁻³ = ' + frac('number of moles, n', 'volume, V, in dm³') + '</div>' +
+      '<div class="eq">concentration of NH₃ = ' + frac(numStr(n), V) + ' = ' + inp(cc, 'data-tol="0.03" style="width:6em"') + ' mol dm⁻³</div>' +
+      '<details class="hint"><summary>Hint</summary><div>You could use the fraction button for the number of moles, then use it again with the volume. If the mass is smaller than the molar mass, you are given less than one mole.</div></details>' +
+      chkrow + '</div>';
+  },
+  haberslide: function (rng) {
+    const T = pick(rng, [350, 400, 500, 550, 600]), P = pick(rng, [100, 150, 250, 300, 350, 400]);
+    const y = HABER.eqNH3(T, P) * 100;
+    return '<div class="fill"' + mk(3, 'E') + '>' +
+      '<p>The simulation shows the percentage of ammonia in the equilibrium mixture for N₂ + 3H₂ ⇌ 2NH₃ with an iron catalyst. You should move the sliders to answer.</p>' +
+      '<div class="simbox"><div class="sh">Simulation: ammonia at equilibrium</div>' +
+      '<div class="controls"><label>Temperature <input type="range" class="sT" min="300" max="700" step="50" value="450"> <span class="vT">450 °C</span></label>' +
+      '<label>Pressure <input type="range" class="sP" min="50" max="400" step="50" value="200"> <span class="vP">200 atm</span></label></div>' +
+      '<div style="margin-top:6px">Ammonia in the equilibrium mixture: <b class="vY">–</b> %</div><div class="bar"><i class="barfill"></i></div></div>' +
+      '<p>Set the temperature to <b>' + T + ' °C</b> and the pressure to <b>' + P + ' atm</b>. The percentage of ammonia at equilibrium is ' + inp(y, 'data-abs="0.4"') + ' %.</p>' +
+      '<p>At a constant pressure, when the temperature rises the percentage of ammonia at equilibrium ' + sel('updown', 'falls') + '.</p>' +
+      '<p>At a constant temperature, when the pressure rises the percentage of ammonia at equilibrium ' + sel('updown', 'rises') + '.</p>' +
+      '<details class="hint"><summary>Hint</summary><div>You could change one slider at a time and watch the green bar. The readout shows the percentage to one decimal place.</div></details>' +
+      chkrow + '</div>';
+  }
+};
+GENDRAW.eqgraph = function (body, rng) {
+  const q = bparams(rng), cv = $('.eqg', body), g = setupCanvas(cv, 680, 170), a = [], b = [];
+  for (let t = 0; t <= 100; t += 2) { const d = Math.exp(-q.lam * t); a.push([t, q.Aeq + (q.A0 - q.Aeq) * d]); b.push([t, q.Beq * (1 - d)]); }
+  drawChart(g, 680, 170, { x0: 0, x1: 100, xstep: 10, y0: 0, y1: Math.ceil(q.A0 * 10) / 10, ystep: 0.2, xlabel: 'time (s)', ylabel: 'concentration (mol dm⁻³)',
+    series: [{ pts: a, color: '#1f5fbf', w: 2.4 }, { pts: b, color: '#c0392b', w: 2.4 }] });
+};
+GENDRAW.haberslide = function (body) {
+  const sT = $('.sT', body), sP = $('.sP', body);
+  function upd() { const T = +sT.value, P = +sP.value, y = HABER.eqNH3(T, P) * 100; $('.vT', body).textContent = T + ' °C'; $('.vP', body).textContent = P + ' atm'; $('.vY', body).textContent = y.toFixed(1); $('.barfill', body).style.width = Math.min(100, y) + '%'; }
+  sT.addEventListener('input', upd); sP.addEventListener('input', upd); upd();
+};
+
+/* score and progress */
+const PARTS = { A: 'A Reversible reactions', B: 'B Equilibrium in a closed system', C: 'C Q, Kc and moles', D: 'D Le Chatelier’s principle', E: 'E The Haber process' };
+const r1 = x => Number(x.toFixed(1));
+function progress() {
+  const comps = $$('.mcq, .fill'), parts = {}; let cur = 0, first = 0, tot = 0;
+  comps.forEach(c => {
+    const m = +c.dataset.marks || 0, p = c.dataset.part || 'A'; tot += m; const o = parts[p] || (parts[p] = { t: 0, c: 0, f: 0 }); o.t += m;
+    if (c.dataset.frac !== undefined) { o.n = (o.n || 0) + 1; const fr = +c.dataset.frac, f1 = +c.dataset.first; o.c += m * fr; cur += m * fr; o.f += m * f1; first += m * f1; }
+  });
+  const pr = $('#prog'); if (pr) pr.textContent = 'Score: ' + r1(cur) + ' of ' + tot + ' marks';
+  const sb = $('#scorebox'); if (!sb) return;
+  let h = '<table class="score"><tr><th>Part</th><th>Marks now</th><th>Marks on first attempts</th><th>Out of</th></tr>';
+  Object.keys(PARTS).forEach(k => { const o = parts[k] || { t: 0, c: 0, f: 0 }; h += '<tr><td>' + PARTS[k] + '</td><td class="r">' + r1(o.c) + '</td><td class="r">' + r1(o.f) + '</td><td class="r">' + o.t + '</td></tr>'; });
+  h += '<tr><th>Total</th><th>' + r1(cur) + '</th><th>' + r1(first) + '</th><th>' + tot + '</th></tr></table>';
+  const weak = Object.keys(PARTS).filter(k => parts[k] && parts[k].n && parts[k].c < 0.7 * parts[k].t).map(k => PARTS[k]);
+  h += '<p style="margin-top:8px">' + (weak.length ? 'You could read the cheat sheet again for: ' + weak.join('; ') + '.' : (cur >= tot ? 'Full marks.' : 'You could keep going with the questions you have not yet checked.')) + '</p>';
+  sb.innerHTML = h;
+}
+
+/* timer: a guide only, nothing locks */
+(function () {
+  let left = 1200, run = null; const tm = $('#tm'), go = $('#tmGo'), box = $('.timer');
+  const show = () => { const m = Math.floor(left / 60), s = left % 60; tm.textContent = (left < 0 ? '+' : '') + String(Math.abs(m)).padStart(2, '0') + ':' + String(Math.abs(s)).padStart(2, '0'); box.classList.toggle('warn', left <= 300); };
+  function tick() { left--; if (left < 0) { tm.textContent = 'Time is up'; box.classList.add('warn'); clearInterval(run); run = null; go.textContent = 'Start timer'; return; } show(); }
+  go.onclick = () => { if (run) { clearInterval(run); run = null; go.textContent = 'Start timer'; } else { run = setInterval(tick, 1000); go.textContent = 'Pause timer'; } };
+  $('#tmReset').onclick = () => { clearInterval(run); run = null; left = 1200; go.textContent = 'Start timer'; show(); };
+  show();
+})();
+
+function renderGen(el) {
+  const name = el.dataset.gen;
+  if (WS.seeds[name] === undefined) WS.seeds[name] = Math.floor(Math.random() * 1e9);
+  const body = $('.gbody', el);
+  body.innerHTML = GENS[name](mulberry(WS.seeds[name]));
+  fillSelects(body);
+  if (GENDRAW[name]) GENDRAW[name](body, mulberry(WS.seeds[name]));
+  const nb = $('.newn', body);
+  if (nb) nb.onclick = () => { WS.seeds[name] = Math.floor(Math.random() * 1e9); renderGen(el); finish(true); };
+}
+
+/* ---------- components ---------- */
+let uid = 0;
+const SRC = {
+  plateauT: () => WS.sims.s1 ? WS.sims.s1.plateauT() : null,
+  'snapA.dSO2': () => snapVal('A', s => s.start[0] - s.now[0]),
+  'snapA.dO2': () => snapVal('A', s => s.start[1] - s.now[1]),
+  'snapA.dSO3': () => snapVal('A', s => s.now[2] - s.start[2]),
+  'snapA.Q': () => snapVal('A', s => s.Q),
+  'snapB.Q': () => snapVal('B', s => s.Q),
+  bestRow: () => {
+    const r = WS.rows.haber.filter(x => x.P === 200 && x.F === 100 && x.C === -20 && x.cat);
+    if (!r.length) return null; let b = r[0]; r.forEach(x => { if (x.tph > b.tph) b = x; }); return b.T;
+  }
+};
+function snapVal(k, f) { const s = WS.snap[k]; if (!s || s.dirty) return null; const v = f(s); return v; }
+function getAns(i) {
+  if (i.dataset.src) { const f = SRC[i.dataset.src]; return f ? f() : null; }
+  return i.dataset.ans === undefined ? null : i.dataset.ans;
+}
+function ansText(i, a) {
+  if (i.tagName === 'SELECT') { const o = Array.from(i.options).find(o => o.value === String(a)); return o ? o.text : a; }
+  if (i.type === 'checkbox') return a === '1' ? 'tick' : 'leave empty';
+  return numStr(Number(a), 4);
+}
+function initMCQ(el) {
+  const multi = el.hasAttribute('data-multi'), name = 'm' + (++uid);
+  $$('input', el).forEach(i => { i.type = multi ? 'checkbox' : 'radio'; if (!multi) i.name = name; });
+  el._tries = 0;
+  $('.chk', el).onclick = () => checkMCQ(el, false);
+}
+function checkMCQ(el, silent) {
+  const fb = $('.fb', el), ans = el.dataset.ans.split(',').sort(), sel = $$('input', el).filter(i => i.checked).map(i => i.value).sort();
+  if (!sel.length) { fb.textContent = 'Choose an answer first.'; return; }
+  const ok = sel.join(',') === ans.join(',');
+  el.dataset.ok = ok ? '1' : '0'; setFrac(el, ok ? 1 : 0);
+  if (!silent) el._tries++;
+  $$('label.opt', el).forEach(l => { const i = $('input', l); l.classList.remove('good', 'bad', 'key'); if (i.checked) l.classList.add(ans.includes(i.value) ? 'good' : 'bad'); });
+  if (ok) fb.innerHTML = '<b class="ok">✓ Correct.</b> ' + (el.dataset.why || '');
+  else {
+    fb.innerHTML = '<span class="no">✗ Not yet.</span> ' + (el.dataset.hint || '');
+    if (el._tries >= 2) {
+      const b = document.createElement('button'); b.className = 'btn small noprint'; b.textContent = 'Show the answer'; b.style.marginLeft = '8px';
+      b.onclick = () => { $$('label.opt', el).forEach(l => { if (ans.includes($('input', l).value)) l.classList.add('key'); }); fb.innerHTML = '<b>Answer:</b> the outlined choice. ' + (el.dataset.why || ''); };
+      fb.appendChild(b);
+    }
+  }
+  progress();
+}
+function initFill(el) {
+  el._tries = 0;
+  fillSelects(el);
+  $$('input.fi[type=text]', el).forEach(i => { i.setAttribute('inputmode', 'decimal'); i.autocomplete = 'off'; });
+  const b = $('.chk', el); if (b) b.onclick = () => checkFill(el, false);
+}
+function checkFill(el, silent) {
+  if (el.classList.contains('challenge')) return checkChallenge(el, silent);
+  const fb = $('.fb', el);
+  if (el.id === 'q31' && WS.rows.ab.filter(r => r.temp === 'cool').length < 4) { fb.innerHTML = '<span class="no">You should record at least four runs at the lower temperature first.</span>'; return; }
+  if (!$$('.fi', el).length) { fb.textContent = 'There is nothing to check yet.'; return; }
+  if (!silent && !$$('.fi', el).some(i => i.tagName === 'SELECT' ? i.value !== '' : (i.type === 'checkbox' ? i.checked : i.value.trim() !== ''))) { fb.innerHTML = '<span class="no">You should answer before you press Check.</span>'; return; }
+  let tot = 0, good = 0, missing = false, bad = [];
+  $$('.ansr', el).forEach(a => a.remove());
+  $$('.fi', el).forEach(i => {
+    const a = getAns(i); i.classList.remove('good', 'bad');
+    if (a === null) { missing = true; return; }
+    tot++;
+    let ok;
+    if (i.type === 'checkbox') ok = (i.checked ? '1' : '0') === String(a);
+    else if (i.tagName === 'SELECT') ok = i.value === String(a);
+    else {
+      const v = parseFloat(String(i.value).replace(',', '.')), x = parseFloat(a);
+      const abs = i.dataset.abs !== undefined ? parseFloat(i.dataset.abs) : null, tol = i.dataset.tol !== undefined ? parseFloat(i.dataset.tol) : 0.01;
+      ok = !isNaN(v) && (abs !== null ? Math.abs(v - x) <= abs + 1e-9 : Math.abs(v - x) <= Math.abs(x) * tol + 1e-9);
+    }
+    if (i.type !== 'checkbox' || i.checked || String(a) === '1') i.classList.add(ok ? 'good' : 'bad');
+    if (ok) good++; else bad.push([i, a]);
+  });
+  if (missing) { fb.innerHTML = '<span class="no">This question uses a reading from a simulation that you have not made yet.</span> You should complete the run or the snapshot, then press Check again.'; if (!tot) return; }
+  if (!silent) el._tries++;
+  el.dataset.ok = (good === tot && !missing) ? '1' : '0'; if (tot) setFrac(el, good / tot);
+  if (good === tot && !missing) fb.innerHTML = '<b class="ok">✓ All ' + tot + ' answers are correct.</b>';
+  else {
+    fb.innerHTML = (missing ? fb.innerHTML + '<br>' : '') + '<span class="no">' + good + ' of ' + tot + ' correct.</span> Look at the boxes outlined in red and read the hint.';
+    if (el._tries >= 2) {
+      const b = document.createElement('button'); b.className = 'btn small noprint'; b.textContent = 'Show the answers'; b.style.marginLeft = '8px';
+      b.onclick = () => bad.forEach(p => { const s = document.createElement('span'); s.className = 'ansr'; s.textContent = '(' + ansText(p[0], p[1]) + ')'; p[0].insertAdjacentElement('afterend', s); });
+      fb.appendChild(b);
+    }
+  }
+  progress();
+}
+function initOpen(el) {
+  const b = $('.cmpb', el), fb = $('.fb', el);
+  const md = $('details.model', el); if (md) { md.style.display = 'none'; }
+  b.onclick = () => compareOpen(el, false);
+}
+function compareOpen(el, silent, saved) {
+  const fb = $('.fb', el), txt = $('textarea', el).value, words = txt.trim().split(/\s+/).filter(Boolean).length;
+  if (words < 10 && !silent) { fb.innerHTML = '<span class="no">You should write a few sentences first.</span> At least 10 words are needed for a comparison.'; return; }
+  const keys = JSON.parse(el.dataset.keys), box = $('.keys', el);
+  box.innerHTML = '<div><b>Key ideas.</b> A tick means the check found the idea in your answer. You can tick or untick a box yourself if you used different words.</div>';
+  keys.forEach((k, idx) => {
+    let found = false; try { found = new RegExp(k[1], 'i').test(txt); } catch (e) { }
+    const l = document.createElement('label'); const c = document.createElement('input'); c.type = 'checkbox'; c.className = 'keybox'; c.checked = saved ? !!saved[idx] : found;
+    l.appendChild(c); l.appendChild(document.createTextNode(' ' + k[0])); box.appendChild(l);
+    c.onchange = () => { };
+  });
+  const note = document.createElement('div'); note.className = 'note'; note.textContent = 'Compare your answer with the model answer, then add any missing idea to your own answer.'; box.appendChild(note);
+  box.style.display = 'block';
+  const md = $('details.model', el); if (md) md.style.display = '';
+  el.dataset.cmp = '1'; fb.innerHTML = '';
+  progress();
+}
+const CHALLENGE = { best: null };
+function checkChallenge(el, silent) {
+  const fb = $('.fb', el), v = id => parseFloat(String($('#' + id).value).replace(',', '.'));
+  const o = { Tc: v('c_T'), P: v('c_P'), F: v('c_F'), Tcond: v('c_C'), cat: true };
+  if ([o.Tc, o.P, o.F, o.Tcond].some(isNaN)) { fb.innerHTML = '<span class="no">You should fill in all four settings.</span>'; return; }
+  if (o.Tc < 300 || o.Tc > 1000 || o.P < 50 || o.P > 400 || o.F < 50 || o.F > 500 || o.Tcond < -40 || o.Tcond > 0) { fb.innerHTML = '<span class="no">One setting is outside the range of the sliders.</span> Temperature 300 to 1000, pressure 50 to 400, flow 50 to 500, condenser −40 to 0.'; return; }
+  if (!CHALLENGE.best) { let b = 0; for (let T = 300; T <= 1000; T += 5) { const r = HABER.run({ Tc: T, P: 400, F: 500, Tcond: -40, cat: true }); if (r.tonnes > b) b = r.tonnes; } CHALLENGE.best = b; }
+  const r = HABER.run(o), pct = 100 * r.tonnes / CHALLENGE.best;
+  if (!silent) el._tries = (el._tries || 0) + 1;
+  const ok = pct >= 95; el.dataset.ok = ok ? '1' : '0';
+  fb.innerHTML = (ok ? '<b class="ok">✓ Excellent.</b> ' : '<span class="no">✗ Not yet at 95 %.</span> ') + 'Your settings make <b>' + r.tonnes.toFixed(2) + ' tonnes of ammonia per hour</b>, which is <b>' + pct.toFixed(0) + ' %</b> of the best that the model allows (' + CHALLENGE.best.toFixed(2) + ' tonnes per hour). ' + (ok ? '' : 'You could push the pressure, the flow and the condenser towards the ends of their ranges, then search for the best temperature again.');
+  progress();
+}
+
+
+/* ---------- save and retrieve ---------- */
+const LSKEY = 'wsReversiblePracticeTest_v1';
+function assignSids() { $$('.page input, .page select, .page textarea').forEach((e, i) => { if (!e.closest('.controls') && !e.closest('.nosave')) e.dataset.sid = 'f' + i; }); $$('.mcq,.fill,.open').forEach((c, i) => c.dataset.cid = 'c' + i); }
+function collect() {
+  const fields = {}; $$('[data-sid]').forEach(e => { fields[e.dataset.sid] = (e.type === 'checkbox' || e.type === 'radio') ? e.checked : e.value; });
+  const checked = $$('[data-cid]').filter(c => c.dataset.ok !== undefined || c.dataset.cmp === '1').map(c => c.dataset.cid);
+  const keys = {}; $$('.open').forEach(o => { keys[o.dataset.cid] = $$('.keybox', o).map(k => k.checked); });
+  const rowsState = { ab: WS.rows.ab.map(r => Object.assign({}, r)), haber: WS.rows.haber.map(r => Object.assign({}, r)) };
+  const firsts = {}; $$('[data-cid]').forEach(c => { if (c.dataset.first !== undefined) firsts[c.dataset.cid] = c.dataset.first; });
+  return { v: 1, firsts, saved: new Date().toISOString(), seeds: WS.seeds, fields, checked, keys, rows: rowsState, snap: WS.snap, kc: WS.kc };
+}
+function apply(d) {
+  WS.seeds = d.seeds || {}; $$('.gen').forEach(renderGen);
+  WS.rows.ab = (d.rows && d.rows.ab) || []; WS.rows.haber = (d.rows && d.rows.haber) || []; WS.snap = d.snap || {}; WS.kc = d.kc || null;
+  if (WS.sims.rebuild) WS.sims.rebuild();
+  finish(false);
+  $$('.mcq,.fill,.open').forEach(initOnce);
+  assignSids();
+  Object.keys(d.fields || {}).forEach(k => { const e = $('[data-sid="' + k + '"]'); if (!e) return; if (e.type === 'checkbox' || e.type === 'radio') e.checked = !!d.fields[k]; else e.value = d.fields[k]; });
+  (d.checked || []).forEach(cid => {
+    const c = $('[data-cid="' + cid + '"]'); if (!c) return;
+    if (c.classList.contains('mcq')) checkMCQ(c, true); else if (c.classList.contains('fill')) checkFill(c, true); else compareOpen(c, true, (d.keys || {})[cid]);
+  });
+  Object.keys(d.firsts || {}).forEach(k => { const e = $('[data-cid="' + k + '"]'); if (e) e.dataset.first = d.firsts[k]; });
+  progress();
+}
+function initOnce(c) { if (c._init) return; c._init = true; if (c.classList.contains('mcq')) initMCQ(c); else if (c.classList.contains('fill')) initFill(c); else if (c.classList.contains('open')) initOpen(c); }
+function finish(reinit) { if (reinit) { $$('.gen .fill').forEach(c => { c._init = false; }); } $$('.mcq,.fill,.open').forEach(initOnce); assignSids(); progress(); }
+function status(msg) { const s = $('#status'); s.textContent = msg; clearTimeout(status.t); status.t = setTimeout(() => s.textContent = '', 9000); }
+$('#bSave').onclick = () => {
+  const d = collect(), json = JSON.stringify(d); let ls = false;
+  try { localStorage.setItem(LSKEY, json); ls = true; } catch (e) { }
+  const blob = new Blob([json], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'reversible_reactions_test_progress.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  status('Progress saved' + (ls ? ' in this browser and' : '') + ' as the file reversible_reactions_test_progress.json.');
+};
+$('#bRetr').onclick = () => {
+  const r = $('#retr'); r.style.display = 'block'; let has = false, when = '';
+  try { const s = localStorage.getItem(LSKEY); if (s) { has = true; when = new Date(JSON.parse(s).saved).toLocaleString('en-GB'); } } catch (e) { }
+  $('#bRetrLocal').disabled = !has; $('#retrInfo').textContent = has ? 'A copy saved in this browser on ' + when + ' is available.' : 'No copy is saved in this browser. You can choose a saved file instead.';
+};
+$('#bRetrClose').onclick = () => $('#retr').style.display = 'none';
+$('#bRetrLocal').onclick = () => { try { apply(JSON.parse(localStorage.getItem(LSKEY))); status('Progress retrieved from this browser.'); $('#retr').style.display = 'none'; } catch (e) { status('The saved copy could not be read.'); } };
+$('#bRetrFile').onclick = () => $('#fileIn').click();
+$('#fileIn').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { try { apply(JSON.parse(rd.result)); status('Progress retrieved from the file.'); $('#retr').style.display = 'none'; } catch (er) { status('That file could not be read.'); } }; rd.readAsText(f); e.target.value = ''; };
+$('#bPdf').onclick = () => { status('In the print window, choose “Save as PDF”, paper size A4.'); setTimeout(() => window.print(), 150); };
+/* ================= automatic A4 pagination ================= */
+(function () {
+  $$('.gen').forEach(renderGen);
+  const old = $$('section.page'), nodes = [];
+  old.forEach(p => Array.from(p.children).forEach(c => { if (!c.classList.contains('rh') && !c.classList.contains('pf')) nodes.push(c); }));
+  // build units
+  const units = []; let cur = [];
+  nodes.forEach((n, i) => {
+    cur.push(n); const next = nodes[i + 1];
+    const glue = /^H[23]$/.test(n.tagName) || (n.classList.contains('cheat') && next && !next.classList.contains('simbox')) || (n.classList.contains('sub'));
+    if (!glue) { units.push(cur); cur = []; }
+  });
+  if (cur.length) units.push(cur);
+  const head = old[0].querySelector('.rh').outerHTML, foot = old[0].querySelector('.pf').outerHTML;
+  const host = old[0].parentNode, anchor = old[old.length - 1].nextSibling;
+  const wrap = document.createElement('div'); old.forEach(p => p.remove());
+  function newPage() { const s = document.createElement('section'); s.className = 'page'; s.innerHTML = head + foot; host.insertBefore(s, anchor); return s; }
+  const A4 = 1122, bottomPad = 68;
+  let page = newPage(), pf = page.querySelector('.pf');
+  const limit = A4 - bottomPad;
+  const over = (pg, n) => { const top = pg.getBoundingClientRect().top; return n.getBoundingClientRect().bottom - top + parseFloat(getComputedStyle(n).marginBottom || 0) > limit; };
+  units.forEach(u => {
+    u.forEach(n => page.insertBefore(n, pf));
+    const last = u[u.length - 1];
+    if (over(page, last) && page.children.length - u.length > 2) {
+      const ci = u.findIndex(n => n.classList.contains('cheat'));
+      const keepHead = ci >= 0 && ci < u.length - 1 && !over(page, u[ci]);
+      page = newPage(); pf = page.querySelector('.pf');
+      (keepHead ? u.slice(ci + 1) : u).forEach(n => page.insertBefore(n, pf));
+    }
+  });
+  $$('.rh .dt').forEach(e => e.textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+})();
+finish(false);
+</script></body></html>
