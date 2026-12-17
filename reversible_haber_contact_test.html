@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test: reversible reactions, the Haber process and the Contact process</title>
+<style>
+@page { size: A4; margin: 0; }
+:root { --ink:#111; --grey:#555; --pale:#f4f4f4; --rule:#222; --good:#17602b; --bad:#9c1f16; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; background:#cfcfcf; color:var(--ink); font-family:"Palatino","Palatino Linotype","Book Antiqua","URW Palladio L","P052",Georgia,serif; font-size:15px; line-height:1.5; counter-reset: pg; }
+.gothic, h1, h2, h3, .rh, .btn, .toolbar, label.lab { font-family:"Clear Gothic","Century Gothic","Avenir Next","Gill Sans","Trebuchet MS",Helvetica,Arial,sans-serif; font-weight:400; }
+h1, h2, h3, h4 { font-weight:400 !important; margin:0; }
+b, strong { font-weight:700; }
+
+/* toolbar (screen only) */
+.toolbar { position:sticky; top:0; z-index:60; background:#fff; border-bottom:1px solid #222; padding:8px 14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:13px; }
+.toolbar .sp { flex:1; }
+.toolbar .prog { font-size:13px; color:#333; }
+.btn { font-size:13px; border:1px solid #222; background:#fff; color:#111; padding:5px 11px; border-radius:2px; cursor:pointer; line-height:1.3; }
+.btn:hover { background:#e9e9e9; }
+.btn:disabled { color:#888; border-color:#aaa; cursor:not-allowed; background:#fafafa; }
+.btn.dark { background:#111; color:#fff; }
+.btn.dark:hover { background:#333; }
+.btn.small { font-size:12px; padding:3px 8px; }
+#retr { display:none; background:#f4f4f4; border-bottom:1px solid #222; padding:8px 14px; font-family:"Century Gothic","Gill Sans",Helvetica,Arial,sans-serif; font-size:13px; position:sticky; top:48px; z-index:59; }
+#status { font-size:12.5px; color:#333; }
+
+/* A4 pages */
+.page { position:relative; width:210mm; min-height:297mm; margin:14px auto; background:#fff; padding:14mm 15mm 18mm 15mm; box-shadow:0 1px 6px rgba(0,0,0,.35); counter-increment: pg; page-break-after: always; break-after: page; }
+.rh { display:flex; justify-content:space-between; align-items:baseline; font-size:12.5px; border-bottom:1px solid #111; padding-bottom:4px; margin-bottom:16px; color:#222; }
+.pf { position:absolute; left:15mm; right:15mm; bottom:9mm; display:flex; justify-content:space-between; align-items:baseline; font-size:12px; color:#333; border-top:1px solid #bbb; padding-top:4px; }
+.pf .pn { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-weight:700; font-size:12.5px; }
+.pn::after { content: counter(pg); }
+h1 { font-size:31px; line-height:1.15; margin:6px 0 4px; }
+.sub { font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:14px; color:#333; margin-bottom:18px; }
+h2 { font-size:22px; margin:18px 0 8px; padding-bottom:3px; border-bottom:1px solid #111; }
+h3 { font-size:16.5px; margin:20px 0 6px; }
+h3 .qn { display:inline-block; min-width:5.2em; }
+.ind { margin-left:88px; }
+p { margin:6px 0 8px; }
+.ind p:first-child { margin-top:0; }
+ul.tight { margin:4px 0 8px; padding-left:20px; }
+ul.tight li { margin:3px 0; }
+.q { margin-left:88px; margin-bottom:10px; }
+.q > p:first-child { margin-top:2px; }
+
+/* cheat sheet */
+.cheat { margin:8px 0 10px 88px; border:1.2px solid #222; background:var(--pale); padding:8px 12px 6px 12px; font-size:14px; break-inside:avoid; }
+.cheat .ct { font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:3px; border-bottom:1px dotted #777; padding-bottom:2px; }
+.cheat ul { margin:3px 0 4px; padding-left:18px; }
+.cheat li { margin:2px 0; }
+.cheat p { margin:4px 0; }
+.cheat table { border-collapse:collapse; margin:4px 0 6px; font-size:13.5px; }
+.cheat td, .cheat th { border:1px solid #444; padding:2px 8px; text-align:center; font-weight:400; }
+.cheat th { background:#e6e6e6; }
+
+/* equations */
+.eq { text-align:center; white-space:nowrap; margin:7px 0; font-size:15px; overflow:visible; }
+.eq .frac { vertical-align:middle; }
+.frac { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; margin:0 4px; line-height:1.25; }
+.frac .n { border-bottom:1.3px solid #111; padding:0 5px 1px; white-space:nowrap; }
+.frac .d { padding:1px 5px 0; white-space:nowrap; }
+sub, sup { line-height:0; }
+.eqn { text-align:center; white-space:nowrap; margin:8px 0; font-size:16px; }
+
+/* inputs */
+input.fi, select.fi { font:inherit; font-size:14px; border:1px solid #222; background:#fff; padding:1px 4px; border-radius:2px; }
+input.fi[type=text], input.fi[type=number] { width:5.2em; text-align:center; }
+input.fi.wide { width:8em; }
+input.fi.good, select.fi.good { border-color:var(--good); background:#eaf6ec; box-shadow:0 0 0 1px var(--good); }
+input.fi.bad, select.fi.bad { border-color:var(--bad); background:#fbecea; box-shadow:0 0 0 1px var(--bad); }
+.ansr { font-size:12px; color:#444; margin-left:3px; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; }
+textarea { width:100%; font:inherit; font-size:14.5px; border:1px solid #222; padding:6px 8px; min-height:92px; resize:vertical; border-radius:2px; }
+.row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:6px; }
+.fb { font-size:14px; }
+.fb .ok { color:var(--good); }
+.fb .no { color:var(--bad); }
+.opt { display:block; margin:1px 0; padding:2px 6px; border:1px solid transparent; border-radius:2px; cursor:pointer; }
+.opt:hover { background:#f0f0f0; }
+.opt.good { border-color:var(--good); background:#eaf6ec; }
+.opt.bad { border-color:var(--bad); background:#fbecea; }
+.opt.key { border:1px dashed #111; }
+details.hint { margin:6px 0; font-size:14px; }
+details.hint summary { cursor:pointer; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:13px; display:inline-block; border:1px solid #777; padding:1px 8px; border-radius:2px; background:#fff; }
+details.hint[open] summary { background:#eee; }
+details.hint > div { border-left:3px solid #777; padding:3px 10px; margin:5px 0 3px 4px; background:#fafafa; }
+details.model summary { background:#fff; }
+.keys { margin:6px 0 0; padding:6px 10px; border:1px dashed #555; background:#fafafa; font-size:14px; display:none; }
+.keys label { display:block; margin:2px 0; }
+.keys .note { font-size:12.5px; color:#444; margin-top:4px; }
+table.dt { border-collapse:collapse; margin:6px 0; font-size:13.5px; width:100%; }
+table.dt th, table.dt td { border:1px solid #333; padding:4px 6px; text-align:center; font-weight:400; vertical-align:middle; }
+table.dt th { background:#ececec; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; }
+table.dt td.l { text-align:left; }
+.q table.dt { table-layout:fixed; }
+table.dt select.fi { width:100%; max-width:100%; font-size:12.5px; }
+table.dt input.fi { max-width:100%; }
+
+/* glossary tips */
+.gl { border-bottom:1px dotted #111; cursor:help; }
+#tip { position:fixed; z-index:200; max-width:300px; background:#111; color:#fff; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; line-height:1.4; padding:7px 10px; border-radius:3px; display:none; pointer-events:none; }
+table.gloss { width:100%; border-collapse:collapse; font-size:14px; }
+table.gloss td { border-top:1px solid #aaa; padding:5px 6px; vertical-align:top; }
+table.gloss td:first-child { width:30%; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; }
+
+/* simulations */
+.simbox { margin:10px 0 12px; border:1.2px solid #222; padding:8px 10px 10px; background:#fff; break-inside:avoid; }
+.simbox .sh { font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; letter-spacing:.06em; text-transform:uppercase; border-bottom:1px dotted #777; margin-bottom:6px; padding-bottom:2px; }
+.sim-top { display:flex; gap:12px; align-items:flex-start; }
+.sim-top canvas { border:1px solid #222; background:#fff; max-width:100%; height:auto; }
+canvas.gr { display:block; width:100%; height:auto; border:1px solid #222; margin-top:6px; background:#fff; }
+.sim-side { flex:1; font-size:13px; min-width:200px; }
+.legend { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:5px; font-size:13px; }
+.legend i { display:inline-block; width:11px; height:11px; border-radius:50%; border:1px solid #111; vertical-align:-1px; margin-right:3px; }
+.readout { width:100%; border-collapse:collapse; font-size:13px; }
+.readout td { border-bottom:1px solid #ddd; padding:1px 3px; line-height:1.25; }
+.readout td:last-child { text-align:right; font-variant-numeric:tabular-nums; }
+.cmp { margin-top:5px; padding:4px 6px; border:1px solid #444; font-size:12.8px; background:#f6f6f6; }
+.controls { margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; }
+.controls label { display:flex; gap:5px; align-items:center; }
+.controls input[type=range] { width:120px; }
+.controls select { font:inherit; font-size:12.5px; }
+.sep { width:100%; height:0; }
+.msg { margin-top:5px; font-size:13px; min-height:1.3em; }
+svg text { font-family:"Century Gothic","Gill Sans",Helvetica,Arial,sans-serif; }
+
+.mk { float:right; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; color:#444; border:1px solid #777; padding:0 7px; border-radius:2px; margin-left:8px; }
+.timer { display:flex; gap:6px; align-items:center; }
+.timer b { font-family:"Helvetica Neue",Helvetica,Arial,sans-serif; font-size:16px; min-width:3.2em; display:inline-block; }
+.timer.warn b { color:#b04400; }
+.bar { height:16px; border:1px solid #222; background:#fff; margin-top:4px; }
+.barfill { display:block; height:100%; width:0; background:#17a34a; transition:width .35s; }
+table.score { border-collapse:collapse; width:100%; font-size:14px; }
+table.score th, table.score td { border:1px solid #333; padding:4px 8px; text-align:left; font-weight:400; }
+table.score th { background:#ececec; font-family:"Century Gothic","Gill Sans",Helvetica,sans-serif; font-size:12.5px; }
+table.score td.r { text-align:center; }
+/* print */
+@media print {
+  body { background:#fff; }
+  .toolbar, #retr, .noprint, .controls, #tip { display:none !important; }
+  .page { margin:0; box-shadow:none; width:210mm; min-height:297mm; height:auto; }
+  details.hint:not([open]) { display:none; }
+  .btn { display:none !important; }
+  .simbox, .cheat, .q { break-inside:avoid; }
+}
+@media (max-width: 830px) {
+  .page { width:auto; min-height:0; margin:8px 0; padding:12px 12px 52px; }
+  .pf { left:12px; right:12px; }
+  .ind, .q, .cheat { margin-left:0; }
+  .sim-top { flex-direction:column; }
+  .eq { white-space:normal; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar noprint">
+  <button class="btn" id="bSave">Save progress</button>
+  <button class="btn" id="bRetr">Retrieve progress</button>
+  <button class="btn dark" id="bPdf">Save as a .pdf file</button>
+  <span id="status"></span>
+  <span class="timer"><b id="tm">20:00</b><button class="btn small" id="tmGo">Start timer</button><button class="btn small" id="tmReset">Reset timer</button></span>
+  <span class="sp"></span>
+  <span class="prog" id="prog"></span>
+</div>
+<div id="retr" class="noprint">
+  <span id="retrInfo">Choose where to load your progress from.</span>
+  <button class="btn small" id="bRetrLocal">Load the copy saved in this browser</button>
+  <button class="btn small" id="bRetrFile">Choose a saved file</button>
+  <button class="btn small" id="bRetrClose">Close</button>
+  <input type="file" id="fileIn" accept=".json,application/json" style="display:none">
+</div>
+<div id="tip"></div>
+<section class="page">
+<div class="rh"><span>Chemistry · Reversible reactions and industry · test</span><span class="dt"></span></div>
+<h1>Reversible reactions, open and closed systems, and two industrial processes</h1>
+<div class="sub">Grade 9 and Grade 10 · a self-marking test · 20 minutes · 23 marks</div>
+
+<h2>How this test works</h2>
+<div class="ind">
+<ul class="tight">
+<li>There are three parts. Each part starts with a cheat sheet that holds everything you need for its questions. You should read the cheat sheet first.</li>
+<li>You should press <b>Check</b> after each question. A wrong answer is outlined in red and the feedback gives a hint. After two tries you can press <b>Show the answers</b>. In the written question you should write your answer and then press <b>Compare with the key ideas</b>.</li>
+<li>Your first-attempt marks are counted separately from your marks after hints. Both appear in the score table on the last page, where you can also save the test as a .pdf file.</li>
+<li>The timer at the top is a guide. Press <b>Start timer</b> when you begin. Nothing locks when it reaches zero.</li>
+</ul></div>
+
+<h2>Part A Reversible reactions, open and closed systems</h2>
+<div class="cheat"><div class="ct">Cheat sheet for Part A</div>
+<ul>
+<li>The symbol ⇌ shows that a reaction is <span class="gl" data-k="reversible reaction">reversible</span>: it goes forwards and backwards.</li>
+<li>In a <span class="gl" data-k="closed system">closed system</span> nothing enters or leaves, so the reverse reaction can catch up and equilibrium is reached. In an <span class="gl" data-k="open system">open system</span> matter escapes, so equilibrium cannot be reached.</li>
+<li><b>Iodine</b>, I₂(s) ⇌ I₂(g): in a sealed flask the vapour cannot escape, so solid and vapour reach equilibrium.</li>
+<li><b>Fizzy water</b>, CO₂(aq) ⇌ CO₂(g): with the lid on, the gas stays in the bottle. With the lid off, the gas escapes and the dissolved CO₂ keeps leaving the water.</li>
+<li>If the forward reaction is exothermic, the reverse reaction is endothermic.</li>
+<li><b>Temperature</b>: raising it shifts the position of equilibrium in the <span class="gl" data-k="endothermic">endothermic</span> direction.</li>
+<li><b>Pressure</b>: raising it shifts the position towards the side with fewer gas molecules. Add up the numbers in front of the gases (g) on each side. If both sides have the same number, the position does not shift.</li>
+</ul></div>
+<h3><span class="qn">A1</span> Open or closed? <span class="mk">4 marks</span></h3>
+<div class="q fill" id="qa1" data-marks="4" data-part="A">
+<p>You should decide whether each system can reach equilibrium.</p>
+<table class="dt">
+<tr><th style="width:55%">System</th><th>Answer</th></tr>
+<tr><td class="l">Solid iodine and iodine vapour in a sealed flask</td><td><select class="fi" data-set="oc" data-ans="closed"></select></td></tr>
+<tr><td class="l">A fizzy water bottle with the lid on</td><td><select class="fi" data-set="oc" data-ans="closed"></select></td></tr>
+<tr><td class="l">A fizzy water bottle with the lid off</td><td><select class="fi" data-set="oc" data-ans="open"></select></td></tr>
+<tr><td class="l">Ammonium chloride heated in an open beaker to make ammonia and hydrogen chloride gases</td><td><select class="fi" data-set="oc" data-ans="open"></select></td></tr>
+</table>
+<details class="hint"><summary>Hint</summary><div>You could ask whether any gas can leave the container.</div></details>
+<div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
+</div>
+<h3><span class="qn">A2</span> Substances A, B, C and D <span class="mk">3 marks</span></h3>
+<div class="q fill" id="qa2" data-marks="3" data-part="A">
+<p>Substances A and B react to make substances C and D in a closed container. The forward reaction is exothermic.</p>
+<div class="eq">2A(g) + B(g) ⇌ 2C(g) + D(g)</div>
+<table class="dt">
+<tr><th style="width:52%">Question</th><th>Answer</th></tr>
+<tr><td class="l">The reverse reaction</td><td><select class="fi" data-set="heat" data-ans="endo"></select></td></tr>
+<tr><td class="l">The temperature is raised. The position of equilibrium</td><td><select class="fi" data-set="shift" data-ans="left"></select></td></tr>
+<tr><td class="l">The pressure is raised. The position of equilibrium</td><td><select class="fi" data-set="shift" data-ans="none"></select></td></tr>
+</table>
+<details class="hint"><summary>Hint</summary><div>You could count the gas molecules on each side for the pressure change: add 2 and 1 on the left, then 2 and 1 on the right. For the temperature change, you could ask which direction takes in heat.</div></details>
+<div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
+</div>
+
+<h2>Part B The Contact process</h2>
+<div class="cheat"><div class="ct">Cheat sheet for Part B</div>
+<div class="eq">2SO₂(g) + O₂(g) ⇌ 2SO₃(g)</div>
+<ul>
+<li>The Contact process makes sulfuric acid. Step 2, shown above, is the reversible step.</li>
+<li>Conditions: about <b>450 °C</b>, about <b>2 atm</b> and a <b>vanadium(V) oxide</b> catalyst.</li>
+<li>In the simulation the flask is a closed system. Each molecule is shown as a dot: SO₂ blue, O₂ red and SO₃ purple. The graph of molecule counts goes <b>level</b> when equilibrium is reached.</li>
+<li>At equilibrium the forward and reverse reactions both continue, at the same rate.</li>
+<li>For this reaction the reaction quotient, Q, is the number of SO₃ squared over the number of SO₂ squared times the number of O₂. At equilibrium it is the equilibrium constant, Kc.</li>
+</ul></div>
+<h3><span class="qn">B1</span> The closed flask <span class="mk">4 marks</span></h3>
+<div class="simbox" id="sim1">
+ <div class="sh">Simulation: 2SO₂ + O₂ ⇌ 2SO₃</div>
+ <div class="sim-top">
+  <canvas id="s1box" width="360" height="300"></canvas>
+  <div class="sim-side">
+   <div class="legend"><span><i style="background:#1f5fbf"></i>SO₂</span><span><i style="background:#d1362b"></i>O₂</span><span><i style="background:#7a3cb0"></i>SO₃</span></div>
+   <table class="readout">
+    <tr><td>Time</td><td id="s1t">0 s</td></tr>
+    <tr><td>Molecules now: SO₂ · O₂ · SO₃</td><td id="s1n">–</td></tr>
+    <tr><td>Reactions per second, forward</td><td id="s1rf">–</td></tr>
+    <tr><td>Reactions per second, reverse</td><td id="s1rr">–</td></tr>
+    <tr><td>Q (average since the lines went level)</td><td id="s1q">–</td></tr>
+    <tr><td>Kc that you stored</td><td id="s1kc">not stored</td></tr>
+   </table>
+   <div class="cmp" id="s1cmp">Press <b>Run</b> to start.</div>
+   <div class="row noprint" style="margin-top:6px">
+    <button class="btn small" id="s1mark">I think equilibrium has been reached</button>
+    <button class="btn small" id="s1snap">Take a snapshot</button>
+    <button class="btn small" id="s1kcb">Store Q as Kc</button>
+   </div>
+   <div class="msg" id="s1msg"></div>
+  </div>
+ </div>
+ <canvas id="s1graph" class="gr" width="1360" height="400"></canvas>
+ <canvas id="s1qgraph" class="gr" width="1360" height="240"></canvas>
+ <div class="controls">
+  <button class="btn small dark" id="s1run">Run</button>
+  <button class="btn small" id="s1reset">Reset</button>
+  <label>Start with <select id="s1preset"><option value="A">A: 100 SO₂ and 100 O₂</option><option value="B">B: 100 SO₃ only</option><option value="C">C: 100 SO₂ and 50 O₂</option></select></label>
+  <label>Speed <select id="s1speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select></label>
+  <span class="sep"></span>
+  <label>Temperature <input type="range" id="s1T" min="350" max="650" step="10" value="450"> <span id="s1Tv">450 °C</span></label>
+  <label>Volume <input type="range" id="s1V" min="40" max="100" step="5" value="100"> <span id="s1Vv">100 %</span></label>
+  <label><input type="checkbox" id="s1cat"> catalyst ×5</label>
+  <span class="sep"></span>
+  <button class="btn small" data-add="0:20">+20 SO₂</button>
+  <button class="btn small" data-add="1:20">+20 O₂</button>
+  <button class="btn small" data-add="2:20">+20 SO₃</button>
+  <button class="btn small" data-add="2:-20">remove 20 SO₃</button>
+ </div>
+ <table class="dt" style="margin-top:8px">
+  <tr><th rowspan="2">Snapshot</th><th colspan="3">At the start</th><th colspan="3">At the snapshot</th><th rowspan="2">Q</th></tr>
+  <tr><th>SO₂</th><th>O₂</th><th>SO₃</th><th>SO₂</th><th>O₂</th><th>SO₃</th></tr>
+  <tr><td class="l">A: start with SO₂ and O₂</td><td id="sa0">–</td><td id="sa1">–</td><td id="sa2">–</td><td id="sa3">–</td><td id="sa4">–</td><td id="sa5">–</td><td id="saq">–</td></tr>
+  <tr><td class="l">B: start with SO₃ only</td><td id="sb0">–</td><td id="sb1">–</td><td id="sb2">–</td><td id="sb3">–</td><td id="sb4">–</td><td id="sb5">–</td><td id="sbq">–</td></tr>
+ </table>
+</div>
+<div class="q fill" id="qb1" data-marks="4" data-part="B">
+<p>You should press <b>Reset</b>, choose start A, then press <b>Run</b> without changing any control. Wait until the time reads at least 30 s, then press <b>Take a snapshot</b>.</p>
+<p>The molecule counts first became level at about t = <input class="fi" type="text" data-src="plateauT" data-abs="6" style="width:5em"> s.</p>
+<p>After the counts are level, the forward and reverse reactions <select class="fi" data-set="fr2" data-ans="both"></select>.</p>
+<p>The value of Q in snapshot A is <input class="fi" type="text" data-src="snapA.Q" data-tol="0.06" style="width:6em"></p>
+<p>If SO₂ and O₂ could escape from this flask, equilibrium <select class="fi" data-set="eqos" data-ans="no"></select>.</p>
+<details class="hint"><summary>Hint</summary><div>You could read the time where both lines first stop changing on the graph of molecule counts. The snapshot table shows Q in its last column. In a closed system nothing leaves.</div></details>
+<div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
+</div>
+<h3><span class="qn">B2</span> The conditions <span class="mk">3 marks</span></h3>
+<div class="q fill" id="qb2" data-marks="3" data-part="B">
+<p>You should choose the conditions used in the Contact process.</p>
+<table class="dt">
+<tr><th style="width:42%">Condition</th><th>Used in the Contact process</th></tr>
+<tr><td class="l">Temperature</td><td><select class="fi" data-set="temps" data-ans="450"></select></td></tr>
+<tr><td class="l">Pressure</td><td><select class="fi" data-set="presC" data-ans="2"></select></td></tr>
+<tr><td class="l">Catalyst</td><td><select class="fi" data-set="catal" data-ans="v2o5"></select></td></tr>
+</table>
+<details class="hint"><summary>Hint</summary><div>You could look at the bold conditions in the cheat sheet. The catalyst is a compound of vanadium, not a pure metal.</div></details>
+<div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
+</div>
+
+<h2>Part C The Haber process</h2>
+<div class="cheat"><div class="ct">Cheat sheet for Part C</div>
+<div class="eq">N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</div>
+<ul>
+<li>Nitrogen comes from the air. Hydrogen comes from natural gas.</li>
+<li>Conditions: about <b>450 °C</b>, about <b>200 atm</b> and an <b>iron</b> catalyst.</li>
+<li>The gases leave the reactor and pass into a <b>condenser</b>. Ammonia has a higher boiling point than nitrogen and hydrogen, so it becomes a liquid and is run off. Nitrogen and hydrogen stay as gases.</li>
+<li>The unused nitrogen and hydrogen are <span class="gl" data-k="recycle">recycled</span>: they go back into the reactor.</li>
+<li>There are 4 gas molecules on the left and 2 on the right, so a higher pressure shifts the position towards ammonia.</li>
+<li>In the simulation, the <b>Ammonia made per hour</b> readout is in tonnes per hour.</li>
+</ul></div>
+<h3><span class="qn">C1</span> The working plant <span class="mk">3 marks</span></h3>
+<div class="simbox" id="simH">
+ <div class="sh">Simulation: a Haber plant at steady state</div>
+ <svg id="hsvg" viewBox="0 0 730 220" width="100%" role="img" aria-label="Flow diagram of the Haber plant">
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#111"/></marker></defs>
+  <rect x="8" y="70" width="92" height="56" fill="#fff" stroke="#111"/>
+  <text x="54" y="92" text-anchor="middle" font-size="11">Fresh gas</text>
+  <text x="54" y="106" text-anchor="middle" font-size="11">N₂ + 3H₂</text>
+  <text x="54" y="120" text-anchor="middle" font-size="10.5" id="h_fresh">–</text>
+  <path d="M100,98 H146" stroke="#111" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <circle cx="156" cy="98" r="9" fill="#fff" stroke="#111"/>
+  <path d="M165,98 H196" stroke="#111" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <rect x="198" y="72" width="76" height="52" fill="#f1f1f1" stroke="#111"/>
+  <text x="236" y="92" text-anchor="middle" font-size="11">Compressor</text>
+  <text x="236" y="108" text-anchor="middle" font-size="11" id="h_P">200 atm</text>
+  <path d="M274,98 H312" stroke="#111" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <rect x="314" y="46" width="118" height="104" fill="#f1f1f1" stroke="#111" stroke-width="1.6"/>
+  <text x="373" y="68" text-anchor="middle" font-size="12">Reactor</text>
+  <text x="373" y="84" text-anchor="middle" font-size="10.5" id="h_cat">iron catalyst</text>
+  <text x="373" y="102" text-anchor="middle" font-size="11" id="h_T">450 °C</text>
+  <text x="373" y="124" text-anchor="middle" font-size="10.5" id="h_in">–</text>
+  <path d="M432,98 H470" stroke="#111" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <text x="518" y="54" text-anchor="middle" font-size="10.5" id="h_out">–</text>
+  <rect x="472" y="62" width="92" height="72" fill="#f1f1f1" stroke="#111"/>
+  <text x="518" y="84" text-anchor="middle" font-size="12">Condenser</text>
+  <text x="518" y="102" text-anchor="middle" font-size="11" id="h_Tc">−20 °C</text>
+  <path d="M564,98 H614" stroke="#111" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <text x="620" y="84" text-anchor="start" font-size="11">Liquid NH₃</text>
+  <text x="620" y="100" text-anchor="start" font-size="11" id="h_prod">–</text>
+  <text x="620" y="114" text-anchor="start" font-size="10.5" id="h_prod2">–</text>
+  <path id="h_rec" d="M518,134 V190 H156 V107" stroke="#111" stroke-width="3" fill="none" marker-end="url(#ar)" stroke-dasharray="7 4"/>
+  <text x="340" y="184" text-anchor="middle" font-size="11" id="h_recl">recycled gas</text>
+ </svg>
+ <table class="readout" style="margin-top:6px">
+  <tr><td>Ammonia in the gas leaving the reactor (% by volume)</td><td id="h_y">–</td></tr>
+  <tr><td>Ammonia that equilibrium would give for these conditions (%)</td><td id="h_yeq">–</td></tr>
+  <tr><td>Q for the gas leaving the reactor (dm⁶ mol⁻²)</td><td id="h_Q">–</td></tr>
+  <tr><td>Kc at the reactor temperature (dm⁶ mol⁻²)</td><td id="h_Kc">–</td></tr>
+  <tr><td>Q as a percentage of Kc (100 % means equilibrium)</td><td id="h_QK">–</td></tr>
+  <tr><td>Pressure of the ammonia in the gas entering the condenser (atm)</td><td id="h_pp">–</td></tr>
+  <tr><td>Vapour pressure of liquid ammonia at the condenser temperature (atm)</td><td id="h_vp">–</td></tr>
+  <tr><td>Liquid ammonia forms when the first pressure is above the second</td><td id="h_liq">–</td></tr>
+  <tr><td>Ammonia made per hour</td><td id="h_tph">–</td></tr>
+  <tr><td>Energy cost per tonne of ammonia (default settings = 100)</td><td id="h_cost">–</td></tr>
+ </table>
+ <canvas id="hgraph" class="gr" width="1360" height="260"></canvas>
+ <div class="controls">
+  <label>Temperature <input type="range" id="hT" min="300" max="1000" step="10" value="450"> <span id="hTv">450 °C</span></label>
+  <label>Pressure <input type="range" id="hP" min="50" max="400" step="10" value="200"> <span id="hPv">200 atm</span></label>
+  <span class="sep"></span>
+  <label>Flow through the reactor <input type="range" id="hF" min="50" max="500" step="10" value="100"> <span id="hFv">100 kmol h⁻¹</span></label>
+  <label>Condenser <input type="range" id="hC" min="-40" max="0" step="5" value="-20"> <span id="hCv">−20 °C</span></label>
+  <label><input type="checkbox" id="hcat" checked> iron catalyst</label>
+  <button class="btn small dark" id="hrec">Record this run</button>
+  <button class="btn small" id="hreset">Reset to the default settings</button>
+ </div>
+ <canvas id="hanim" class="gr" width="1360" height="380" aria-label="Animated drawing of the Haber plant"></canvas>
+ <div id="htable"></div>
+</div>
+<div class="q fill" id="qc1" data-marks="3" data-part="C">
+<p>You should press <b>Reset to the default settings</b>. The plant then runs at 450 °C, 200 atm, a flow of 100 kmol h⁻¹, a condenser at −20 °C and the iron catalyst.</p>
+<p>The percentage of ammonia in the gas leaving the reactor is <input class="fi" type="text" data-src="hy3" data-abs="0.4" style="width:5em"> %.</p>
+<p>The ammonia made per hour is <input class="fi" type="text" data-src="htph" data-abs="0.03" style="width:5em"> tonnes per hour.</p>
+<p>You should now move only the pressure slider to 400 atm. The ammonia made per hour <select class="fi" data-set="rise" data-ans="rises"></select>.</p>
+<details class="hint"><summary>Hint</summary><div>You could read the two values from the table of readouts under the drawing. For the pressure change, you could watch the liquid level in the ammonia tank.</div></details>
+<div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
+</div>
+<h3><span class="qn">C2</span> The conditions <span class="mk">3 marks</span></h3>
+<div class="q fill" id="qc2" data-marks="3" data-part="C">
+<p>You should choose the industrial conditions used to make ammonia.</p>
+<table class="dt">
+<tr><th style="width:42%">Condition</th><th>Used in the Haber process</th></tr>
+<tr><td class="l">Temperature</td><td><select class="fi" data-set="temps" data-ans="450"></select></td></tr>
+<tr><td class="l">Pressure</td><td><select class="fi" data-set="presH" data-ans="200"></select></td></tr>
+<tr><td class="l">Catalyst</td><td><select class="fi" data-set="catal" data-ans="fe"></select></td></tr>
+</table>
+<details class="hint"><summary>Hint</summary><div>You could look at the bold conditions in the cheat sheet. The catalyst is a common metal.</div></details>
+<div class="row"><button class="btn chk">Check</button><span class="fb"></span></div>
+</div>
+<h3><span class="qn">C3</span> The condenser <span class="mk">3 marks</span></h3>
+<div class="q open" id="qc3" data-marks="3" data-part="C" data-keys='[["Cooling makes the ammonia condense to a liquid, because its boiling point is higher than that of nitrogen and hydrogen","liquid|condens|liquef|boiling point|higher boiling"],["The liquid ammonia is separated from the gases and run off","separat|run off|removed|collect|tank|drain"],["The unused nitrogen and hydrogen are recycled back into the reactor","recycl|return|reuse|re-use|fed back|back into|back to"]]'>
+<p>In the Haber process the gases pass through a reaction chamber and then into a cooling chamber. You should explain how cooling the gases separates ammonia from the unused hydrogen and nitrogen, and say what happens to the unused gases.</p>
+<textarea placeholder="Write your explanation here." style="min-height:110px"></textarea>
+<div class="row"><button class="btn cmpb">Compare with the key ideas</button><span class="fb"></span></div>
+<div class="keys"></div>
+<details class="hint model"><summary>Model answer</summary><div>When the gases are cooled, ammonia condenses to a liquid because its boiling point is higher than the boiling points of nitrogen and hydrogen. The liquid ammonia is run off and collected. Nitrogen and hydrogen stay as gases, so they are recycled and go back into the reactor.</div></details>
+</div>
+
+<h2>Your score</h2>
+<div class="q" id="scorebox" style="min-height:200px"></div>
+<div class="q noprint"><button class="btn dark" id="bPdf2">Save as a .pdf file</button></div>
+<div class="pf"><span>Science Department · Refined with AI</span><span class="pn"></span></div>
+</section>
+<div class="glossbox" style="display:none"><table class="gloss" id="gloss"></table></div>
+<script>
+/* ---------- Simulation 1 core: 2SO2 + O2 <=> 2SO3 (no DOM) ---------- */
+class SO3Sim {
+  constructor() {
+    this.W = 360;            // box width in px
+    this.Hmax = 300;         // box height at full volume
+    this.H = 300;
+    this.RR = 22;            // reaction distance in px
+    this.T0 = 723.15;        // reference temperature (K)
+    this.v0 = 60;            // typical speed at T0 (px per s)
+    this.kf0 = 0.6;         // forward rate constant at T0
+    this.kr0 = 0.025;        // reverse rate constant at T0
+    this.Ef = 15000;         // J per mol, forward (model value)
+    this.Er = 15000 + 69000; // J per mol, reverse (model value)
+    this.catalyst = false;
+    this.TC = 450;
+    this.rad = [5, 4, 5.5];
+    this.reset(100, 50, 0);
+  }
+  reset(a, b, c) {
+    this.p = []; this.t = 0; this.fwd = []; this.rev = [];
+    this.add(0, a, 0); this.add(1, b, 0); this.add(2, c, 0);
+  }
+  speed() { return this.v0 * Math.sqrt((this.TC + 273.15) / this.T0); }
+  add(s, n, cd) {
+    for (let i = 0; i < n; i++) {
+      const ang = Math.random() * 6.283, v = this.speed() * (0.6 + 0.8 * Math.random());
+      this.p.push({ x: this.rad[s] + Math.random() * (this.W - 2 * this.rad[s]), y: this.rad[s] + Math.random() * (this.H - 2 * this.rad[s]),
+        vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, s: s, cd: cd || 0 });
+    }
+  }
+  remove(s, n) {
+    let k = 0;
+    for (let i = this.p.length - 1; i >= 0 && k < n; i--) if (this.p[i].s === s) { this.p.splice(i, 1); k++; }
+    return k;
+  }
+  counts() { const c = [0, 0, 0]; for (const q of this.p) c[q.s]++; return c; }
+  setVolume(frac) { // frac 0.4..1
+    const newH = this.Hmax * frac, r = newH / this.H; this.H = newH;
+    for (const q of this.p) q.y *= r;
+  }
+  rates() {
+    const T = this.TC + 273.15, R = 8.314, f = this.catalyst ? 5 : 1;
+    const kf = this.kf0 * Math.exp(-this.Ef / R * (1 / T - 1 / this.T0)) * f;
+    const kr = this.kr0 * Math.exp(-this.Er / R * (1 / T - 1 / this.T0)) * f;
+    return [kf, kr];
+  }
+  therm(q) { // new random velocity at thermal speed
+    const ang = Math.random() * 6.283, v = this.speed() * (0.6 + 0.8 * Math.random());
+    q.vx = Math.cos(ang) * v; q.vy = Math.sin(ang) * v;
+  }
+  step(dt) {
+    const P = this.p, n = P.length, W = this.W, H = this.H;
+    // scale velocities gently toward thermal speed (thermostat on temperature change)
+    const vt = this.speed();
+    for (let i = 0; i < n; i++) {
+      const q = P[i], r = this.rad[q.s];
+      q.x += q.vx * dt; q.y += q.vy * dt;
+      if (q.x < r) { q.x = r; q.vx = Math.abs(q.vx); } else if (q.x > W - r) { q.x = W - r; q.vx = -Math.abs(q.vx); }
+      if (q.y < r) { q.y = r; q.vy = Math.abs(q.vy); } else if (q.y > H - r) { q.y = H - r; q.vy = -Math.abs(q.vy); }
+      if (q.cd > 0) q.cd -= dt;
+      const sp = Math.hypot(q.vx, q.vy) || 1, tgt = vt * (0.6 + 0.8 * 0.5);
+      // relax speed slowly toward the temperature-appropriate range
+      const k = 1 + 0.6 * dt * (tgt / sp - 1);
+      q.vx *= k; q.vy *= k;
+    }
+    // elastic collisions (equal masses)
+    for (let i = 0; i < n; i++) {
+      const a = P[i];
+      for (let j = i + 1; j < n; j++) {
+        const b = P[j], dx = b.x - a.x, dy = b.y - a.y, rr = this.rad[a.s] + this.rad[b.s];
+        if (dx * dx + dy * dy < rr * rr) {
+          const d = Math.sqrt(dx * dx + dy * dy) || 0.01, nx = dx / d, ny = dy / d;
+          const dvn = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny;
+          if (dvn > 0) { a.vx -= dvn * nx; a.vy -= dvn * ny; b.vx += dvn * nx; b.vy += dvn * ny; }
+          const ov = (rr - d) / 2; a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+        }
+      }
+    }
+    // reactions
+    const [kf, kr] = this.rates(), RR2 = this.RR * this.RR, used = new Set(), born = [], dead = new Set();
+    // forward: an O2 with two SO2 close by
+    for (let i = 0; i < n; i++) {
+      const o = P[i]; if (o.s !== 1 || o.cd > 0 || used.has(i)) continue;
+      const near = [];
+      for (let j = 0; j < n; j++) {
+        const q = P[j]; if (q.s !== 0 || q.cd > 0 || used.has(j)) continue;
+        const dx = q.x - o.x, dy = q.y - o.y; if (dx * dx + dy * dy < RR2) near.push(j);
+      }
+      if (near.length >= 2) {
+        const pairs = near.length * (near.length - 1) / 2;
+        if (Math.random() < kf * dt * pairs) {
+          used.add(i); used.add(near[0]); used.add(near[1]);
+          dead.add(i); dead.add(near[0]); dead.add(near[1]);
+          const a = P[near[0]], b = P[near[1]];
+          const ang = Math.random() * 6.283, v = this.speed();
+          born.push({ x: a.x, y: a.y, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, s: 2, cd: 0.7 });
+          born.push({ x: b.x, y: b.y, vx: -Math.cos(ang) * v, vy: -Math.sin(ang) * v, s: 2, cd: 0.7 });
+          this.fwd.push(this.t);
+        }
+      }
+    }
+    // reverse: two SO3 close together
+    for (let i = 0; i < n; i++) {
+      const a = P[i]; if (a.s !== 2 || a.cd > 0 || used.has(i)) continue;
+      for (let j = i + 1; j < n; j++) {
+        const b = P[j]; if (b.s !== 2 || b.cd > 0 || used.has(j)) continue;
+        const dx = b.x - a.x, dy = b.y - a.y;
+        if (dx * dx + dy * dy < RR2 && Math.random() < kr * dt) {
+          used.add(i); used.add(j); dead.add(i); dead.add(j);
+          const ang = Math.random() * 6.283, v = this.speed();
+          born.push({ x: a.x, y: a.y, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, s: 0, cd: 0.7 });
+          born.push({ x: b.x, y: b.y, vx: -Math.cos(ang) * v, vy: -Math.sin(ang) * v, s: 0, cd: 0.7 });
+          const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, vx: 0, vy: 0, s: 1, cd: 0.7 };
+          const g = Math.random() * 6.283; m.vx = Math.cos(g) * v * 0.5; m.vy = Math.sin(g) * v * 0.5;
+          born.push(m); this.rev.push(this.t);
+          break;
+        }
+      }
+    }
+    if (dead.size) { this.p = P.filter((q, i) => !dead.has(i)); }
+    for (const q of born) this.p.push(q);
+    this.t += dt;
+  }
+  // number of events in the last w seconds
+  rateOver(arr, w) { const lo = this.t - w; let k = 0; for (let i = arr.length - 1; i >= 0 && arr[i] >= lo; i--) k++; return k / w; }
+  conc() { // concentrations in "units" : molecules per 10 000 px^2
+    const c = this.counts(), A = this.W * this.H / 1e4; return [c[0] / A, c[1] / A, c[2] / A];
+  }
+}
+
+/* ---------- Haber process flow model (no DOM) ---------- */
+const HABER = (function () {
+  const R = 0.08206; // dm3 atm / (K mol)
+  function KpHalf(T) { // atm^-1 for 1/2 N2 + 3/2 H2 -> NH3 (Gillespie-Beattie form)
+    const l = -2.691122 * Math.log10(T) - 5.519265e-5 * T + 1.848863e-7 * T * T + 2001.6 / T + 2.6899;
+    return Math.pow(10, l);
+  }
+  function Kp(T) { const k = KpHalf(T); return k * k; } // atm^-2
+  function Kc(T) { return Kp(T) * Math.pow(R * T, 2); } // dm6 mol^-2
+  function psatNH3(tc) { return Math.exp(11.85 - 2842 / (tc + 273.15)); } // atm
+  function kappa(Tc, P, cat) {
+    const T = Tc + 273.15, T0 = 723.15, Ea = 100000;
+    const k = 1.0 * Math.exp(-Ea / 8.314 * (1 / T - 1 / T0)) * Math.pow(P / 200, 0.5);
+    return cat ? k : k * 0.001;
+  }
+  function solveX(n1, n2, n3, KpP2) { // extent at equilibrium per mole of feed
+    const g = x => Math.pow(n3 + 2 * x, 2) * Math.pow(1 - 2 * x, 2) - KpP2 * (n1 - x) * Math.pow(n2 - 3 * x, 3);
+    let lo, hi;
+    if (g(0) <= 0) { lo = 0; hi = Math.min(n1, n2 / 3) * 0.999999; }
+    else { lo = -n3 / 2; hi = 0; }
+    for (let i = 0; i < 80; i++) {
+      const mid = (lo + hi) / 2;
+      // g increases with x (rises from negative to positive) when searching forward; bisection on sign
+      if (g(mid) <= 0) { if (g(0) <= 0) lo = mid; else lo = lo; if (g(0) > 0) { /* decomposition branch */ hi = mid; } }
+      else { if (g(0) <= 0) hi = mid; else lo = mid; }
+    }
+    return (lo + hi) / 2;
+  }
+  function run(o) { // o: {Tc, P, F, Tcond, cat}
+    const T = o.Tc + 273.15, kp = Kp(T), kc = Kc(T);
+    const yc = Math.min(0.5, psatNH3(o.Tcond) / o.P);
+    let yF = 0, x = 0, xeq = 0, f = 0, g = 0, r = 0, n1, n2, n3;
+    f = 1 - Math.exp(-kappa(o.Tc, o.P, o.cat) / (o.F / 100));
+    // If the gas from a clean 1 : 3 feed never reaches the condenser's saturation level, nothing condenses and nothing is made.
+    const xe0 = solveX(0.25, 0.75, 0, kp * o.P * o.P), x00 = f * xe0, y30 = 2 * x00 / (1 - 2 * x00);
+    const noLiq = y30 <= yc;
+    for (let it = 0; it < (noLiq ? 0 : 60); it++) {
+      n3 = yF; n1 = (1 - yF) / 4; n2 = 3 * (1 - yF) / 4;
+      xeq = solveX(n1, n2, n3, kp * o.P * o.P);
+      x = f * xeq;
+      g = (1 - yF) - 4 * x;
+      r = yc * g / (1 - yc);
+      yF = r;
+    }
+    if (noLiq) { xeq = xe0; x = x00; yF = 0; }
+    n3 = yF; n1 = (1 - yF) / 4; n2 = 3 * (1 - yF) / 4;
+    const tot = 1 - 2 * x;
+    const y1 = (n1 - x) / tot, y2 = (n2 - 3 * x) / tot, y3 = (n3 + 2 * x) / tot;
+    const Qp = (y3 * y3) / (y1 * Math.pow(y2, 3)) / (o.P * o.P);
+    const Qc = Qp * Math.pow(R * T, 2);
+    const yEq3 = (n3 + 2 * xeq) / (1 - 2 * xeq);
+    const prodKmol = noLiq ? 0 : o.F * 2 * x;               // kmol NH3 per hour
+    const tonnes = prodKmol * 17.03 / 1000;     // tonnes per hour
+    const rawCost = o.F * (Math.log(o.P) + 0.04 * (20 - o.Tcond));
+    return { T, kp, kc, yc, f, x, xeq, y1, y2, y3, yEq3, Qp, Qc, prodKmol, tonnes, rawCost,
+      conv: n1 > 0 ? x / n1 : 0, feedNH3: yF, fresh: noLiq ? 0 : o.F * 4 * x, recycle: noLiq ? o.F : o.F * (1 - 4 * x), noLiq, cost: rawCost / Math.max(tonnes, 1e-9) };
+  }
+  const REF = { Tc: 450, P: 200, F: 100, Tcond: -20, cat: true };
+  function costIndex(o) { const r = run(o), ref = run(REF); return 100 * r.cost / ref.cost; }
+  function best(grid) {
+    let b = null;
+    for (let Tc = 300; Tc <= 1000; Tc += 5) for (let P = 50; P <= 400; P += 10) for (let F = 50; F <= 500; F += 10) for (let Tcond = -40; Tcond <= 0; Tcond += 5) {
+      const r = run({ Tc, P, F, Tcond, cat: true });
+      if (!b || r.tonnes > b.tonnes) b = { Tc, P, F, Tcond, tonnes: r.tonnes };
+    }
+    return b;
+  }
+  function eqNH3(Tc, P) { const xe = solveX(0.25, 0.75, 0, Kp(Tc + 273.15) * P * P); return 2 * xe / (1 - 2 * xe); }
+  return { Kp, Kc, run, costIndex, best, REF, psatNH3, eqNH3 };
+})();
+
+/* ================= small chart helper (canvas) ================= */
+function niceStep(range, target) {
+  const raw = range / (target || 5), p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+  return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p;
+}
+function setupCanvas(cv, w, h, scale) {
+  scale = scale || 2; cv.width = w * scale; cv.height = h * scale;
+  const ctx = cv.getContext('2d'); ctx.setTransform(scale, 0, 0, scale, 0, 0); return ctx;
+}
+/* o: {x0,x1,y0,y1, series:[{pts,color,dash,w,label,fill}], vlines:[{x,label,color,dash}], hlines:[{y,label,color,dash}],
+       xlabel, ylabel, y2:{y0,y1,label,series}, marker:{x,color} , xticks, yticks } */
+function drawChart(ctx, W, H, o) {
+  const L = 48, R = o.y2 ? 52 : 14, T = 12, B = 38, pw = W - L - R, ph = H - T - B;
+  ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
+  const X = x => L + (x - o.x0) / (o.x1 - o.x0) * pw, Y = y => T + ph - (y - o.y0) / (o.y1 - o.y0) * ph;
+  ctx.font = '11px "Century Gothic","Gill Sans",Helvetica,Arial,sans-serif'; ctx.lineWidth = 1; ctx.strokeStyle = '#ddd'; ctx.fillStyle = '#333';
+  const xs = o.xstep || niceStep(o.x1 - o.x0, 7), ys = o.ystep || niceStep(o.y1 - o.y0, 5);
+  ctx.textAlign = 'center';
+  for (let x = Math.ceil(o.x0 / xs) * xs; x <= o.x1 + 1e-9; x += xs) { ctx.beginPath(); ctx.moveTo(X(x), T); ctx.lineTo(X(x), T + ph); ctx.stroke(); ctx.fillText(String(Math.round(x * 100) / 100), X(x), T + ph + 14); }
+  ctx.textAlign = 'right';
+  for (let y = Math.ceil(o.y0 / ys) * ys; y <= o.y1 + 1e-9; y += ys) { ctx.beginPath(); ctx.moveTo(L, Y(y)); ctx.lineTo(L + pw, Y(y)); ctx.stroke(); ctx.fillText(String(Math.round(y * 1000) / 1000), L - 5, Y(y) + 4); }
+  if (o.y2) { const y2s = o.y2.step || niceStep(o.y2.y1 - o.y2.y0, 5); ctx.textAlign = 'left'; ctx.fillStyle = o.y2.color || '#333'; for (let y = Math.ceil(o.y2.y0 / y2s) * y2s; y <= o.y2.y1 + 1e-9; y += y2s) { const yy = T + ph - (y - o.y2.y0) / (o.y2.y1 - o.y2.y0) * ph; ctx.fillText(String(Math.round(y * 1000) / 1000), L + pw + 5, yy + 4); } }
+  ctx.strokeStyle = '#111'; ctx.lineWidth = 1.2; ctx.strokeRect(L, T, pw, ph);
+  ctx.save(); ctx.beginPath(); ctx.rect(L, T, pw, ph); ctx.clip();
+  const drawSeries = (s, mapY) => {
+    if (!s.pts || !s.pts.length) return;
+    ctx.beginPath(); ctx.lineWidth = s.w || 2; ctx.strokeStyle = s.color; ctx.setLineDash(s.dash || []);
+    let pen = false; s.pts.forEach(p => { if (p[1] === null || isNaN(p[1])) { pen = false; return; } const px = X(p[0]), py = mapY(p[1]); if (!pen) { ctx.moveTo(px, py); pen = true; } else ctx.lineTo(px, py); });
+    ctx.stroke(); ctx.setLineDash([]);
+  };
+  (o.series || []).forEach(s => drawSeries(s, Y));
+  if (o.y2) o.y2.series.forEach(s => drawSeries(s, y => T + ph - (y - o.y2.y0) / (o.y2.y1 - o.y2.y0) * ph));
+  (o.hlines || []).forEach(h => { ctx.strokeStyle = h.color || '#111'; ctx.lineWidth = 1.3; ctx.setLineDash(h.dash || [6, 4]); ctx.beginPath(); ctx.moveTo(L, Y(h.y)); ctx.lineTo(L + pw, Y(h.y)); ctx.stroke(); ctx.setLineDash([]); if (h.label) { ctx.fillStyle = h.color || '#111'; ctx.textAlign = 'left'; ctx.fillText(h.label, L + 5, Y(h.y) - 4); } });
+  (o.vlines || []).forEach(v => { if (v.x < o.x0 || v.x > o.x1) return; ctx.strokeStyle = v.color || '#555'; ctx.lineWidth = 1.2; ctx.setLineDash(v.dash || [4, 3]); ctx.beginPath(); ctx.moveTo(X(v.x), T); ctx.lineTo(X(v.x), T + ph); ctx.stroke(); ctx.setLineDash([]); if (v.label) { ctx.fillStyle = v.color || '#333'; ctx.textAlign = 'left'; ctx.save(); ctx.translate(X(v.x) + 3, T + 10 + (v.dy || 0)); ctx.fillText(v.label, 0, 0); ctx.restore(); } });
+  ctx.restore();
+  // legend
+  let lx = L + 8, ly = T + ph + 30; ctx.textAlign = 'left';
+  const leg = (o.series || []).concat(o.y2 ? o.y2.series : []).filter(s => s.label);
+  ctx.fillStyle = '#111'; ctx.textAlign = 'center'; ctx.fillText(o.xlabel || '', L + pw / 2, H - 4);
+  ctx.save(); ctx.translate(11, T + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText(o.ylabel || '', 0, 0); ctx.restore();
+  if (o.y2) { ctx.save(); ctx.translate(W - 8, T + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillStyle = o.y2.color || '#111'; ctx.fillText(o.y2.label || '', 0, 0); ctx.restore(); }
+  // legend box top-right inside
+  let wmax = 0; leg.forEach(s => { wmax = Math.max(wmax, ctx.measureText(s.label).width); });
+  if (leg.length) { const bw = wmax + 38, bh = leg.length * 15 + 6, bx = L + pw - bw - 6, by = T + 6; ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(bx, by, bw, bh); ctx.strokeStyle = '#999'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, bh);
+    leg.forEach((s, i) => { const yy = by + 12 + i * 15; ctx.strokeStyle = s.color; ctx.lineWidth = 2.2; ctx.setLineDash(s.dash || []); ctx.beginPath(); ctx.moveTo(bx + 5, yy - 3); ctx.lineTo(bx + 26, yy - 3); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#111'; ctx.textAlign = 'left'; ctx.fillText(s.label, bx + 31, yy); }); }
+  if (o.marker) { ctx.strokeStyle = o.marker.color || '#111'; ctx.lineWidth = 1.5; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(X(o.marker.x), T); ctx.lineTo(X(o.marker.x), T + ph); ctx.stroke(); ctx.setLineDash([]); }
+}
+/* ================= worksheet framework ================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const frac = (n, d) => '<span class="frac"><span class="n">' + n + '</span><span class="d">' + d + '</span></span>';
+function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function numStr(x, sf) { sf = sf || 4; if (x === 0) return '0'; let s = Number(x.toPrecision(sf)); return String(s); }
+function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+const WS = { seeds: {}, snap: {}, kc: null, rows: { ab: [], haber: [] }, sims: {} };
+
+/* ---------- option lists for the drop-down answers ---------- */
+const OPTS = {
+  pc: [['physical', 'a physical change'], ['chemical', 'a chemical change']],
+  cond: [['heat', 'Heating'], ['cool', 'Cooling'], ['water', 'Adding a drop of water'], ['open', 'Opening the bottle'], ['reseal', 'Resealing the bottle']],
+  colour: [['blue', 'blue'], ['white', 'white']],
+  endo: [['endothermic', 'endothermic'], ['exothermic', 'exothermic']],
+  shift: [['right', 'shifts to the right'], ['left', 'shifts to the left'], ['none', 'does not shift']],
+  qcmp: [['lt', 'Q is less than Kc'], ['gt', 'Q is greater than Kc'], ['eq', 'Q equals Kc'], ['chg', 'The value of Kc itself changes']],
+  qcmp3: [['lt', 'Q is less than Kc'], ['gt', 'Q is greater than Kc'], ['eq', 'Q equals Kc']],
+  lessmore: [['less', 'less than one (sensible)'], ['more', 'more than one (check)']],
+  fr: [['system', 'system'], ['equilibrium', 'chemical equilibrium'], ['outside', 'a cause from outside the system'], ['inside', 'changes inside the system'], ['opposite', 'of the opposite kind (opposite direction)'], ['conditions', 'its temperature, its pressure, its concentration']]
+};
+function fillSelects(root) {
+  $$('select[data-set]', root).forEach(s => {
+    if (s.options.length) return;
+    s.add(new Option('choose…', ''));
+    (OPTS[s.dataset.set] || []).forEach(o => s.add(new Option(o[1], o[0])));
+  });
+}
+
+/* ---------- glossary and tool-tips ---------- */
+const GL = {
+  'reversible reaction': 'A reaction in which the products can react to form the reactants again. It is written with the symbol ⇌.',
+  'closed system': 'A system in which no matter enters or leaves. Energy as heat can still pass through the walls.',
+  'open system': 'A system in which matter can enter or leave, for example a gas escaping into the air.',
+  'dynamic equilibrium': 'The state of a reversible reaction in a closed system in which the forward and reverse reactions continue at the same rate, so the amounts of all the substances stay constant.',
+  'position of equilibrium': 'The proportions of reactants and products in the mixture at equilibrium. “To the right” means mostly products; “to the left” means mostly reactants.',
+  'reaction quotient': 'Q: the value of the Kc expression worked out for the concentrations at any moment, whether or not the mixture is at equilibrium.',
+  'equilibrium constant': 'Kc: the value that Q takes at equilibrium. At one temperature it has one fixed value, whatever the starting mixture.',
+  "Le Chatelier's principle": 'When a change in conditions is applied to a chemical reaction at equilibrium, the position of equilibrium shifts to the left or to the right in such a way that it counteracts (cancels) the change you applied.',
+  'catalyst': 'A substance that speeds up the forward and the reverse reactions equally. It does not change the position of equilibrium or the value of Kc.',
+  'endothermic': 'A reaction that takes in heat from the surroundings.',
+  'exothermic': 'A reaction that gives out heat to the surroundings.',
+  'recycle': 'To return unreacted gases to the reactor so that they can react on a later pass.'
+};
+(function glossary() {
+  const t = $('#gloss'); if (!t) return;
+  Object.keys(GL).forEach(k => { const tr = document.createElement('tr'); tr.innerHTML = '<td>' + k + '</td><td>' + GL[k] + '</td>'; t.appendChild(tr); });
+  const tip = $('#tip');
+  function show(el) { const r = el.getBoundingClientRect(); tip.textContent = GL[el.dataset.k] || ''; tip.style.display = 'block'; const w = tip.offsetWidth; let x = Math.min(window.innerWidth - w - 8, Math.max(8, r.left)); let y = r.bottom + 6; if (y + tip.offsetHeight > window.innerHeight - 8) y = r.top - tip.offsetHeight - 6; tip.style.left = x + 'px'; tip.style.top = y + 'px'; }
+  function hide() { tip.style.display = 'none'; }
+  $$('.gl').forEach(el => { el.tabIndex = 0; el.addEventListener('mouseenter', () => show(el)); el.addEventListener('mouseleave', hide); el.addEventListener('focus', () => show(el)); el.addEventListener('blur', hide); el.addEventListener('click', e => { e.stopPropagation(); show(el); }); });
+  document.addEventListener('click', hide);
+})();
+
+/* ---------- date in the running head ---------- */
+
+
+/* ---------- question generators (fresh numbers each time) ---------- */
+function inp(ans, extra) { return '<input class="fi" type="text" data-ans="' + ans + '" ' + (extra || '') + '>'; }
+function sel(set, ans) { return '<select class="fi" data-set="' + set + '" data-ans="' + ans + '"></select>'; }
+Object.assign(OPTS, {
+  heat: [['endo', 'takes in heat energy (endothermic)'], ['exo', 'gives out heat energy (exothermic)']],
+  rise: [['rises', 'rises'], ['falls', 'falls'], ['same', 'stays the same']],
+  effect: [['for', 'favours the forward reaction'], ['against', 'favours the reverse reaction'], ['none', 'has no effect on the position']],
+  who: [['first', 'the first student (375 °C, 1 atm)'], ['second', 'the second student (250 °C, 5 atm)']],
+  temps: [['200', '200 °C'], ['350', '350 °C'], ['450', '450 °C'], ['800', '800 °C'], ['1000', '1000 °C']],
+  presH: [['200', '200 atm'], ['300', '300 atm'], ['450', '450 atm'], ['700', '700 atm'], ['1000', '1000 atm']],
+  presC: [['2', '2 atm'], ['20', '20 atm'], ['200', '200 atm'], ['450', '450 atm']],
+  catal: [['fe', 'iron'], ['v2o5', 'vanadium(V) oxide'], ['pt', 'platinum'], ['ni', 'nickel']],
+  src: [['air', 'the air'], ['gas', 'natural gas'], ['crude', 'crude oil'], ['lime', 'limestone']],
+  fr2: [['both', 'both continue'], ['stop', 'both have stopped'], ['fwd', 'only the forward reaction continues']],
+  eqos: [['yes', 'would still be reached'], ['no', 'could not be reached']],
+  oc: [['closed', 'closed system: equilibrium can be reached'], ['open', 'open system: equilibrium cannot be reached']],
+  eqn: [['s', 'S + O₂ → SO₂'], ['so3', '2SO₂ + O₂ ⇌ 2SO₃'], ['oleum', 'SO₃ + H₂SO₄ → H₂S₂O₇'], ['h2so4', 'H₂S₂O₇ + H₂O → 2H₂SO₄']]
+});
+const GENDRAW = {}, GENS = {};
+function setFrac(el, f) { el.dataset.frac = f; if (el.dataset.first === undefined) el.dataset.first = f; }
+function openFrac(el) { const b = $$('.keybox', el); return b.length ? b.filter(x => x.checked).length / b.length : 0; }
+
+/* score and progress */
+const PARTS0 = { A: 'A Reversible reactions', B: 'B Equilibrium in a closed system', C: 'C Q, Kc and moles', D: 'D Le Chatelier’s principle', E: 'E The Haber process' };
+const PARTS = { A: 'A Reversible reactions, open and closed systems', B: 'B The Contact process', C: 'C The Haber process' };
+const r1 = x => Number(x.toFixed(1));
+function progress() {
+  const comps = $$('.mcq, .fill, .open'), parts = {}; let cur = 0, first = 0, tot = 0;
+  comps.forEach(c => {
+    const m = +c.dataset.marks || 0, p = c.dataset.part || 'A'; tot += m; const o = parts[p] || (parts[p] = { t: 0, c: 0, f: 0 }); o.t += m;
+    if (c.dataset.frac !== undefined) { o.n = (o.n || 0) + 1; const fr = +c.dataset.frac, f1 = +c.dataset.first; o.c += m * fr; cur += m * fr; o.f += m * f1; first += m * f1; }
+  });
+  const pr = $('#prog'); if (pr) pr.textContent = 'Score: ' + r1(cur) + ' of ' + tot + ' marks';
+  const sb = $('#scorebox'); if (!sb) return;
+  let h = '<table class="score"><tr><th>Part</th><th>Marks now</th><th>Marks on first attempts</th><th>Out of</th></tr>';
+  Object.keys(PARTS).forEach(k => { const o = parts[k] || { t: 0, c: 0, f: 0 }; h += '<tr><td>' + PARTS[k] + '</td><td class="r">' + r1(o.c) + '</td><td class="r">' + r1(o.f) + '</td><td class="r">' + o.t + '</td></tr>'; });
+  h += '<tr><th>Total</th><th>' + r1(cur) + '</th><th>' + r1(first) + '</th><th>' + tot + '</th></tr></table>';
+  const weak = Object.keys(PARTS).filter(k => parts[k] && parts[k].n && parts[k].c < 0.7 * parts[k].t).map(k => PARTS[k]);
+  h += '<p style="margin-top:8px">' + (weak.length ? 'You could read the cheat sheet again for: ' + weak.join('; ') + '.' : (cur >= tot ? 'Full marks.' : 'You could keep going with the questions you have not yet checked.')) + '</p>';
+  sb.innerHTML = h;
+}
+
+/* timer: a guide only, nothing locks */
+(function () {
+  let left = 1200, run = null; const tm = $('#tm'), go = $('#tmGo'), box = $('.timer');
+  const show = () => { const m = Math.floor(left / 60), s = left % 60; tm.textContent = (left < 0 ? '+' : '') + String(Math.abs(m)).padStart(2, '0') + ':' + String(Math.abs(s)).padStart(2, '0'); box.classList.toggle('warn', left <= 300); };
+  function tick() { left--; if (left < 0) { tm.textContent = 'Time is up'; box.classList.add('warn'); clearInterval(run); run = null; go.textContent = 'Start timer'; return; } show(); }
+  go.onclick = () => { if (run) { clearInterval(run); run = null; go.textContent = 'Start timer'; } else { run = setInterval(tick, 1000); go.textContent = 'Pause timer'; } };
+  $('#tmReset').onclick = () => { clearInterval(run); run = null; left = 1200; go.textContent = 'Start timer'; show(); };
+  show();
+})();
+
+function renderGen(el) {
+  const name = el.dataset.gen;
+  if (WS.seeds[name] === undefined) WS.seeds[name] = Math.floor(Math.random() * 1e9);
+  const body = $('.gbody', el);
+  body.innerHTML = GENS[name](mulberry(WS.seeds[name]));
+  fillSelects(body);
+  if (GENDRAW[name]) GENDRAW[name](body, mulberry(WS.seeds[name]));
+  const nb = $('.newn', body);
+  if (nb) nb.onclick = () => { WS.seeds[name] = Math.floor(Math.random() * 1e9); renderGen(el); finish(true); };
+}
+
+/* ---------- components ---------- */
+let uid = 0;
+const SRC = {
+  plateauT: () => WS.sims.s1 ? WS.sims.s1.plateauT() : null,
+  'snapA.dSO2': () => snapVal('A', s => s.start[0] - s.now[0]),
+  'snapA.dO2': () => snapVal('A', s => s.start[1] - s.now[1]),
+  'snapA.dSO3': () => snapVal('A', s => s.now[2] - s.start[2]),
+  'snapA.Q': () => snapVal('A', s => s.Q),
+  'snapB.Q': () => snapVal('B', s => s.Q),
+  hy3: () => HABER.run({ Tc: 450, P: 200, F: 100, Tcond: -20, cat: true }).y3 * 100,
+  htph: () => HABER.run({ Tc: 450, P: 200, F: 100, Tcond: -20, cat: true }).tonnes,
+  bestRow: () => {
+    const r = WS.rows.haber.filter(x => x.P === 200 && x.F === 100 && x.C === -20 && x.cat);
+    if (!r.length) return null; let b = r[0]; r.forEach(x => { if (x.tph > b.tph) b = x; }); return b.T;
+  }
+};
+function snapVal(k, f) { const s = WS.snap[k]; if (!s || s.dirty) return null; const v = f(s); return v; }
+function getAns(i) {
+  if (i.dataset.src) { const f = SRC[i.dataset.src]; return f ? f() : null; }
+  return i.dataset.ans === undefined ? null : i.dataset.ans;
+}
+function ansText(i, a) {
+  if (i.tagName === 'SELECT') { const o = Array.from(i.options).find(o => o.value === String(a)); return o ? o.text : a; }
+  if (i.type === 'checkbox') return a === '1' ? 'tick' : 'leave empty';
+  return numStr(Number(a), 4);
+}
+function initMCQ(el) {
+  const multi = el.hasAttribute('data-multi'), name = 'm' + (++uid);
+  $$('input', el).forEach(i => { i.type = multi ? 'checkbox' : 'radio'; if (!multi) i.name = name; });
+  el._tries = 0;
+  $('.chk', el).onclick = () => checkMCQ(el, false);
+}
+function checkMCQ(el, silent) {
+  const fb = $('.fb', el), ans = el.dataset.ans.split(',').sort(), sel = $$('input', el).filter(i => i.checked).map(i => i.value).sort();
+  if (!sel.length) { fb.textContent = 'Choose an answer first.'; return; }
+  const ok = sel.join(',') === ans.join(',');
+  el.dataset.ok = ok ? '1' : '0'; setFrac(el, ok ? 1 : 0);
+  if (!silent) el._tries++;
+  $$('label.opt', el).forEach(l => { const i = $('input', l); l.classList.remove('good', 'bad', 'key'); if (i.checked) l.classList.add(ans.includes(i.value) ? 'good' : 'bad'); });
+  if (ok) fb.innerHTML = '<b class="ok">✓ Correct.</b> ' + (el.dataset.why || '');
+  else {
+    fb.innerHTML = '<span class="no">✗ Not yet.</span> ' + (el.dataset.hint || '');
+    if (el._tries >= 2) {
+      const b = document.createElement('button'); b.className = 'btn small noprint'; b.textContent = 'Show the answer'; b.style.marginLeft = '8px';
+      b.onclick = () => { $$('label.opt', el).forEach(l => { if (ans.includes($('input', l).value)) l.classList.add('key'); }); fb.innerHTML = '<b>Answer:</b> the outlined choice. ' + (el.dataset.why || ''); };
+      fb.appendChild(b);
+    }
+  }
+  progress();
+}
+function initFill(el) {
+  el._tries = 0;
+  fillSelects(el);
+  $$('input.fi[type=text]', el).forEach(i => { i.setAttribute('inputmode', 'decimal'); i.autocomplete = 'off'; });
+  const b = $('.chk', el); if (b) b.onclick = () => checkFill(el, false);
+}
+function checkFill(el, silent) {
+  if (el.classList.contains('challenge')) return checkChallenge(el, silent);
+  const fb = $('.fb', el);
+  if (el.id === 'q31' && WS.rows.ab.filter(r => r.temp === 'cool').length < 4) { fb.innerHTML = '<span class="no">You should record at least four runs at the lower temperature first.</span>'; return; }
+  if (!$$('.fi', el).length) { fb.textContent = 'There is nothing to check yet.'; return; }
+  if (!silent && !$$('.fi', el).some(i => i.tagName === 'SELECT' ? i.value !== '' : (i.type === 'checkbox' ? i.checked : i.value.trim() !== ''))) { fb.innerHTML = '<span class="no">You should answer before you press Check.</span>'; return; }
+  let tot = 0, good = 0, missing = false, bad = [];
+  $$('.ansr', el).forEach(a => a.remove());
+  $$('.fi', el).forEach(i => {
+    const a = getAns(i); i.classList.remove('good', 'bad');
+    if (a === null) { missing = true; return; }
+    tot++;
+    let ok;
+    if (i.type === 'checkbox') ok = (i.checked ? '1' : '0') === String(a);
+    else if (i.tagName === 'SELECT') ok = i.value === String(a);
+    else {
+      const v = parseFloat(String(i.value).replace(',', '.')), x = parseFloat(a);
+      const abs = i.dataset.abs !== undefined ? parseFloat(i.dataset.abs) : null, tol = i.dataset.tol !== undefined ? parseFloat(i.dataset.tol) : 0.01;
+      ok = !isNaN(v) && (abs !== null ? Math.abs(v - x) <= abs + 1e-9 : Math.abs(v - x) <= Math.abs(x) * tol + 1e-9);
+    }
+    if (i.type !== 'checkbox' || i.checked || String(a) === '1') i.classList.add(ok ? 'good' : 'bad');
+    if (ok) good++; else bad.push([i, a]);
+  });
+  if (missing) { fb.innerHTML = '<span class="no">This question uses a reading from a simulation that you have not made yet.</span> You should complete the run or the snapshot, then press Check again.'; if (!tot) return; }
+  if (!silent) el._tries++;
+  el.dataset.ok = (good === tot && !missing) ? '1' : '0'; if (tot) setFrac(el, good / tot);
+  if (good === tot && !missing) fb.innerHTML = '<b class="ok">✓ All ' + tot + ' answers are correct.</b>';
+  else {
+    fb.innerHTML = (missing ? fb.innerHTML + '<br>' : '') + '<span class="no">' + good + ' of ' + tot + ' correct.</span> Look at the boxes outlined in red and read the hint.';
+    if (el._tries >= 2) {
+      const b = document.createElement('button'); b.className = 'btn small noprint'; b.textContent = 'Show the answers'; b.style.marginLeft = '8px';
+      b.onclick = () => bad.forEach(p => { const s = document.createElement('span'); s.className = 'ansr'; s.textContent = '(' + ansText(p[0], p[1]) + ')'; p[0].insertAdjacentElement('afterend', s); });
+      fb.appendChild(b);
+    }
+  }
+  progress();
+}
+function initOpen(el) {
+  const b = $('.cmpb', el), fb = $('.fb', el);
+  const md = $('details.model', el); if (md) { md.style.display = 'none'; }
+  b.onclick = () => compareOpen(el, false);
+}
+function compareOpen(el, silent, saved) {
+  const fb = $('.fb', el), txt = $('textarea', el).value, words = txt.trim().split(/\s+/).filter(Boolean).length;
+  if (words < 10 && !silent) { fb.innerHTML = '<span class="no">You should write a few sentences first.</span> At least 10 words are needed for a comparison.'; return; }
+  const keys = JSON.parse(el.dataset.keys), box = $('.keys', el);
+  box.innerHTML = '<div><b>Key ideas.</b> A tick means the check found the idea in your answer. You can tick or untick a box yourself if you used different words.</div>';
+  keys.forEach((k, idx) => {
+    let found = false; try { found = new RegExp(k[1], 'i').test(txt); } catch (e) { }
+    const l = document.createElement('label'); const c = document.createElement('input'); c.type = 'checkbox'; c.className = 'keybox'; c.checked = saved ? !!saved[idx] : found;
+    l.appendChild(c); l.appendChild(document.createTextNode(' ' + k[0])); box.appendChild(l);
+    c.onchange = () => { el.dataset.frac = openFrac(el); progress(); };
+  });
+  const note = document.createElement('div'); note.className = 'note'; note.textContent = 'Compare your answer with the model answer, then add any missing idea to your own answer.'; box.appendChild(note);
+  box.style.display = 'block';
+  const md = $('details.model', el); if (md) md.style.display = '';
+  el.dataset.cmp = '1'; fb.innerHTML = ''; setFrac(el, openFrac(el));
+  progress();
+}
+const CHALLENGE = { best: null };
+function checkChallenge(el, silent) {
+  const fb = $('.fb', el), v = id => parseFloat(String($('#' + id).value).replace(',', '.'));
+  const o = { Tc: v('c_T'), P: v('c_P'), F: v('c_F'), Tcond: v('c_C'), cat: true };
+  if ([o.Tc, o.P, o.F, o.Tcond].some(isNaN)) { fb.innerHTML = '<span class="no">You should fill in all four settings.</span>'; return; }
+  if (o.Tc < 300 || o.Tc > 1000 || o.P < 50 || o.P > 400 || o.F < 50 || o.F > 500 || o.Tcond < -40 || o.Tcond > 0) { fb.innerHTML = '<span class="no">One setting is outside the range of the sliders.</span> Temperature 300 to 1000, pressure 50 to 400, flow 50 to 500, condenser −40 to 0.'; return; }
+  if (!CHALLENGE.best) { let b = 0; for (let T = 300; T <= 1000; T += 5) { const r = HABER.run({ Tc: T, P: 400, F: 500, Tcond: -40, cat: true }); if (r.tonnes > b) b = r.tonnes; } CHALLENGE.best = b; }
+  const r = HABER.run(o), pct = 100 * r.tonnes / CHALLENGE.best;
+  if (!silent) el._tries = (el._tries || 0) + 1;
+  const ok = pct >= 95; el.dataset.ok = ok ? '1' : '0';
+  fb.innerHTML = (ok ? '<b class="ok">✓ Excellent.</b> ' : '<span class="no">✗ Not yet at 95 %.</span> ') + 'Your settings make <b>' + r.tonnes.toFixed(2) + ' tonnes of ammonia per hour</b>, which is <b>' + pct.toFixed(0) + ' %</b> of the best that the model allows (' + CHALLENGE.best.toFixed(2) + ' tonnes per hour). ' + (ok ? '' : 'You could push the pressure, the flow and the condenser towards the ends of their ranges, then search for the best temperature again.');
+  progress();
+}
+
+
+/* ---------- save and retrieve ---------- */
+const LSKEY = 'wsReversibleHaberContactTest_v1';
+function assignSids() { $$('.page input, .page select, .page textarea').forEach((e, i) => { if (!e.closest('.controls') && !e.closest('.nosave')) e.dataset.sid = 'f' + i; }); $$('.mcq,.fill,.open').forEach((c, i) => c.dataset.cid = 'c' + i); }
+function collect() {
+  const fields = {}; $$('[data-sid]').forEach(e => { fields[e.dataset.sid] = (e.type === 'checkbox' || e.type === 'radio') ? e.checked : e.value; });
+  const checked = $$('[data-cid]').filter(c => c.dataset.ok !== undefined || c.dataset.cmp === '1').map(c => c.dataset.cid);
+  const keys = {}; $$('.open').forEach(o => { keys[o.dataset.cid] = $$('.keybox', o).map(k => k.checked); });
+  const rowsState = { ab: WS.rows.ab.map(r => Object.assign({}, r)), haber: WS.rows.haber.map(r => Object.assign({}, r)) };
+  const firsts = {}; $$('[data-cid]').forEach(c => { if (c.dataset.first !== undefined) firsts[c.dataset.cid] = c.dataset.first; });
+  return { v: 1, firsts, saved: new Date().toISOString(), seeds: WS.seeds, fields, checked, keys, rows: rowsState, snap: WS.snap, kc: WS.kc };
+}
+function apply(d) {
+  WS.seeds = d.seeds || {}; $$('.gen').forEach(renderGen);
+  WS.rows.ab = (d.rows && d.rows.ab) || []; WS.rows.haber = (d.rows && d.rows.haber) || []; WS.snap = d.snap || {}; WS.kc = d.kc || null;
+  if (WS.sims.rebuild) WS.sims.rebuild();
+  finish(false);
+  $$('.mcq,.fill,.open').forEach(initOnce);
+  assignSids();
+  Object.keys(d.fields || {}).forEach(k => { const e = $('[data-sid="' + k + '"]'); if (!e) return; if (e.type === 'checkbox' || e.type === 'radio') e.checked = !!d.fields[k]; else e.value = d.fields[k]; });
+  (d.checked || []).forEach(cid => {
+    const c = $('[data-cid="' + cid + '"]'); if (!c) return;
+    if (c.classList.contains('mcq')) checkMCQ(c, true); else if (c.classList.contains('fill')) checkFill(c, true); else compareOpen(c, true, (d.keys || {})[cid]);
+  });
+  Object.keys(d.firsts || {}).forEach(k => { const e = $('[data-cid="' + k + '"]'); if (e) e.dataset.first = d.firsts[k]; });
+  progress();
+}
+function initOnce(c) { if (c._init) return; c._init = true; if (c.classList.contains('mcq')) initMCQ(c); else if (c.classList.contains('fill')) initFill(c); else if (c.classList.contains('open')) initOpen(c); }
+function finish(reinit) { if (reinit) { $$('.gen .fill').forEach(c => { c._init = false; }); } $$('.mcq,.fill,.open').forEach(initOnce); assignSids(); progress(); }
+function status(msg) { const s = $('#status'); s.textContent = msg; clearTimeout(status.t); status.t = setTimeout(() => s.textContent = '', 9000); }
+$('#bSave').onclick = () => {
+  const d = collect(), json = JSON.stringify(d); let ls = false;
+  try { localStorage.setItem(LSKEY, json); ls = true; } catch (e) { }
+  const blob = new Blob([json], { type: 'application/json' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'reversible_haber_contact_test_progress.json'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  status('Progress saved' + (ls ? ' in this browser and' : '') + ' as the file reversible_haber_contact_test_progress.json.');
+};
+$('#bRetr').onclick = () => {
+  const r = $('#retr'); r.style.display = 'block'; let has = false, when = '';
+  try { const s = localStorage.getItem(LSKEY); if (s) { has = true; when = new Date(JSON.parse(s).saved).toLocaleString('en-GB'); } } catch (e) { }
+  $('#bRetrLocal').disabled = !has; $('#retrInfo').textContent = has ? 'A copy saved in this browser on ' + when + ' is available.' : 'No copy is saved in this browser. You can choose a saved file instead.';
+};
+$('#bRetrClose').onclick = () => $('#retr').style.display = 'none';
+$('#bRetrLocal').onclick = () => { try { apply(JSON.parse(localStorage.getItem(LSKEY))); status('Progress retrieved from this browser.'); $('#retr').style.display = 'none'; } catch (e) { status('The saved copy could not be read.'); } };
+$('#bRetrFile').onclick = () => $('#fileIn').click();
+$('#fileIn').onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { try { apply(JSON.parse(rd.result)); status('Progress retrieved from the file.'); $('#retr').style.display = 'none'; } catch (er) { status('That file could not be read.'); } }; rd.readAsText(f); e.target.value = ''; };
+$('#bPdf').onclick = $('#bPdf2').onclick = () => { status('In the print window, choose “Save as PDF”, paper size A4.'); setTimeout(() => window.print(), 150); };
+/* ================= automatic A4 pagination ================= */
+(function () {
+  $$('.gen').forEach(renderGen);
+  const old = $$('section.page'), nodes = [];
+  old.forEach(p => Array.from(p.children).forEach(c => { if (!c.classList.contains('rh') && !c.classList.contains('pf')) nodes.push(c); }));
+  // build units
+  const units = []; let cur = [];
+  nodes.forEach((n, i) => {
+    cur.push(n); const next = nodes[i + 1];
+    const glue = /^H[23]$/.test(n.tagName) || (n.classList.contains('cheat') && next && !next.classList.contains('simbox')) || (n.classList.contains('sub'));
+    if (!glue) { units.push(cur); cur = []; }
+  });
+  if (cur.length) units.push(cur);
+  const head = old[0].querySelector('.rh').outerHTML, foot = old[0].querySelector('.pf').outerHTML;
+  const host = old[0].parentNode, anchor = old[old.length - 1].nextSibling;
+  const wrap = document.createElement('div'); old.forEach(p => p.remove());
+  function newPage() { const s = document.createElement('section'); s.className = 'page'; s.innerHTML = head + foot; host.insertBefore(s, anchor); return s; }
+  const A4 = 1122, bottomPad = 68;
+  let page = newPage(), pf = page.querySelector('.pf');
+  const limit = A4 - bottomPad;
+  const over = (pg, n) => { const top = pg.getBoundingClientRect().top; return n.getBoundingClientRect().bottom - top + parseFloat(getComputedStyle(n).marginBottom || 0) > limit; };
+  units.forEach(u => {
+    u.forEach(n => page.insertBefore(n, pf));
+    const last = u[u.length - 1];
+    if (over(page, last) && page.children.length - u.length > 2) {
+      const ci = u.findIndex(n => n.classList.contains('cheat'));
+      const keepHead = ci >= 0 && ci < u.length - 1 && !over(page, u[ci]);
+      page = newPage(); pf = page.querySelector('.pf');
+      (keepHead ? u.slice(ci + 1) : u).forEach(n => page.insertBefore(n, pf));
+    }
+  });
+  $$('.rh .dt').forEach(e => e.textContent = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+})();
+/* ================= Simulation 1 interface ================= */
+(function () {
+  const root = $('#sim1'); if (!root) return;
+  const sim = new SO3Sim();
+  const boxC = $('#s1box'), gC = $('#s1graph'), qC = $('#s1qgraph');
+  const bx = setupCanvas(boxC, 360, 300), gx = setupCanvas(gC, 680, 200), qx = setupCanvas(qC, 680, 120);
+  boxC.style.width = '360px'; boxC.style.height = '300px';
+  const COL = ['#1f5fbf', '#d1362b', '#7a3cb0'], PRESETS = { A: [100, 100, 0], B: [0, 0, 100], C: [100, 50, 0] };
+  let running = false, speed = 2, acc = 0, hist = [], marks = [], lastEvent = 0, nextSample = 0, preset = 'A', startCounts = [100, 100, 0], myMark = null, plateauShown = null, visible = true, lastTs = 0;
+
+  function Qfrom(n1, n2, n3, A) { if (n1 < 0.5 || n2 < 0.5) return null; return (n3 * n3) / (n1 * n1 * n2) * A; }
+  function sample() {
+    const c = sim.counts(), A = sim.W * sim.H / 1e4; hist.push({ t: sim.t, c, A, q: null });
+    const wm = winMeans(); hist[hist.length - 1].q = Qfrom(wm[0], wm[1], wm[2], A);
+  }
+  /* mean counts since the lines went level (8 s after a start or a change); 3 s before that */
+  function winMeans() {
+    const t0 = sim.t - lastEvent > 12 ? lastEvent + 8 : sim.t - 3;
+    let w = hist.filter(h => h.t >= t0); if (!w.length) w = hist.slice(-1);
+    return [0, 1, 2].map(k => w.reduce((a, h) => a + h.c[k], 0) / w.length);
+  }
+  function meanLast(n) { const w = hist.slice(-n); if (!w.length) return null; return [0, 1, 2].map(k => w.reduce((a, h) => a + h.c[k], 0) / w.length); }
+  function currentQ() { const h = hist[hist.length - 1]; return h ? h.q : null; }
+  function eqInfo() {
+    const s = hist.filter(h => h.t >= lastEvent); if (s.length < 48) return { ok: false, young: true };
+    const last = s.slice(-24), m = (arr, k) => arr.reduce((a, h) => a + h.c[k], 0) / arr.length;
+    const F = [0, 1, 2].map(k => m(last, k)), h1 = last.slice(0, 12), h2 = last.slice(12);
+    const flat = [0, 1, 2].every(k => Math.abs(m(h1, k) - m(h2, k)) <= 6);
+    let idx = s.length - 1; const tol = 6;
+    for (let i = s.length - 1; i >= 11; i--) { const w = s.slice(i - 11, i + 1); if ([0, 1, 2].some(k => Math.abs(m(w, k) - F[k]) > tol)) break; idx = i; }
+    const t = Math.max(s[0].t, s[idx].t - 1.5);
+    return { ok: flat, flat, t, F };
+  }
+  const cmpEl = $('#s1cmp'), msg = $('#s1msg');
+  function updateReadouts() {
+    const c = sim.counts(); $('#s1t').textContent = sim.t.toFixed(0) + ' s'; $('#s1n').textContent = c[0] + ' · ' + c[1] + ' · ' + c[2];
+    $('#s1rf').textContent = sim.rateOver(sim.fwd, 6).toFixed(1); $('#s1rr').textContent = sim.rateOver(sim.rev, 6).toFixed(1);
+    const q = currentQ(); $('#s1q').textContent = q === null ? '–' : numStr(q, 3);
+    $('#s1kc').textContent = WS.kc ? numStr(WS.kc.Q, 3) + ' (at ' + WS.kc.T + ' °C)' : 'not stored';
+    if (!hist.length) cmpEl.innerHTML = running ? 'Starting…' : 'Press <b>Run</b> to start.';
+    else if (!WS.kc) cmpEl.innerHTML = 'When the lines are level, press <b>Store Q as Kc</b>. Then you can compare Q with Kc after a change.';
+    else if (q === null) cmpEl.textContent = 'Q cannot be worked out while there is no SO₂ or no O₂.';
+    else {
+      const r = q / WS.kc.Q; let t = r < 0.75 ? 'Q is less than Kc: the net change is to the <b>right</b> (more SO₃).' : (r > 1.33 ? 'Q is greater than Kc: the net change is to the <b>left</b> (more SO₂ and O₂).' : 'Q is about equal to Kc: the mixture is <b>at equilibrium</b>.');
+      if (WS.kc.T !== sim.TC) t = 'The temperature is not the one at which you stored Kc, so Kc has a different value now. Watch where Q settles. ' + t;
+      cmpEl.innerHTML = t;
+    }
+  }
+  function drawBox() {
+    const W = sim.W, H = sim.H, off = 300 - H; bx.clearRect(0, 0, 360, 300); bx.fillStyle = '#fff'; bx.fillRect(0, 0, 360, 300);
+    bx.fillStyle = '#e4e4e4'; bx.fillRect(0, 0, 360, off); bx.strokeStyle = '#999'; bx.lineWidth = 1;
+    for (let x = -20; x < 380; x += 12) { bx.beginPath(); bx.moveTo(x, off); bx.lineTo(x + 12, 0); bx.stroke(); }
+    bx.strokeStyle = '#111'; bx.lineWidth = 3; bx.beginPath(); bx.moveTo(0, off); bx.lineTo(W, off); bx.stroke();
+    bx.lineWidth = 1.5; bx.strokeRect(0.75, off, W - 1.5, H - 0.75);
+    for (const q of sim.p) {
+      const r = sim.rad[q.s] * 1.15; bx.beginPath(); bx.arc(q.x, q.y + off, r, 0, 6.283); bx.fillStyle = COL[q.s]; bx.fill(); bx.lineWidth = 1; bx.strokeStyle = '#111'; bx.stroke();
+      if (q.cd > 0.45) { bx.beginPath(); bx.arc(q.x, q.y + off, r + 3, 0, 6.283); bx.strokeStyle = '#e8a400'; bx.lineWidth = 2; bx.stroke(); }
+    }
+  }
+  function drawGraphs() {
+    const t1 = Math.max(60, Math.ceil(sim.t / 10) * 10), t0 = t1 - 60 < 0 ? 0 : t1 - 60;
+    const w = hist.filter(h => h.t >= t0 - 0.3); let mx = 0; w.forEach(h => { mx = Math.max(mx, h.c[0], h.c[1], h.c[2]); });
+    const ymax = Math.max(100, Math.ceil(mx * 1.08 / 20) * 20);
+    const vl = marks.map(m => ({ x: m.t, label: m.label, color: '#555', dy: 0 }));
+    if (myMark !== null) vl.push({ x: myMark, label: 'your mark', color: '#b04400', dash: [2, 3], dy: 14 });
+    if (plateauShown !== null) vl.push({ x: plateauShown, label: 'equilibrium reached', color: '#0a6a2a', dash: [], dy: 28 });
+    drawChart(gx, 680, 200, { x0: t0, x1: t1, y0: 0, y1: ymax, xlabel: 'time (s)', ylabel: 'number of molecules', vlines: vl,
+      series: [{ pts: w.map(h => [h.t, h.c[0]]), color: COL[0], label: 'SO₂' }, { pts: w.map(h => [h.t, h.c[1]]), color: COL[1], label: 'O₂' }, { pts: w.map(h => [h.t, h.c[2]]), color: COL[2], label: 'SO₃' }] });
+    const qs = w.map(h => h.q).filter(v => v !== null); let qm = 4; if (qs.length) { const tail = qs.slice(-12); qm = Math.max(4, 2.4 * tail.reduce((a, b) => a + b, 0) / tail.length); } if (WS.kc) qm = Math.max(qm, 2.4 * WS.kc.Q); qm = Math.min(qm, 80);
+    drawChart(qx, 680, 120, { x0: t0, x1: t1, y0: 0, y1: qm, xlabel: '', ylabel: 'Q', hlines: WS.kc ? [{ y: WS.kc.Q, label: 'Kc stored', color: '#0a6a2a' }] : [], vlines: vl.map(v => Object.assign({}, v, { label: '' })), series: [{ pts: w.map(h => [h.t, h.q]), color: '#222', w: 1.8, label: 'Q' }] });
+  }
+  function frame(ts) {
+    requestAnimationFrame(frame); if (!visible) { lastTs = ts; return; }
+    const dt = Math.min(0.06, (ts - lastTs) / 1000 || 0); lastTs = ts;
+    if (running) { acc += dt * speed; let n = 0; while (acc >= 0.02 && n < 12) { sim.step(0.02); acc -= 0.02; n++; if (sim.t >= nextSample) { sample(); nextSample += 0.25; } } if (acc > 0.2) acc = 0; }
+    drawBox(); drawGraphs(); updateReadouts();
+  }
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0 }).observe(root);
+
+  function applyPreset(runNow) {
+    preset = $('#s1preset').value; const p = PRESETS[preset];
+    sim.TC = 450; sim.catalyst = false; $('#s1T').value = 450; $('#s1Tv').textContent = '450 °C'; $('#s1cat').checked = false; $('#s1V').value = 100; $('#s1Vv').textContent = '100 %';
+    sim.H = sim.Hmax; sim.reset(p[0], p[1], p[2]); hist = []; marks = []; lastEvent = 0; nextSample = 0; myMark = null; plateauShown = null; acc = 0; startCounts = p.slice();
+    msg.textContent = ''; setRun(runNow);
+  }
+  function setRun(r) { running = r; $('#s1run').textContent = r ? 'Pause' : 'Run'; }
+  $('#s1run').onclick = () => { if (!hist.length && !running) { sample(); nextSample = 0.25; } setRun(!running); };
+  $('#s1reset').onclick = () => applyPreset(false);
+  $('#s1preset').onchange = () => applyPreset(true);
+  $('#s1speed').onchange = e => speed = parseFloat(e.target.value);
+  $('#s1T').oninput = e => { sim.TC = parseInt(e.target.value, 10); $('#s1Tv').textContent = sim.TC + ' °C'; };
+  $('#s1T').onchange = () => { marks.push({ t: sim.t, label: sim.TC + ' °C' }); lastEvent = sim.t; };
+  $('#s1V').oninput = e => { sim.setVolume(parseInt(e.target.value, 10) / 100); $('#s1Vv').textContent = e.target.value + ' %'; };
+  $('#s1V').onchange = e => { marks.push({ t: sim.t, label: 'volume ' + e.target.value + ' %' }); lastEvent = sim.t; };
+  $('#s1cat').onchange = e => { sim.catalyst = e.target.checked; marks.push({ t: sim.t, label: e.target.checked ? 'catalyst on' : 'catalyst off' }); lastEvent = sim.t; };
+  $$('[data-add]', root).forEach(b => b.onclick = () => {
+    const [s, n] = b.dataset.add.split(':').map(Number); const names = ['SO₂', 'O₂', 'SO₃'];
+    if (n > 0) { if (sim.p.length + n > 420) { msg.textContent = 'The box is full.'; return; } sim.add(s, n, 0); marks.push({ t: sim.t, label: '+' + n + ' ' + names[s] }); }
+    else { const k = sim.remove(s, -n); marks.push({ t: sim.t, label: '−' + k + ' ' + names[s] }); }
+    lastEvent = sim.t; if (!running) { sample(); }
+  });
+  $('#s1mark').onclick = () => {
+    const e = eqInfo(); myMark = sim.t;
+    if (e.young) msg.innerHTML = 'Too early to judge: let the simulation run for at least 12 s since the last change.';
+    else if (e.flat) msg.innerHTML = '<b>Yes.</b> The three lines are level over the last 6 s. You should now read from the graph the time at which they first became level.';
+    else msg.innerHTML = '<b>Not yet.</b> At least one line is still rising or falling. You could let it run for longer.';
+  };
+  $('#s1snap').onclick = () => {
+    const e = eqInfo(); if (!hist.length) { msg.textContent = 'Run the simulation first.'; return; }
+    if (marks.length) { msg.innerHTML = 'You made a change after the start. You should press <b>Reset</b>, run again without changes, then take the snapshot.'; return; }
+    if (!e.ok) { msg.innerHTML = 'The lines are not level yet. You could wait, then press the button again.'; return; }
+    if (sim.t - lastEvent < 30) { msg.innerHTML = 'Q is still settling. You could let it run until the time reads at least 30 s, then press the button again.'; return; }
+    const key = preset === 'B' ? 'B' : 'A', c = winMeans().map(x => Math.round(x)), q = currentQ();
+    WS.snap[key] = { start: startCounts.slice(), now: c, Q: Number(numStr(q, 3)), t: Number(sim.t.toFixed(0)), preset }; renderSnap();
+    msg.innerHTML = 'Snapshot ' + key + ' stored.';
+  };
+  $('#s1kcb').onclick = () => {
+    const e = eqInfo(); if (!hist.length) { msg.textContent = 'Run the simulation first.'; return; }
+    if (!e.ok) { msg.innerHTML = 'The lines are not level yet. You could wait, then press the button again.'; return; }
+    const A = sim.W * sim.H / 1e4, wm = winMeans();
+    const Q = Qfrom(wm[0], wm[1], wm[2], A); WS.kc = { Q: Number(numStr(Q, 3)), T: sim.TC }; msg.innerHTML = 'Kc stored: ' + numStr(Q, 3) + '.';
+  };
+  function renderSnap() {
+    ['A', 'B'].forEach(k => {
+      const s = WS.snap[k], p = k.toLowerCase();
+      for (let i = 0; i < 3; i++) { $('#s' + p + i).textContent = s ? s.start[i] : '–'; $('#s' + p + (i + 3)).textContent = s ? s.now[i] : '–'; }
+      $('#s' + p + 'q').textContent = s ? numStr(s.Q, 3) : '–';
+    });
+  }
+  WS.sims.s1 = { plateauT: () => { const e = eqInfo(); return e.ok ? Number(e.t.toFixed(1)) : null; }, showPlateau: () => { const e = eqInfo(); if (e.ok) plateauShown = e.t; }, renderSnap };
+  const oldRebuild = WS.sims.rebuild; WS.sims.rebuild = function () { renderSnap(); if (oldRebuild) oldRebuild(); };
+  // plateau marker is drawn when Q2.4 has been checked
+  const q24 = $('#q24 .chk'); if (q24) q24.addEventListener('click', () => setTimeout(() => WS.sims.s1.showPlateau(), 0));
+  applyPreset(false); renderSnap(); requestAnimationFrame(frame);
+  WS.sims.s1.test = { sim, step: n => { for (let i = 0; i < n; i++) { sim.step(0.02); if (sim.t >= nextSample) { sample(); nextSample += 0.25; } } }, eqInfo, hist: () => hist, setRun };
+})();
+/* ================= Haber plant interface ================= */
+(function () {
+  const root = $('#simH'); if (!root) return;
+  const gx = setupCanvas($('#hgraph'), 680, 130);
+  const id = s => $('#' + s), cfg = () => ({ Tc: +id('hT').value, P: +id('hP').value, F: +id('hF').value, Tcond: +id('hC').value, cat: id('hcat').checked });
+  const f2 = (x, d) => x.toFixed(d), sci = x => { if (!isFinite(x) || x === 0) return '0'; const e = Math.floor(Math.log10(Math.abs(x))); const m = x / Math.pow(10, e); return Math.abs(e) < 3 ? numStr(x, 3) : m.toFixed(2) + ' × 10<sup>' + e + '</sup>'; };
+  let last = null;
+  function update() {
+    const o = cfg(), r = HABER.run(o); last = { o, r };
+    id('hTv').textContent = o.Tc + ' °C'; id('hPv').textContent = o.P + ' atm'; id('hFv').textContent = o.F + ' kmol h⁻¹'; id('hCv').textContent = (o.Tcond < 0 ? '−' + Math.abs(o.Tcond) : o.Tcond) + ' °C';
+    id('h_P').textContent = o.P + ' atm'; id('h_T').textContent = o.Tc + ' °C'; id('h_cat').textContent = o.cat ? 'iron catalyst' : 'no catalyst'; id('h_Tc').textContent = id('hCv').textContent;
+    id('h_fresh').textContent = f2(r.fresh, 1) + ' kmol h⁻¹'; id('h_in').textContent = o.F + ' kmol h⁻¹ in'; id('h_out').textContent = 'gas out: ' + f2(r.y3 * 100, 1) + '% NH₃';
+    id('h_prod').textContent = f2(r.prodKmol, 1) + ' kmol h⁻¹'; id('h_prod2').textContent = f2(r.tonnes, 2) + ' t h⁻¹'; id('h_recl').textContent = 'recycled gas: ' + f2(r.recycle, 0) + ' kmol h⁻¹';
+    id('h_rec').setAttribute('stroke-width', Math.max(1.5, Math.min(7, r.recycle / 70)));
+    id('h_y').innerHTML = f2(r.y3 * 100, 1) + ' %'; id('h_yeq').innerHTML = f2(r.yEq3 * 100, 1) + ' %'; id('h_Q').innerHTML = sci(r.Qc); id('h_Kc').innerHTML = sci(r.kc);
+    const pp = r.y3 * o.P, vp = HABER.psatNH3(o.Tcond); id('h_pp').textContent = f2(pp, 1); id('h_vp').textContent = f2(vp, 1); id('h_liq').textContent = r.noLiq ? 'no liquid forms' : 'liquid forms';
+    id('h_QK').innerHTML = f2(100 * r.Qc / r.kc, 0) + ' %'; id('h_tph').innerHTML = f2(r.tonnes, 2) + ' tonnes per hour (' + f2(r.prodKmol, 1) + ' kmol per hour)'; id('h_cost').innerHTML = r.tonnes < 0.005 ? '–' : f2(HABER.costIndex(o), 0);
+    const a = [], b = [], c = []; let ym = 20, pm = 0.1;
+    for (let T = 300; T <= 1000; T += 10) { const q = HABER.run(Object.assign({}, o, { Tc: T })); a.push([T, q.yEq3 * 100]); b.push([T, q.y3 * 100]); c.push([T, q.tonnes]); ym = Math.max(ym, q.yEq3 * 100); pm = Math.max(pm, q.tonnes); }
+    const yTop = 100, pTop = 1.4;
+    drawChart(gx, 680, 130, { x0: 300, x1: 1000, xstep: 100, y0: 0, y1: yTop, ystep: 20, xlabel: 'reactor temperature (°C)', ylabel: '% NH₃ in the gas', marker: { x: o.Tc },
+      series: [{ pts: a, color: '#111', dash: [6, 4], label: 'equilibrium would give' }, { pts: b, color: '#1f5fbf', label: 'reactor delivers' }],
+      y2: { y0: 0, y1: pTop, step: 0.2, label: 'tonnes per hour', color: '#b04400', series: [{ pts: c, color: '#b04400', label: 'ammonia made per hour' }] } });
+  }
+  ['hT', 'hP', 'hF', 'hC', 'hcat'].forEach(k => id(k).addEventListener('input', update));
+  id('hreset').onclick = () => { id('hT').value = 450; id('hP').value = 200; id('hF').value = 100; id('hC').value = -20; id('hcat').checked = true; update(); };
+  id('hrec').onclick = () => { const o = last.o, r = last.r; WS.rows.haber.push({ T: o.Tc, P: o.P, F: o.F, C: o.Tcond, cat: o.cat, y: Number((r.y3 * 100).toFixed(1)), tph: Number(r.tonnes.toFixed(3)) }); render(); };
+  function render() {
+    const w = id('htable'); w.classList.add('nosave');
+    if (!WS.rows.haber.length) { w.innerHTML = '<p style="font-size:13px;color:#555">No runs recorded yet. Press “Record this run” to add a row.</p>'; return; }
+    let h = '<table class="dt"><tr><th>T (°C)</th><th>P (atm)</th><th>Flow (kmol h⁻¹)</th><th>Condenser (°C)</th><th>Catalyst</th><th>% NH₃ leaving the reactor</th><th>Tonnes of NH₃ per hour</th><th></th></tr>';
+    WS.rows.haber.forEach((r, i) => { h += '<tr><td>' + r.T + '</td><td>' + r.P + '</td><td>' + r.F + '</td><td>' + r.C + '</td><td>' + (r.cat ? 'iron' : 'none') + '</td><td>' + r.y + '</td><td>' + r.tph.toFixed(2) + '</td><td><button class="btn small noprint" data-d="' + i + '">remove</button></td></tr>'; });
+    w.innerHTML = h + '</table>'; $$('[data-d]', w).forEach(b => b.onclick = () => { WS.rows.haber.splice(+b.dataset.d, 1); render(); });
+  }
+  const old = WS.sims.rebuild; WS.sims.rebuild = function () { render(); if (old) old(); };
+  update(); render();
+  /* ---------- animated drawing of the plant ---------- */
+  const ac = $('#hanim'), ax = setupCanvas(ac, 680, 190); ac.style.aspectRatio = '680 / 190';
+  const W = 680, H = 190; let visible = true, tPrev = 0, ph = 0, liquid = 0, spin = 0;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(root);
+  const rnd = (function () { let a = 12345; return () => { a = (a * 1664525 + 1013904223) % 4294967296; return a / 4294967296; }; })();
+  const P1 = [[88, 95], [150, 95], [150, 95], [200, 95], [285, 95]];            // fresh gas, mixer, compressor, reactor
+  const P2 = [[395, 95], [455, 95]];                                          // reactor to condenser
+  const P3 = [[535, 95], [590, 95]];                                          // condenser to tank (liquid)
+  const P4 = [[495, 135], [495, 172], [150, 172], [150, 100]];                // recycle
+  const PIPES = [P1, P2, P3, P4].map(pl => { let L = 0; const seg = []; for (let i = 1; i < pl.length; i++) { const d = Math.hypot(pl[i][0] - pl[i - 1][0], pl[i][1] - pl[i - 1][1]); seg.push([L, d]); L += d; } return { pl, seg, L }; });
+  const parts = PIPES.map(() => Array.from({ length: 40 }, () => ({ o: rnd(), k: rnd(), j: rnd() })));
+  function at(pp, s) { s = ((s % pp.L) + pp.L) % pp.L; for (let i = 0; i < pp.seg.length; i++) { const [a, d] = pp.seg[i]; if (s <= a + d) { const f = (s - a) / d, p0 = pp.pl[i], p1 = pp.pl[i + 1]; return [p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f]; } } return pp.pl[pp.pl.length - 1]; }
+  const inner = Array.from({ length: 30 }, () => ({ x: rnd(), y: rnd(), vx: rnd() - .5, vy: rnd() - .5, k: rnd() }));
+  function pipe(pp, w, col) { ax.strokeStyle = col || '#555'; ax.lineWidth = w; ax.lineCap = 'butt'; ax.beginPath(); pp.pl.forEach((p, i) => i ? ax.lineTo(p[0], p[1]) : ax.moveTo(p[0], p[1])); ax.stroke(); }
+  function dot(x, y, kind) { ax.beginPath(); if (kind === 'n') { ax.fillStyle = '#1f5fbf'; ax.arc(x, y, 3.6, 0, 6.283); } else if (kind === 'h') { ax.fillStyle = '#9fb7d6'; ax.arc(x, y, 2.4, 0, 6.283); } else { ax.fillStyle = '#17a34a'; ax.arc(x, y, 4.2, 0, 6.283); } ax.fill(); ax.lineWidth = .8; ax.strokeStyle = '#111'; ax.stroke(); }
+  function flowing(idx, n, speed, mix) { const pp = PIPES[idx], cnt = Math.max(3, Math.min(40, Math.round(n))); for (let i = 0; i < cnt; i++) { const q = parts[idx][i], s = q.o * pp.L + ph * speed, p = at(pp, s); const kind = q.k < mix ? 'a' : (q.j < 0.5 ? 'n' : 'h'); dot(p[0], p[1] + (q.j - .5) * 5, kind); } }
+  function frame(ts) {
+    requestAnimationFrame(frame); if (!visible || !last) { tPrev = ts; return; }
+    const dt = Math.min(0.05, (ts - tPrev) / 1000 || 0); tPrev = ts; const { o, r } = last;
+    const flow = o.F / 100, speed = 25 + 38 * flow; ph += dt; spin += dt * (2 + o.P / 40 + flow * 2);
+    ax.clearRect(0, 0, W, H); ax.fillStyle = '#fff'; ax.fillRect(0, 0, W, H);
+    // pipes
+    const pw = 3 + flow * 2.5; PIPES.forEach((pp, i) => pipe(pp, i === 3 ? pw : (i === 2 ? 4 : pw + 1), '#c9c9c9'));
+    // fresh gas
+    ax.fillStyle = '#f1f1f1'; ax.strokeStyle = '#111'; ax.lineWidth = 1.4; ax.fillRect(6, 70, 82, 50); ax.strokeRect(6, 70, 82, 50);
+    ax.fillStyle = '#111'; ax.font = '11px "Century Gothic",Helvetica,sans-serif'; ax.textAlign = 'center'; ax.fillText('Fresh N₂ + H₂', 47, 92); ax.fillText(r.fresh.toFixed(0) + ' kmol h⁻¹', 47, 108);
+    // particle streams
+    const n = 6 + flow * 5; flowing(0, n, speed, 0.02); flowing(1, n, speed, r.y3 * 1.0); flowing(3, n * 0.9, speed, r.feedNH3 * 1.0);
+    const nl = Math.min(14, r.tonnes * 30); for (let i = 0; i < nl; i++) { const q = parts[2][i], p = at(PIPES[2], q.o * PIPES[2].L + ph * 60); dot(p[0], p[1], 'a'); }
+    // mixer
+    ax.beginPath(); ax.arc(150, 95, 9, 0, 6.283); ax.fillStyle = '#fff'; ax.fill(); ax.strokeStyle = '#111'; ax.lineWidth = 1.4; ax.stroke();
+    // compressor: spinning turbine
+    ax.save(); ax.translate(215, 95); ax.beginPath(); ax.arc(0, 0, 29, 0, 6.283); ax.fillStyle = '#eee'; ax.fill(); ax.strokeStyle = '#111'; ax.lineWidth = 2; ax.stroke(); ax.rotate(spin);
+    for (let b = 0; b < 8; b++) { ax.rotate(6.283 / 8); ax.beginPath(); ax.moveTo(0, 0); ax.quadraticCurveTo(9, -4, 25, -1); ax.lineTo(25, 4); ax.quadraticCurveTo(10, 4, 0, 3); ax.closePath(); ax.fillStyle = '#555'; ax.fill(); }
+    ax.restore(); ax.fillStyle = '#111'; ax.textAlign = 'center'; ax.fillText('Compressor', 215, 140); ax.fillText(o.P + ' atm', 215, 154);
+    // reactor with temperature colour
+    const tf = (o.Tc - 300) / 700, cr = Math.round(120 + 135 * tf), cg = Math.round(170 - 90 * tf), cb = Math.round(230 - 190 * tf);
+    ax.fillStyle = 'rgb(' + cr + ',' + cg + ',' + cb + ')'; ax.strokeStyle = '#111'; ax.lineWidth = 2; ax.fillRect(286, 45, 108, 100); ax.strokeRect(286, 45, 108, 100);
+    ax.fillStyle = 'rgba(255,255,255,.55)'; ax.fillRect(292, 62, 96, 76);
+    if (o.cat) { ax.fillStyle = '#333'; for (let x = 300; x < 384; x += 12) for (let y = 70; y < 134; y += 12) { ax.beginPath(); ax.arc(x, y, 2, 0, 6.283); ax.fill(); } }
+    const frac = Math.min(1, r.y3 / 0.35), speedIn = 20 + 40 * tf + (o.cat ? 25 : 0);
+    inner.forEach((q, i) => { q.x += q.vx * dt * speedIn / 60; q.y += q.vy * dt * speedIn / 60; if (q.x < 0 || q.x > 1) q.vx *= -1; if (q.y < 0 || q.y > 1) q.vy *= -1; q.x = Math.max(0, Math.min(1, q.x)); q.y = Math.max(0, Math.min(1, q.y)); dot(296 + q.x * 86, 66 + q.y * 68, i / 30 < frac ? 'a' : (q.k < .5 ? 'n' : 'h')); });
+    ax.fillStyle = '#111'; ax.textAlign = 'center'; ax.fillText('Reactor ' + o.Tc + ' °C', 340, 38); ax.fillText(o.cat ? 'iron catalyst' : 'no catalyst', 340, 161);
+    // condenser
+    const cold = Math.round(255 - (-o.Tcond / 40) * 90); ax.fillStyle = 'rgb(' + cold + ',' + cold + ',255)'; ax.fillRect(455, 65, 80, 70); ax.strokeRect(455, 65, 80, 70);
+    ax.strokeStyle = '#6b8fc4'; ax.lineWidth = 1.2; for (let k = 0; k < 4; k++) { ax.beginPath(); ax.moveTo(465, 75 + k * 14); for (let x = 465; x <= 525; x += 6) ax.lineTo(x, 75 + k * 14 + ((x / 6) % 2 ? 4 : -4)); ax.stroke(); }
+    ax.fillStyle = '#111'; ax.fillText('Condenser ' + (o.Tcond < 0 ? '−' + Math.abs(o.Tcond) : o.Tcond) + ' °C', 495, 58);
+    // liquid ammonia tank with level
+    const target = Math.min(1, r.tonnes / 1.3); liquid += (target - liquid) * Math.min(1, dt * 1.5);
+    ax.strokeStyle = '#111'; ax.lineWidth = 2; ax.strokeRect(592, 55, 76, 100); const lh = 96 * liquid;
+    ax.fillStyle = '#17a34a'; ax.beginPath(); ax.moveTo(594, 153 - lh); for (let x = 594; x <= 666; x += 4) ax.lineTo(x, 153 - lh + Math.sin(x / 7 + ph * 3) * 1.6); ax.lineTo(666, 153); ax.lineTo(594, 153); ax.fill();
+    ax.fillStyle = '#111'; ax.fillText('Liquid NH₃', 630, 48); ax.fillText(r.tonnes.toFixed(2) + ' t h⁻¹', 630, 172);
+    ax.fillStyle = '#555'; ax.fillText('recycled gas returns to the reactor', 320, 186);
+    // legend
+    dot(12, 14, 'n'); ax.fillStyle = '#111'; ax.textAlign = 'left'; ax.fillText('N₂', 20, 18); dot(48, 14, 'h'); ax.fillText('H₂', 55, 18); dot(84, 14, 'a'); ax.fillText('NH₃', 92, 18);
+  }
+  requestAnimationFrame(frame);
+})();
+finish(false);
+</script></body></html>
