@@ -246,7 +246,7 @@ table.score td.r { text-align:center; }
     <tr><td>Molecules now: SO₂ · O₂ · SO₃</td><td id="s1n">–</td></tr>
     <tr><td>Reactions per second, forward</td><td id="s1rf">–</td></tr>
     <tr><td>Reactions per second, reverse</td><td id="s1rr">–</td></tr>
-    <tr><td>Q (average since the lines went level)</td><td id="s1q">–</td></tr>
+    <tr><td>Q (average over the level part, after the first 30 s)</td><td id="s1q">–</td></tr>
     <tr><td>Kc that you stored</td><td id="s1kc">not stored</td></tr>
    </table>
    <div class="cmp" id="s1cmp">Press <b>Run</b> to start.</div>
@@ -263,7 +263,7 @@ table.score td.r { text-align:center; }
  <div class="controls">
   <button class="btn small dark" id="s1run">Run</button>
   <button class="btn small" id="s1reset">Reset</button>
-  <label>Start with <select id="s1preset"><option value="A">A: 100 SO₂ and 100 O₂</option><option value="B">B: 100 SO₃ only</option><option value="C">C: 100 SO₂ and 50 O₂</option></select></label>
+  <label>Start with <select id="s1preset"><option value="A">A: 200 SO₂ and 200 O₂</option><option value="B">B: 200 SO₃ only</option><option value="C">C: 200 SO₂ and 100 O₂</option></select></label>
   <label>Speed <select id="s1speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option></select></label>
   <span class="sep"></span>
   <label>Temperature <input type="range" id="s1T" min="350" max="650" step="10" value="450"> <span id="s1Tv">450 °C</span></label>
@@ -283,7 +283,7 @@ table.score td.r { text-align:center; }
  </table>
 </div>
 <div class="q fill" id="qb1" data-marks="4" data-part="B">
-<p>You should press <b>Reset</b>, choose start A, then press <b>Run</b> without changing any control. Wait until the time reads at least 30 s, then press <b>Take a snapshot</b>.</p>
+<p>You should press <b>Reset</b>, choose start A, then press <b>Run</b> without changing any control. Wait until the time reads at least 70 s, then press <b>Take a snapshot</b>.</p>
 <p>The molecule counts first became level at about t = <input class="fi" type="text" data-src="plateauT" data-abs="6" style="width:5em"> s.</p>
 <p>After the counts are level, the forward and reverse reactions <select class="fi" data-set="fr2" data-ans="both"></select>.</p>
 <p>The value of Q in snapshot A is <input class="fi" type="text" data-src="snapA.Q" data-tol="0.06" style="width:6em"></p>
@@ -413,9 +413,9 @@ table.score td.r { text-align:center; }
 /* ---------- Simulation 1 core: 2SO2 + O2 <=> 2SO3 (no DOM) ---------- */
 class SO3Sim {
   constructor() {
-    this.W = 360;            // box width in px
-    this.Hmax = 300;         // box height at full volume
-    this.H = 300;
+    this.W = 510;            // box width in px (area twice the original, so the density is unchanged)
+    this.Hmax = 424;         // box height at full volume
+    this.H = 424;
     this.RR = 22;            // reaction distance in px
     this.T0 = 723.15;        // reference temperature (K)
     this.v0 = 60;            // typical speed at T0 (px per s)
@@ -426,7 +426,7 @@ class SO3Sim {
     this.catalyst = false;
     this.TC = 450;
     this.rad = [5, 4, 5.5];
-    this.reset(100, 50, 0);
+    this.reset(200, 100, 0);
   }
   reset(a, b, c) {
     this.p = []; this.t = 0; this.fwd = []; this.rev = [];
@@ -994,17 +994,17 @@ $('#bPdf').onclick = $('#bPdf2').onclick = () => { status('In the print window, 
   const boxC = $('#s1box'), gC = $('#s1graph'), qC = $('#s1qgraph');
   const bx = setupCanvas(boxC, 360, 300), gx = setupCanvas(gC, 680, 200), qx = setupCanvas(qC, 680, 120);
   boxC.style.width = '360px'; boxC.style.height = '300px';
-  const COL = ['#1f5fbf', '#d1362b', '#7a3cb0'], PRESETS = { A: [100, 100, 0], B: [0, 0, 100], C: [100, 50, 0] };
-  let running = false, speed = 2, acc = 0, hist = [], marks = [], lastEvent = 0, nextSample = 0, preset = 'A', startCounts = [100, 100, 0], myMark = null, plateauShown = null, visible = true, lastTs = 0;
+  const COL = ['#1f5fbf', '#d1362b', '#7a3cb0'], PRESETS = { A: [200, 200, 0], B: [0, 0, 200], C: [200, 100, 0] };
+  let running = false, speed = 2, acc = 0, hist = [], marks = [], lastEvent = 0, nextSample = 0, preset = 'A', startCounts = [200, 200, 0], myMark = null, plateauShown = null, visible = true, lastTs = 0;
 
   function Qfrom(n1, n2, n3, A) { if (n1 < 0.5 || n2 < 0.5) return null; return (n3 * n3) / (n1 * n1 * n2) * A; }
   function sample() {
     const c = sim.counts(), A = sim.W * sim.H / 1e4; hist.push({ t: sim.t, c, A, q: null });
     const wm = winMeans(); hist[hist.length - 1].q = Qfrom(wm[0], wm[1], wm[2], A);
   }
-  /* mean counts since the lines went level (8 s after a start or a change); 3 s before that */
+  /* mean counts from a fixed start, 30 s after the run starts or a condition changes (the counts are level by then); 3 s average before that */
   function winMeans() {
-    const t0 = sim.t - lastEvent > 12 ? lastEvent + 8 : sim.t - 3;
+    const t0 = sim.t - lastEvent >= 36 ? lastEvent + 30 : sim.t - 3;
     let w = hist.filter(h => h.t >= t0); if (!w.length) w = hist.slice(-1);
     return [0, 1, 2].map(k => w.reduce((a, h) => a + h.c[k], 0) / w.length);
   }
@@ -1014,8 +1014,8 @@ $('#bPdf').onclick = $('#bPdf2').onclick = () => { status('In the print window, 
     const s = hist.filter(h => h.t >= lastEvent); if (s.length < 48) return { ok: false, young: true };
     const last = s.slice(-24), m = (arr, k) => arr.reduce((a, h) => a + h.c[k], 0) / arr.length;
     const F = [0, 1, 2].map(k => m(last, k)), h1 = last.slice(0, 12), h2 = last.slice(12);
-    const flat = [0, 1, 2].every(k => Math.abs(m(h1, k) - m(h2, k)) <= 6);
-    let idx = s.length - 1; const tol = 6;
+    const flat = [0, 1, 2].every(k => Math.abs(m(h1, k) - m(h2, k)) <= 8);
+    let idx = s.length - 1; const tol = 8;
     for (let i = s.length - 1; i >= 11; i--) { const w = s.slice(i - 11, i + 1); if ([0, 1, 2].some(k => Math.abs(m(w, k) - F[k]) > tol)) break; idx = i; }
     const t = Math.max(s[0].t, s[idx].t - 1.5);
     return { ok: flat, flat, t, F };
@@ -1024,7 +1024,7 @@ $('#bPdf').onclick = $('#bPdf2').onclick = () => { status('In the print window, 
   function updateReadouts() {
     const c = sim.counts(); $('#s1t').textContent = sim.t.toFixed(0) + ' s'; $('#s1n').textContent = c[0] + ' · ' + c[1] + ' · ' + c[2];
     $('#s1rf').textContent = sim.rateOver(sim.fwd, 6).toFixed(1); $('#s1rr').textContent = sim.rateOver(sim.rev, 6).toFixed(1);
-    const q = currentQ(); $('#s1q').textContent = q === null ? '–' : numStr(q, 3);
+    const q = currentQ(); $('#s1q').textContent = (q === null || !hist.length) ? '–' : (sim.t - lastEvent < 70 ? 'averaging… (' + Math.max(0, 70 - Math.floor(sim.t - lastEvent)) + ' s to go)' : numStr(q, 2));
     $('#s1kc').textContent = WS.kc ? numStr(WS.kc.Q, 3) + ' (at ' + WS.kc.T + ' °C)' : 'not stored';
     if (!hist.length) cmpEl.innerHTML = running ? 'Starting…' : 'Press <b>Run</b> to start.';
     else if (!WS.kc) cmpEl.innerHTML = 'When the lines are level, press <b>Store Q as Kc</b>. Then you can compare Q with Kc after a change.';
@@ -1036,20 +1036,21 @@ $('#bPdf').onclick = $('#bPdf2').onclick = () => { status('In the print window, 
     }
   }
   function drawBox() {
-    const W = sim.W, H = sim.H, off = 300 - H; bx.clearRect(0, 0, 360, 300); bx.fillStyle = '#fff'; bx.fillRect(0, 0, 360, 300);
-    bx.fillStyle = '#e4e4e4'; bx.fillRect(0, 0, 360, off); bx.strokeStyle = '#999'; bx.lineWidth = 1;
-    for (let x = -20; x < 380; x += 12) { bx.beginPath(); bx.moveTo(x, off); bx.lineTo(x + 12, 0); bx.stroke(); }
-    bx.strokeStyle = '#111'; bx.lineWidth = 3; bx.beginPath(); bx.moveTo(0, off); bx.lineTo(W, off); bx.stroke();
-    bx.lineWidth = 1.5; bx.strokeRect(0.75, off, W - 1.5, H - 0.75);
+    const W = sim.W, H = sim.H, HM = sim.Hmax, K = 360 / W, off = HM - H; bx.save(); bx.clearRect(0, 0, 360, 300); bx.fillStyle = '#fff'; bx.fillRect(0, 0, 360, 300); bx.scale(K, K);
+    bx.fillStyle = '#e4e4e4'; bx.fillRect(0, 0, W, off); bx.strokeStyle = '#999'; bx.lineWidth = 1 / K;
+    for (let x = -20; x < W + 20; x += 12 / K) { bx.beginPath(); bx.moveTo(x, off); bx.lineTo(x + 12 / K, 0); bx.stroke(); }
+    bx.strokeStyle = '#111'; bx.lineWidth = 3 / K; bx.beginPath(); bx.moveTo(0, off); bx.lineTo(W, off); bx.stroke();
+    bx.lineWidth = 1.5 / K; bx.strokeRect(0.75 / K, off, W - 1.5 / K, H - 0.75 / K);
     for (const q of sim.p) {
-      const r = sim.rad[q.s] * 1.15; bx.beginPath(); bx.arc(q.x, q.y + off, r, 0, 6.283); bx.fillStyle = COL[q.s]; bx.fill(); bx.lineWidth = 1; bx.strokeStyle = '#111'; bx.stroke();
-      if (q.cd > 0.45) { bx.beginPath(); bx.arc(q.x, q.y + off, r + 3, 0, 6.283); bx.strokeStyle = '#e8a400'; bx.lineWidth = 2; bx.stroke(); }
+      const r = sim.rad[q.s] * 1.1; bx.beginPath(); bx.arc(q.x, q.y + off, r, 0, 6.283); bx.fillStyle = COL[q.s]; bx.fill(); bx.lineWidth = 1 / K; bx.strokeStyle = '#111'; bx.stroke();
+      if (q.cd > 0.45) { bx.beginPath(); bx.arc(q.x, q.y + off, r + 3 / K, 0, 6.283); bx.strokeStyle = '#e8a400'; bx.lineWidth = 2 / K; bx.stroke(); }
     }
+    bx.restore();
   }
   function drawGraphs() {
     const t1 = Math.max(60, Math.ceil(sim.t / 10) * 10), t0 = t1 - 60 < 0 ? 0 : t1 - 60;
     const w = hist.filter(h => h.t >= t0 - 0.3); let mx = 0; w.forEach(h => { mx = Math.max(mx, h.c[0], h.c[1], h.c[2]); });
-    const ymax = Math.max(100, Math.ceil(mx * 1.08 / 20) * 20);
+    const ymax = Math.max(200, Math.ceil(mx * 1.08 / 20) * 20);
     const vl = marks.map(m => ({ x: m.t, label: m.label, color: '#555', dy: 0 }));
     if (myMark !== null) vl.push({ x: myMark, label: 'your mark', color: '#b04400', dash: [2, 3], dy: 14 });
     if (plateauShown !== null) vl.push({ x: plateauShown, label: 'equilibrium reached', color: '#0a6a2a', dash: [], dy: 28 });
@@ -1069,7 +1070,7 @@ $('#bPdf').onclick = $('#bPdf2').onclick = () => { status('In the print window, 
   function applyPreset(runNow) {
     preset = $('#s1preset').value; const p = PRESETS[preset];
     sim.TC = 450; sim.catalyst = false; $('#s1T').value = 450; $('#s1Tv').textContent = '450 °C'; $('#s1cat').checked = false; $('#s1V').value = 100; $('#s1Vv').textContent = '100 %';
-    sim.H = sim.Hmax; sim.reset(p[0], p[1], p[2]); hist = []; marks = []; lastEvent = 0; nextSample = 0; myMark = null; plateauShown = null; acc = 0; startCounts = p.slice();
+    sim.H = sim.Hmax; sim.reset(p[0], p[1], p[2]); hist = []; marks = []; lastEvent = 0; levelT = null; nextSample = 0; myMark = null; plateauShown = null; acc = 0; startCounts = p.slice();
     msg.textContent = ''; setRun(runNow);
   }
   function setRun(r) { running = r; $('#s1run').textContent = r ? 'Pause' : 'Run'; }
@@ -1098,9 +1099,9 @@ $('#bPdf').onclick = $('#bPdf2').onclick = () => { status('In the print window, 
     const e = eqInfo(); if (!hist.length) { msg.textContent = 'Run the simulation first.'; return; }
     if (marks.length) { msg.innerHTML = 'You made a change after the start. You should press <b>Reset</b>, run again without changes, then take the snapshot.'; return; }
     if (!e.ok) { msg.innerHTML = 'The lines are not level yet. You could wait, then press the button again.'; return; }
-    if (sim.t - lastEvent < 30) { msg.innerHTML = 'Q is still settling. You could let it run until the time reads at least 30 s, then press the button again.'; return; }
+    if (sim.t - lastEvent < 70) { msg.innerHTML = 'Q is still settling. You could let it run until the time reads at least 70 s, then press the button again.'; return; }
     const key = preset === 'B' ? 'B' : 'A', c = winMeans().map(x => Math.round(x)), q = currentQ();
-    WS.snap[key] = { start: startCounts.slice(), now: c, Q: Number(numStr(q, 3)), t: Number(sim.t.toFixed(0)), preset }; renderSnap();
+    WS.snap[key] = { start: startCounts.slice(), now: c, Q: Number(numStr(q, 2)), t: Number(sim.t.toFixed(0)), preset }; renderSnap();
     msg.innerHTML = 'Snapshot ' + key + ' stored.';
   };
   $('#s1kcb').onclick = () => {
