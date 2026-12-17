@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why 4s fills first but leaves first</title>
+<style>
+  @page { size: A4; margin: 0; }
+  html { background: #eee; }
+  body { margin: 0; font-family: Palatino, "Palatino Linotype", "Book Antiqua", serif; color: #000; font-size: 12pt; line-height: 1.5; }
+  .page { width: 210mm; height: 297mm; box-sizing: border-box; padding: 16mm 18mm 16mm 18mm; margin: 8mm auto; background: #fff; position: relative; page-break-after: always; break-after: page; overflow: hidden; counter-reset: none; }
+  .runhead { display: flex; justify-content: space-between; font-size: 10pt; border-bottom: 1px solid #000; padding-bottom: 2mm; margin-bottom: 8mm; }
+  .pageno { position: absolute; bottom: 10mm; left: 0; right: 0; text-align: center; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10pt; }
+  .body { padding-left: 88px; }
+  h1, h2 { font-family: "Clear Gothic", "Gill Sans", "Trebuchet MS", sans-serif; font-weight: normal; }
+  h1 { font-size: 22pt; margin: 0 0 6mm 0; }
+  h2 { font-size: 14pt; margin: 7mm 0 2mm 0; }
+  .sections { counter-reset: sec; }
+  .sections h2::before { counter-increment: sec; content: counter(sec) ".  "; }
+  p { margin: 0 0 3mm 0; }
+  ul { margin: 0 0 3mm 0; padding-left: 6mm; }
+  .eq { text-align: center; white-space: nowrap; margin: 3mm 0; }
+  table { border-collapse: collapse; margin: 3mm 0 4mm 0; font-size: 11pt; }
+  th, td { border: 1px solid #000; padding: 1.5mm 3mm; text-align: left; }
+  th { font-weight: normal; font-style: italic; }
+  .lines { border-bottom: 1px solid #000; height: 8mm; margin: 0; }
+  .tip { border-bottom: 1px dotted #000; cursor: help; position: relative; outline: none; }
+  .tip:hover::after, .tip:focus::after { content: attr(data-tip); position: absolute; left: 0; top: 1.4em; width: 62mm; background: #fff; border: 1px solid #000; padding: 2mm; font-size: 10pt; line-height: 1.35; z-index: 5; }
+  dl { margin: 0; } dt { font-style: italic; } dd { margin: 0 0 2.5mm 0; }
+  .page.tight { font-size: 10.5pt; line-height: 1.38; }
+  .page.tight p { margin-bottom: 2mm; }
+  .page.tight h2 { margin: 4mm 0 1.5mm 0; }
+  .page.tight .lines { height: 7mm; }
+  .page.tight th, .page.tight td { padding: 1mm 2.5mm; }
+  .page.tight dd { margin-bottom: 1mm; }
+  sup { font-size: 0.7em; line-height: 0; }
+  footer { position: absolute; bottom: 5mm; left: 0; right: 0; text-align: center; font-size: 9pt; }
+  @media print { html { background: #fff; } .page { margin: 0; } }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections">
+    <h1>Why 4s fills first but leaves first</h1>
+
+    <h2>Learning objectives</h2>
+    <p>You should be able to:</p>
+    <ul>
+      <li>state when the <span class="tip" tabindex="0" data-tip="A sub-shell is a group of orbitals of the same type within a shell, such as 4s or 3d.">4s sub-shell</span> and the 3d sub-shell fill across the first row of <span class="tip" tabindex="0" data-tip="A transition element forms at least one ion with a partly filled d sub-shell.">transition elements</span>;</li>
+      <li>explain why the order of filling is not the same as the order of energies;</li>
+      <li>explain why 4s electrons are lost first when a transition element <span class="tip" tabindex="0" data-tip="To ionise is to lose or gain electrons so that an atom becomes an ion.">ionises</span>.</li>
+    </ul>
+
+    <h2>The puzzle</h2>
+    <p>You will often be told that 4s fills before 3d because 4s is lower in energy. Yet when scandium to zinc form positive ions, the 4s electrons leave first, as if 4s were the higher level.</p>
+    <p>Both observations are correct. They answer two different questions, so we need to ask them separately.</p>
+
+    <h2>Key ideas</h2>
+    <p><b style="font-weight:normal;font-style:italic">Filling order.</b> The <span class="tip" tabindex="0" data-tip="The aufbau principle: electrons occupy sub-shells so that the whole atom has the lowest possible total energy.">aufbau principle</span> chooses the arrangement with the lowest total energy for the whole atom. That includes the repulsion between electrons. It is not a league table of orbitals.</p>
+    <p><b style="font-weight:normal;font-style:italic">Energies change.</b> The energy of an orbital depends on which other orbitals already hold electrons.</p>
+    <ul>
+      <li>At potassium and calcium the 3d sub-shell is empty. 4s is lower, so it fills first.</li>
+      <li>From scandium onwards, 3d holds electrons and is compact, so the growing nuclear charge pulls on it strongly. 3d is then lower than 4s.</li>
+    </ul>
+    <p><b style="font-weight:normal;font-style:italic">Which electrons leave.</b> The 4s orbital is larger and further out. When an ion forms, the outermost electrons go first, so the 4s electrons are lost before the 3d electrons.</p>
+  </div>
+  <div class="pageno">1</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page tight">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections" style="counter-reset: sec 3;">
+    <h2>Evidence from the first row</h2>
+    <p>Notice where the electrons come from in each ion below.</p>
+    <table>
+      <tr><th>Species</th><th>Electron configuration</th></tr>
+      <tr><td>Calcium atom</td><td>[Ar] 4s<sup>2</sup></td></tr>
+      <tr><td>Iron atom</td><td>[Ar] 3d<sup>6</sup> 4s<sup>2</sup></td></tr>
+      <tr><td>Iron(II) ion</td><td>[Ar] 3d<sup>6</sup></td></tr>
+      <tr><td>Iron(III) ion</td><td>[Ar] 3d<sup>5</sup></td></tr>
+      <tr><td>Copper atom</td><td>[Ar] 3d<sup>10</sup> 4s<sup>1</sup></td></tr>
+      <tr><td>Copper(I) ion</td><td>[Ar] 3d<sup>10</sup></td></tr>
+    </table>
+    <p>Chromium and copper each have only one 4s electron in the atom. The 3d and 4s levels are close enough in energy that one electron moves into 3d to give a more stable arrangement.</p>
+
+    <h2>Underlying ideas: definitions to learn</h2>
+    <dl>
+      <dt>sub-shell</dt><dd>a group of orbitals of the same type within a shell, such as 4s or 3d.</dd>
+      <dt>aufbau principle</dt><dd>electrons occupy sub-shells so that the whole atom has the lowest possible total energy.</dd>
+      <dt>transition element</dt><dd>an element that forms at least one ion with a partly filled d sub-shell.</dd>
+      <dt>ionise</dt><dd>to lose or gain electrons so that an atom becomes an ion.</dd>
+    </dl>
+
+    <h2>Reflection question</h2>
+    <p>You should write the electron configuration of an iron atom and of an iron(II) ion, and say which electrons were lost.</p>
+    <div class="lines"></div><div class="lines"></div>
+    <p style="margin-top:3mm">You should then explain, in two or three sentences, why it is not a contradiction that 4s fills before 3d at calcium and scandium, yet 4s electrons are lost before 3d electrons at iron.</p>
+    <div class="lines"></div><div class="lines"></div><div class="lines"></div>
+  </div>
+  <div class="pageno">2</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections" style="counter-reset: sec 6;">
+    <h2>Stretch question</h2>
+    <p>A chromium atom has the configuration [Ar] 3d<sup>5</sup> 4s<sup>1</sup>, not [Ar] 3d<sup>4</sup> 4s<sup>2</sup>. If 4s simply filled before 3d, you would expect the second.</p>
+    <p>(a) You should explain why moving one electron from 4s into 3d could lower the total energy of the whole atom. You could think about how many electrons share each orbital, and about how the five 3d orbitals are occupied in each arrangement.</p>
+    <div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines"></div>
+    <p style="margin-top:4mm">(b) A student writes: "4s fills first because it has lower energy than 3d." You should say why this rule cannot be applied to every element in the first row, using chromium or iron as your evidence.</p>
+    <div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines"></div>
+    <p style="margin-top:4mm">(c) You should write a replacement sentence for the student that is true for both the filling order and the loss of electrons.</p>
+    <div class="lines"></div><div class="lines"></div><div class="lines"></div>
+  </div>
+  <div class="pageno">3</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+</body>
+</html>

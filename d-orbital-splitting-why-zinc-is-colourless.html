@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>d-orbital splitting: why zinc is colourless</title>
+<style>
+  @page { size: A4; margin: 0; }
+  html { background: #eee; }
+  body { margin: 0; font-family: Palatino, "Palatino Linotype", "Book Antiqua", serif; color: #000; font-size: 11.5pt; line-height: 1.45; }
+  .page { width: 210mm; height: 297mm; box-sizing: border-box; padding: 16mm 18mm; margin: 8mm auto; background: #fff; position: relative; page-break-after: always; break-after: page; overflow: hidden; }
+  .runhead { display: flex; justify-content: space-between; font-size: 10pt; border-bottom: 1px solid #000; padding-bottom: 2mm; margin-bottom: 7mm; }
+  .pageno { position: absolute; bottom: 10mm; left: 0; right: 0; text-align: center; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10pt; }
+  .body { padding-left: 88px; }
+  h1, h2 { font-family: "Clear Gothic", "Gill Sans", "Trebuchet MS", sans-serif; font-weight: normal; }
+  h1 { font-size: 21pt; margin: 0 0 5mm 0; }
+  h2 { font-size: 13.5pt; margin: 5.5mm 0 2mm 0; }
+  .sections h2::before { counter-increment: sec; content: counter(sec) ".  "; }
+  p { margin: 0 0 2.5mm 0; }
+  ul { margin: 0 0 2.5mm 0; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  .lab { font-style: italic; }
+  .eq { text-align: center; white-space: nowrap; margin: 2.5mm 0; font-size: 11pt; }
+  table { border-collapse: collapse; margin: 2mm 0 3mm 0; font-size: 10.5pt; width: 100%; }
+  th, td { border: 1px solid #000; padding: 1.3mm 2.5mm; text-align: left; vertical-align: top; }
+  th { font-weight: normal; font-style: italic; }
+  .cap { font-size: 10pt; font-style: italic; margin-top: 1mm; }
+  svg { width: 100%; height: auto; display: block; }
+  .lines { border-bottom: 1px solid #000; height: 8mm; margin: 0; }
+  .tip { border-bottom: 1px dotted #000; cursor: help; position: relative; outline: none; }
+  .tip:hover::after, .tip:focus::after { content: attr(data-tip); position: absolute; left: 0; top: 1.4em; width: 62mm; background: #fff; border: 1px solid #000; padding: 2mm; font-size: 10pt; line-height: 1.35; z-index: 5; font-style: normal; }
+  .tip.r:hover::after, .tip.r:focus::after { left: auto; right: 0; }
+  dl { margin: 0; } dt { font-style: italic; } dd { margin: 0 0 2mm 0; }
+  sup { font-size: 0.7em; line-height: 0; }
+  footer { position: absolute; bottom: 5mm; left: 0; right: 0; text-align: center; font-size: 9pt; }
+  @media print { html { background: #fff; } .page { margin: 0; } .tip { border-bottom: none; } }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections" style="counter-reset: sec;">
+    <h1>d-orbital splitting: why zinc is colourless</h1>
+
+    <h2>Learning objectives</h2>
+    <p>You should be able to:</p>
+    <ul>
+      <li>explain why the five d orbitals split into a lower set, <span class="tip" tabindex="0" data-tip="The lower set of three d orbitals in an octahedral complex. They point between the ligands.">t<sub>2g</sub></span>, and an upper set, <span class="tip" tabindex="0" data-tip="The upper set of two d orbitals in an octahedral complex. They point directly at the ligands.">e<sub>g</sub></span>, in an octahedral complex ion;</li>
+      <li>explain how absorbing a photon of the right energy gives a complex its colour;</li>
+      <li>explain why zinc(II) complexes are colourless even though the d orbitals are split;</li>
+      <li>explain why replacing water with ammonia deepens the blue of copper(II).</li>
+    </ul>
+
+    <h2>Key ideas</h2>
+    <p><span class="lab">Five equal orbitals.</span> In a free ion the five 3d orbitals all have the same energy. We say they are <span class="tip" tabindex="0" data-tip="Degenerate orbitals have exactly the same energy.">degenerate</span>.</p>
+    <p><span class="lab">Six ligands split them.</span> In an <span class="tip" tabindex="0" data-tip="An octahedral complex has six ligands arranged around the metal ion, like the six points of an octahedron.">octahedral</span> complex ion, six ligands approach along the x, y and z axes. Two of the d orbitals point directly at the ligands. Electrons in them are repelled strongly, so these orbitals rise in energy and form the upper set, e<sub>g</sub>. The other three point between the ligands, are repelled less, and form the lower set, t<sub>2g</sub>. The energy gap between the two sets is the <span class="tip" tabindex="0" data-tip="The splitting, Δo, is the energy gap between the lower (t2g) and upper (eg) sets in an octahedral complex.">splitting, Δ<sub>o</sub></span>.</p>
+    <p><span class="lab">Light makes electrons jump.</span> An electron in t<sub>2g</sub> can move up to a free place in e<sub>g</sub> by absorbing a photon. The photon must carry exactly the energy of the gap:</p>
+    <div class="eq">energy of photon absorbed = splitting, Δ<sub>o</sub></div>
+    <p>For most complexes of the first row of transition elements this energy matches visible light. Such a movement of an electron is a <span class="tip" tabindex="0" data-tip="A d–d jump is the movement of an electron from a lower d orbital to a higher d orbital by absorbing a photon.">d–d jump</span>.</p>
+    <p><span class="lab">You see what is left.</span> The complex absorbs some colours and transmits the rest. The colour you see is the colour of the transmitted light.</p>
+    <p><span class="lab">A jump needs a free place.</span> An electron can only jump if there is an electron in t<sub>2g</sub> to promote and a free place in e<sub>g</sub> to receive it. A d<sup>9</sup> copper(II) ion has one free place in e<sub>g</sub>. A d<sup>10</sup> ion has every place full, and a d<sup>0</sup> ion has no electron to promote. These ions have no colour from <span style="white-space:nowrap">d–d</span> jumps.</p>
+  </div>
+  <div class="pageno">1</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections" style="counter-reset: sec 2;">
+    <h2>Evidence from four ions</h2>
+    <p>Figure 1 shows the d electrons of copper(II) and zinc(II) in an octahedral complex. Each arrow is one electron.</p>
+
+    <svg viewBox="0 0 600 235" role="img" aria-label="Energy level diagrams for copper(II) and zinc(II) showing the t2g and eg sets">
+      <defs>
+        <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#000"/></marker>
+      </defs>
+      <g font-family="Palatino, 'Palatino Linotype', 'Book Antiqua', serif" font-size="14" fill="#000">
+
+        <!-- copper(II) panel -->
+        <text x="130" y="22" text-anchor="middle" font-size="15">copper(II) ion, d<tspan dy="-6" font-size="10">9</tspan></text>
+        <g stroke="#000" stroke-width="1.5">
+          <line x1="75" y1="70" x2="115" y2="70"/><line x1="125" y1="70" x2="165" y2="70"/>
+          <line x1="50" y1="170" x2="90" y2="170"/><line x1="100" y1="170" x2="140" y2="170"/><line x1="150" y1="170" x2="190" y2="170"/>
+          <line x1="215" y1="73" x2="215" y2="167" marker-start="url(#ar)" marker-end="url(#ar)"/>
+          <line x1="170" y1="146" x2="148" y2="78" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+        </g>
+        <text x="68" y="75" text-anchor="end">e<tspan dy="3" font-size="10">g</tspan></text>
+        <text x="42" y="175" text-anchor="end">t<tspan dy="3" font-size="10">2g</tspan></text>
+        <text x="225" y="125">Δ<tspan dy="3" font-size="10">o</tspan></text>
+        <g font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle">
+          <text x="95" y="65">↑↓</text><text x="145" y="65">↑</text>
+          <text x="70" y="165">↑↓</text><text x="120" y="165">↑↓</text><text x="170" y="165">↑↓</text>
+        </g>
+        <text x="130" y="205" text-anchor="middle" font-size="12">one place free in e<tspan dy="3" font-size="9">g</tspan><tspan dy="-3">:</tspan></text>
+        <text x="130" y="222" text-anchor="middle" font-size="12">a d–d jump is possible</text>
+
+        <!-- zinc(II) panel -->
+        <text x="430" y="22" text-anchor="middle" font-size="15">zinc(II) ion, d<tspan dy="-6" font-size="10">10</tspan></text>
+        <g stroke="#000" stroke-width="1.5">
+          <line x1="375" y1="70" x2="415" y2="70"/><line x1="425" y1="70" x2="465" y2="70"/>
+          <line x1="350" y1="170" x2="390" y2="170"/><line x1="400" y1="170" x2="440" y2="170"/><line x1="450" y1="170" x2="490" y2="170"/>
+          <line x1="515" y1="73" x2="515" y2="167" marker-start="url(#ar)" marker-end="url(#ar)"/>
+        </g>
+        <text x="368" y="75" text-anchor="end">e<tspan dy="3" font-size="10">g</tspan></text>
+        <text x="342" y="175" text-anchor="end">t<tspan dy="3" font-size="10">2g</tspan></text>
+        <text x="525" y="125">Δ<tspan dy="3" font-size="10">o</tspan></text>
+        <g font-family="Arial, Helvetica, sans-serif" font-size="17" text-anchor="middle">
+          <text x="395" y="65">↑↓</text><text x="445" y="65">↑↓</text>
+          <text x="370" y="165">↑↓</text><text x="420" y="165">↑↓</text><text x="470" y="165">↑↓</text>
+        </g>
+        <text x="430" y="205" text-anchor="middle" font-size="12">no place free in e<tspan dy="3" font-size="9">g</tspan><tspan dy="-3">:</tspan></text>
+        <text x="430" y="222" text-anchor="middle" font-size="12">no d–d jump is possible</text>
+      </g>
+    </svg>
+    <p class="cap">Figure 1. The d electrons of copper(II) and zinc(II) in an octahedral complex. The dashed arrow shows a d–d jump.</p>
+
+    <p style="margin-top:3mm">In both ions the d orbitals are split by the same kind of gap. The difference is that zinc(II) has nowhere for an electron to go.</p>
+    <table>
+      <tr><th>Ion in water</th><th>d electrons</th><th>d–d jump possible?</th><th>Colour</th></tr>
+      <tr><td>titanium(III)</td><td>one</td><td>yes</td><td>purple</td></tr>
+      <tr><td>copper(II)</td><td>nine</td><td>yes</td><td>pale blue</td></tr>
+      <tr><td>zinc(II)</td><td>ten</td><td>no: every place is full</td><td>colourless</td></tr>
+      <tr><td>scandium(III)</td><td>none</td><td>no: no electron to promote</td><td>colourless</td></tr>
+    </table>
+
+    <p style="margin-top:4mm">The colour you see is the colour that is left after the complex has absorbed some of the light.</p>
+    <table>
+      <tr><th>Light absorbed</th><th>Colour seen</th><th>Example</th></tr>
+      <tr><td>red and orange</td><td>blue</td><td>copper(II) in water</td></tr>
+      <tr><td>yellow and green</td><td>purple</td><td>titanium(III) in water</td></tr>
+      <tr><td>no visible light</td><td>colourless</td><td>zinc(II) in water</td></tr>
+    </table>
+  </div>
+  <div class="pageno">2</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections" style="counter-reset: sec 3;">
+    <h2>Ammonia deepens the blue</h2>
+    <p>Different ligands cause different splittings. Ranked by the size of splitting they cause, they form the <span class="tip" tabindex="0" data-tip="The spectrochemical series ranks ligands by the size of the d-orbital splitting they cause.">spectrochemical series</span>. In order of increasing splitting:</p>
+    <div class="eq">chloride ions &lt; water &lt; ammonia</div>
+    <p>When ammonia replaces water around copper(II), the splitting, Δ<sub>o</sub>, grows. A larger gap needs a photon of higher energy, which means a shorter wavelength. The absorption moves from roughly 800 nanometres in water to roughly 600 nanometres in the ammonia complex.</p>
+    <p>In water the complex absorbs at the red end of the spectrum, so it looks pale blue. With ammonia the absorption moves into the orange and is stronger, so more of the red and orange is removed from the light that passes through, and the solution looks a deep royal blue.</p>
+    <p>Real copper(II) complexes are slightly distorted, with two ligands further out. This is the <span class="tip" tabindex="0" data-tip="A Jahn-Teller distortion is a change of shape of a complex ion that lowers its energy when the d electrons are arranged unevenly.">Jahn-Teller distortion</span>, and it splits e<sub>g</sub> a little further. The principle is unchanged: a free place in the upper orbitals allows a jump.</p>
+
+    <h2>Underlying ideas: definitions to learn</h2>
+    <dl>
+      <dt>degenerate</dt><dd>having exactly the same energy.</dd>
+      <dt>octahedral</dt><dd>having six ligands arranged around the metal ion.</dd>
+      <dt>t<sub>2g</sub></dt><dd>the lower set of three d orbitals in an octahedral complex. They point between the ligands.</dd>
+      <dt>e<sub>g</sub></dt><dd>the upper set of two d orbitals in an octahedral complex. They point directly at the ligands.</dd>
+      <dt>splitting, Δ<sub>o</sub></dt><dd>the energy gap between the t<sub>2g</sub> and e<sub>g</sub> sets.</dd>
+      <dt>d–d jump</dt><dd>the movement of an electron from a lower d orbital to a higher d orbital by absorbing a photon.</dd>
+      <dt>spectrochemical series</dt><dd>a ranking of ligands by the size of the d-orbital splitting they cause.</dd>
+      <dt>Jahn-Teller distortion</dt><dd>a change of shape of a complex ion that lowers its energy when the d electrons are arranged unevenly.</dd>
+    </dl>
+  </div>
+  <div class="pageno">3</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections" style="counter-reset: sec 5;">
+    <h2>Reflection questions</h2>
+    <p>(a) You should write the electron configuration of a zinc(II) ion and of a copper(II) ion, starting from [Ar].</p>
+    <div class="eq">Zn<sup>2+</sup> : [Ar] ____________</div>
+    <div class="eq">Cu<sup>2+</sup> : [Ar] ____________</div>
+
+    <p style="margin-top:4mm">(b) You should explain why a zinc(II) complex is colourless even though its d orbitals are split. You could think about whether any place is free in e<sub>g</sub>.</p>
+    <div class="lines"></div><div class="lines"></div><div class="lines"></div>
+
+    <p style="margin-top:4mm">(c) You should predict whether the tetraamminezinc(II) ion is coloured or colourless, and give a reason. You could think about whether ammonia changes the number of d electrons.</p>
+    <div class="lines"></div><div class="lines"></div>
+
+    <p style="margin-top:4mm">(d) You should explain why the copper(II) complex looks a deeper blue when ammonia replaces water. You could think about the size of the splitting and the wavelength of light absorbed.</p>
+    <div class="lines"></div><div class="lines"></div><div class="lines"></div>
+
+    <p style="margin-top:4mm">(e) Manganate(VII) ions contain manganese with no d electrons, yet the ions are a deep purple. You should explain why a d–d jump cannot be responsible, and suggest what kind of electron movement might be.</p>
+    <div class="lines"></div><div class="lines"></div><div class="lines"></div>
+  </div>
+  <div class="pageno">4</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+</body>
+</html>

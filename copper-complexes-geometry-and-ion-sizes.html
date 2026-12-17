@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The geometry of four copper(II) complexes</title>
+<style>
+  @page { size: A4; margin: 0; }
+  html { background: #eee; }
+  body { margin: 0; font-family: Palatino, "Palatino Linotype", "Book Antiqua", serif; color: #000; font-size: 11.5pt; line-height: 1.45; }
+  .page { width: 210mm; height: 297mm; box-sizing: border-box; padding: 16mm 18mm; margin: 8mm auto; background: #fff; position: relative; page-break-after: always; break-after: page; overflow: hidden; }
+  .runhead { display: flex; justify-content: space-between; font-size: 10pt; border-bottom: 1px solid #000; padding-bottom: 2mm; margin-bottom: 7mm; }
+  .pageno { position: absolute; bottom: 10mm; left: 0; right: 0; text-align: center; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10pt; }
+  .body { padding-left: 88px; }
+  h1, h2 { font-family: "Clear Gothic", "Gill Sans", "Trebuchet MS", sans-serif; font-weight: normal; }
+  h1 { font-size: 21pt; margin: 0 0 5mm 0; }
+  h2 { font-size: 13.5pt; margin: 5.5mm 0 2mm 0; }
+  .sections h2::before { counter-increment: sec; content: counter(sec) ".  "; }
+  p { margin: 0 0 2.5mm 0; }
+  ul { margin: 0 0 2.5mm 0; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  .lab { font-style: italic; }
+  .eq { text-align: center; white-space: nowrap; margin: 2.5mm 0; font-size: 11pt; }
+  sup { font-size: 0.7em; line-height: 0; }
+  sub { font-size: 0.7em; line-height: 0; }
+  .frac { display: inline-block; vertical-align: middle; text-align: center; margin: 0 1mm; line-height: 1.25; }
+  .frac > span { display: block; padding: 0 1.2mm; }
+  .frac > span:first-child { border-bottom: 1px solid #000; }
+  table { border-collapse: collapse; margin: 2mm 0 3mm 0; font-size: 10pt; width: 100%; }
+  th, td { border: 1px solid #000; padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
+  th { font-weight: normal; font-style: italic; }
+  .cap { font-size: 10pt; font-style: italic; margin-top: 1mm; }
+  svg { width: 100%; height: auto; display: block; }
+  .lines { border-bottom: 1px solid #000; height: 7.5mm; margin: 0; }
+  .tip { border-bottom: 1px dotted #000; cursor: help; position: relative; outline: none; }
+  .tip:hover::after, .tip:focus::after { content: attr(data-tip); position: absolute; left: 0; top: 1.4em; width: 62mm; background: #fff; border: 1px solid #000; padding: 2mm; font-size: 10pt; line-height: 1.35; z-index: 5; font-style: normal; }
+  dl { margin: 0; } dt { font-style: italic; } dd { margin: 0 0 1.8mm 0; }
+  .small { font-size: 9.5pt; }
+  .page.tight { font-size: 10.5pt; line-height: 1.38; }
+  .page.tight p { margin-bottom: 2mm; }
+  .page.tight h2 { margin: 4mm 0 1.5mm 0; }
+  .page.tight .lines { height: 7mm; }
+  .page.tight dd { margin-bottom: 1mm; }
+  footer { position: absolute; bottom: 5mm; left: 0; right: 0; text-align: center; font-size: 9pt; }
+  @media print { html { background: #fff; } .page { margin: 0; } .tip { border-bottom: none; } }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections" style="counter-reset: sec;">
+    <h1>The geometry of four copper(II) complexes</h1>
+
+    <h2>Learning objectives</h2>
+    <p>You should be able to:</p>
+    <ul>
+      <li>give the formula, colour and shape of the hexaaqua, tetraamminediaqua, hexaammine and tetrachloro complexes of copper(II);</li>
+      <li>explain why the hexaaqua ion is an <span class="tip" tabindex="0" data-tip="An octahedral complex has six ligands arranged around the metal ion, like the six points of an octahedron.">octahedron</span> stretched along one axis;</li>
+      <li>use sizes in picometres to show why four chloride ions fit around copper(II) but six do not;</li>
+      <li>explain why concentrated hydrochloric acid turns the pale blue solution green and then yellow.</li>
+    </ul>
+
+    <h2>The puzzle</h2>
+    <p>You start from the same pale blue solution of copper(II) ions in water, which contains [Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup>. Ammonia solution replaces four of the six water <span class="tip" tabindex="0" data-tip="A ligand is a molecule or ion that donates a lone pair of electrons to a metal ion.">ligands</span> and gives a deep royal blue. Concentrated hydrochloric acid replaces all six and gives a yellow ion with only four ligands.</p>
+    <div class="eq">[Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> + 4NH<sub>3</sub> &rlhar; [Cu(NH<sub>3</sub>)<sub>4</sub>(H<sub>2</sub>O)<sub>2</sub>]<sup>2+</sup> + 4H<sub>2</sub>O</div>
+    <div class="eq">[Cu(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> + 4Cl<sup>−</sup> &rlhar; [CuCl<sub>4</sub>]<sup>2−</sup> + 6H<sub>2</sub>O</div>
+    <p>Between the two extremes the solution looks green or turquoise. This is a mixture of the blue hexaaqua ion and the yellow tetrachloro ion, so the pure hexaaqua ion itself is pale blue, not turquoise.</p>
+    <p>The hexaammine ion, [Cu(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup>, does not form in water. It forms only when liquid ammonia is the solvent, and it has the same stretched octahedral shape as the hexaaqua ion.</p>
+
+    <h2>Key ideas</h2>
+    <p><span class="lab">Coordination number.</span> The number of ligands bonded to the metal ion is the <span class="tip" tabindex="0" data-tip="The coordination number is the number of ligands bonded to the central metal ion.">coordination number</span>. It is 6 for the first two ions and 4 for the third.</p>
+    <p><span class="lab">Water and ammonia.</span> Both ligands are neutral and similar in size, and six of each can be placed around copper(II). The ion is not a regular octahedron, because copper(II) is d<sup>9</sup>. Four bonds are short and two are long, which is the <span class="tip" tabindex="0" data-tip="A Jahn-Teller distortion is a change of shape of a complex ion that lowers its energy when the d electrons are arranged unevenly.">Jahn-Teller distortion</span>.</p>
+    <p><span class="lab">Chloride.</span> A chloride ion carries a charge and is much larger than a water molecule. Six of them cannot get close enough to copper(II) without pressing into each other, so only four fit. Page 3 puts numbers on this.</p>
+  </div>
+  <div class="pageno">1</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections" style="counter-reset: sec 3;">
+    <h2>Evidence: shapes and bond lengths</h2>
+    <p>Figure 1 shows the four shapes. Dashed bonds are the long ones.</p>
+<svg viewBox="0 0 800 250" role="img" aria-label="Shapes of four copper(II) complexes">
+<g font-family="Palatino, 'Palatino Linotype', 'Book Antiqua', serif" fill="#000">
+<text x="100" y="20" text-anchor="middle" font-size="13">[Cu(H<tspan dy="3" font-size="9">2</tspan><tspan dy="-3">O)</tspan><tspan dy="3" font-size="9">6</tspan><tspan dy="-3">]</tspan><tspan dy="-6" font-size="9">2+</tspan></text>
+<text x="300" y="20" text-anchor="middle" font-size="13">[Cu(NH<tspan dy="3" font-size="9">3</tspan><tspan dy="-3">)</tspan><tspan dy="3" font-size="9">4</tspan><tspan dy="-3">(H</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">O)</tspan><tspan dy="3" font-size="9">2</tspan><tspan dy="-3">]</tspan><tspan dy="-6" font-size="9">2+</tspan></text>
+<text x="500" y="20" text-anchor="middle" font-size="13">[Cu(NH<tspan dy="3" font-size="9">3</tspan><tspan dy="-3">)</tspan><tspan dy="3" font-size="9">6</tspan><tspan dy="-3">]</tspan><tspan dy="-6" font-size="9">2+</tspan></text>
+<text x="700" y="20" text-anchor="middle" font-size="13">[CuCl<tspan dy="3" font-size="9">4</tspan><tspan dy="-3">]</tspan><tspan dy="-6" font-size="9">2−</tspan></text>
+<line x1="100" y1="125" x2="129.2" y2="104.5" stroke="#000" stroke-width="1.6"/><circle cx="129.2" cy="104.5" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="129.2" y="108.5" text-anchor="middle" font-size="11">OH<tspan dy="3" font-size="8">2</tspan></text><line x1="100" y1="125" x2="158.5" y2="125.0" stroke="#000" stroke-width="1.6"/><circle cx="158.5" cy="125.0" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="158.5" y="129.0" text-anchor="middle" font-size="11">OH<tspan dy="3" font-size="8">2</tspan></text><line x1="100" y1="125" x2="41.5" y2="125.0" stroke="#000" stroke-width="1.6"/><circle cx="41.5" cy="125.0" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="41.5" y="129.0" text-anchor="middle" font-size="11">OH<tspan dy="3" font-size="8">2</tspan></text><line x1="100" y1="125" x2="70.8" y2="145.5" stroke="#000" stroke-width="1.6"/><circle cx="70.8" cy="145.5" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="70.8" y="149.5" text-anchor="middle" font-size="11">OH<tspan dy="3" font-size="8">2</tspan></text><line x1="100" y1="125" x2="100.0" y2="56.3" stroke="#000" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="100.0" cy="56.3" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="100.0" y="60.3" text-anchor="middle" font-size="11">OH<tspan dy="3" font-size="8">2</tspan></text><line x1="100" y1="125" x2="100.0" y2="193.7" stroke="#000" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="100.0" cy="193.7" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="100.0" y="197.7" text-anchor="middle" font-size="11">OH<tspan dy="3" font-size="8">2</tspan></text><circle cx="100" cy="125" r="13" fill="#fff" stroke="#000" stroke-width="1.8"/><text x="100" y="129" text-anchor="middle" font-size="12" font-weight="bold">Cu</text>
+<line x1="300" y1="125" x2="330.0" y2="104.0" stroke="#000" stroke-width="1.6"/><circle cx="330.0" cy="104.0" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="330.0" y="108.0" text-anchor="middle" font-size="11">NH<tspan dy="3" font-size="8">3</tspan></text><line x1="300" y1="125" x2="360.0" y2="125.0" stroke="#000" stroke-width="1.6"/><circle cx="360.0" cy="125.0" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="360.0" y="129.0" text-anchor="middle" font-size="11">NH<tspan dy="3" font-size="8">3</tspan></text><line x1="300" y1="125" x2="240.0" y2="125.0" stroke="#000" stroke-width="1.6"/><circle cx="240.0" cy="125.0" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="240.0" y="129.0" text-anchor="middle" font-size="11">NH<tspan dy="3" font-size="8">3</tspan></text><line x1="300" y1="125" x2="270.0" y2="146.0" stroke="#000" stroke-width="1.6"/><circle cx="270.0" cy="146.0" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="270.0" y="150.0" text-anchor="middle" font-size="11">NH<tspan dy="3" font-size="8">3</tspan></text><line x1="300" y1="125" x2="300.0" y2="50.0" stroke="#000" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="300.0" cy="50.0" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="300.0" y="54.0" text-anchor="middle" font-size="11">OH<tspan dy="3" font-size="8">2</tspan></text><line x1="300" y1="125" x2="300.0" y2="200.0" stroke="#000" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="300.0" cy="200.0" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="300.0" y="204.0" text-anchor="middle" font-size="11">OH<tspan dy="3" font-size="8">2</tspan></text><circle cx="300" cy="125" r="13" fill="#fff" stroke="#000" stroke-width="1.8"/><text x="300" y="129" text-anchor="middle" font-size="12" font-weight="bold">Cu</text>
+<line x1="500" y1="125" x2="531.4" y2="103.1" stroke="#000" stroke-width="1.6"/><circle cx="531.4" cy="103.1" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="531.4" y="107.1" text-anchor="middle" font-size="11">NH<tspan dy="3" font-size="8">3</tspan></text><line x1="500" y1="125" x2="562.7" y2="125.0" stroke="#000" stroke-width="1.6"/><circle cx="562.7" cy="125.0" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="562.7" y="129.0" text-anchor="middle" font-size="11">NH<tspan dy="3" font-size="8">3</tspan></text><line x1="500" y1="125" x2="437.3" y2="125.0" stroke="#000" stroke-width="1.6"/><circle cx="437.3" cy="125.0" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="437.3" y="129.0" text-anchor="middle" font-size="11">NH<tspan dy="3" font-size="8">3</tspan></text><line x1="500" y1="125" x2="468.6" y2="146.9" stroke="#000" stroke-width="1.6"/><circle cx="468.6" cy="146.9" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="468.6" y="150.9" text-anchor="middle" font-size="11">NH<tspan dy="3" font-size="8">3</tspan></text><line x1="500" y1="125" x2="500.0" y2="45.5" stroke="#000" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="500.0" cy="45.5" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="500.0" y="49.5" text-anchor="middle" font-size="11">NH<tspan dy="3" font-size="8">3</tspan></text><line x1="500" y1="125" x2="500.0" y2="204.5" stroke="#000" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="500.0" cy="204.5" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="500.0" y="208.5" text-anchor="middle" font-size="11">NH<tspan dy="3" font-size="8">3</tspan></text><circle cx="500" cy="125" r="13" fill="#fff" stroke="#000" stroke-width="1.8"/><text x="500" y="129" text-anchor="middle" font-size="12" font-weight="bold">Cu</text>
+<line x1="700" y1="125" x2="757.9" y2="72.9" stroke="#000" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="757.9" cy="72.9" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="757.9" y="76.9" text-anchor="middle" font-size="11">Cl</text><line x1="700" y1="125" x2="680.7" y2="150.1" stroke="#000" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="680.7" cy="150.1" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="680.7" y="154.1" text-anchor="middle" font-size="11">Cl</text><line x1="700" y1="125" x2="719.3" y2="177.1" stroke="#000" stroke-width="1.6"/><circle cx="719.3" cy="177.1" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="719.3" y="181.1" text-anchor="middle" font-size="11">Cl</text><line x1="700" y1="125" x2="642.1" y2="99.9" stroke="#000" stroke-width="1.6"/><circle cx="642.1" cy="99.9" r="12" fill="#fff" stroke="#000" stroke-width="1.4"/><text x="642.1" y="103.9" text-anchor="middle" font-size="11">Cl</text><circle cx="700" cy="125" r="13" fill="#fff" stroke="#000" stroke-width="1.8"/><text x="700" y="129" text-anchor="middle" font-size="12" font-weight="bold">Cu</text>
+<text x="100" y="228" text-anchor="middle" font-size="11">stretched octahedron</text>
+<text x="300" y="228" text-anchor="middle" font-size="11">stretched octahedron</text>
+<text x="500" y="228" text-anchor="middle" font-size="11">stretched octahedron</text>
+<text x="700" y="228" text-anchor="middle" font-size="11">flattened tetrahedron</text>
+<text x="100" y="243" text-anchor="middle" font-size="10">4 × 195 pm, 2 × about 229 pm</text>
+<text x="300" y="243" text-anchor="middle" font-size="10">4 × about 200 pm, 2 longer</text>
+<text x="500" y="243" text-anchor="middle" font-size="10">4 × about 209 pm, 2 longer</text>
+<text x="700" y="243" text-anchor="middle" font-size="10">4 × about 223 pm</text>
+</g></svg>
+    <p class="cap">Figure 1. Four copper(II) complexes drawn in perspective. The lengths of the long bonds in the two ammine ions are drawn schematically. Bond lengths are in picometres (1 pm = 10<sup>−12</sup> m).</p>
+
+    <table style="margin-top:4mm; font-size:9pt">
+      <tr><th></th><th>hexaaqua</th><th>tetraammine&shy;diaqua</th><th>hexaammine</th><th>tetrachloro</th></tr>
+      <tr><td>Colour</td><td>pale blue</td><td>deep royal blue</td><td>blue, in liquid ammonia</td><td>yellow, or yellow-green in concentrated hydrochloric acid</td></tr>
+      <tr><td>Coordination number</td><td>6</td><td>6 (four strong, two weak)</td><td>6 (four strong, two weak)</td><td>4</td></tr>
+      <tr><td>Shape</td><td>octahedron stretched along one axis</td><td>octahedron stretched along one axis</td><td>octahedron stretched along one axis</td><td>flattened tetrahedron</td></tr>
+      <tr><td>Four short bonds</td><td>Cu–O, 195 pm</td><td>Cu–N, about 200 pm</td><td>Cu–N, about 209 pm</td><td>Cu–Cl, 223 pm (range 221 to 226 pm)</td></tr>
+      <tr><td>Two long bonds</td><td>Cu–O, about 229 pm in solution</td><td>Cu–O, about 250 pm or more, and variable</td><td>Cu–N, much longer than the short bonds</td><td>none</td></tr>
+      <tr><td>Angles</td><td>90°</td><td>90°</td><td>90°</td><td>two wide angles of 131° to 136°, the others nearer 100°</td></tr>
+    </table>
+    <p>In a regular tetrahedron every Cl–Cu–Cl angle is 109.5°. In the real ion the shape is squashed along one axis, so it lies between a tetrahedron and a square plane. In a few salts with large cations the ion is almost square planar.</p>
+    <p>Crystals of hexaaquacopper(II) salts show the two long bonds at slightly different lengths, up to about 238 pm, so the 229 pm value is for the ion in solution.</p>
+  </div>
+  <div class="pageno">2</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections" style="counter-reset: sec 4;">
+    <h2>Why the geometry changes: do the ligands fit?</h2>
+    <p>Treat each ligand as a sphere. Two ligands touch when the distance between their centres equals twice the radius of one of them. These are the sizes you need.</p>
+    <table>
+      <tr><th>Particle</th><th>Radius (pm)</th><th>Contact distance, 2 × radius (pm)</th></tr>
+      <tr><td>copper(II) ion, six ligands around it</td><td>73</td><td>not needed</td></tr>
+      <tr><td>copper(II) ion, four ligands around it</td><td>57</td><td>not needed</td></tr>
+      <tr><td>chloride ion</td><td>181</td><td>362</td></tr>
+      <tr><td>oxygen of water (the size of O<sup>2−</sup>)</td><td>140</td><td>280</td></tr>
+    </table>
+    <p>Neighbouring ligands sit at a distance fixed by the bond length and the shape:</p>
+    <div class="eq">distance between neighbouring ligands = Cu–ligand bond length × geometric factor</div>
+    <p>The geometric factor is 1.414 for an octahedron, where neighbours sit at 90°, and 1.633 for a tetrahedron, where neighbours sit at 109.5°. The ligands fit if this distance is at least the contact distance.</p>
+    <table>
+      <tr><th>Case</th><th>Bond length (pm)</th><th>Factor</th><th>Distance between neighbours (pm)</th><th>Contact distance (pm)</th><th>Result</th></tr>
+      <tr><td>six water molecules, octahedron</td><td>195</td><td>1.414</td><td>276</td><td>280</td><td>just touching: fits</td></tr>
+      <tr><td>six chloride ions, octahedron</td><td>223</td><td>1.414</td><td>315</td><td>362</td><td>overlap of 47 pm: does not fit</td></tr>
+      <tr><td>four chloride ions, tetrahedron</td><td>223</td><td>1.633</td><td>364</td><td>362</td><td>just touching: fits</td></tr>
+    </table>
+    <p>For six chloride ions to fit, the bond would have to be longer:</p>
+    <div class="eq">bond length needed = <span class="frac"><span>contact distance</span><span>geometric factor</span></span> = <span class="frac"><span>362</span><span>1.414</span></span> = 256 pm</div>
+    <p>This is 33 pm longer than the observed 223 pm, and close to the sum of the two ionic radii, 73 + 181 = 254 pm. Such long bonds would be weak, so the complex would lose too much bonding energy.</p>
+
+  </div>
+  <div class="pageno">3</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections" style="counter-reset: sec 5;">
+    <h2>Putting numbers on &ldquo;chloride is bigger&rdquo;</h2>
+    <p>The chloride ion has a radius 29% larger than oxygen (181 pm compared with 140 pm), but the Cu–Cl bond is only 14% longer than the Cu–O bond (223 pm compared with 195 pm). The ligand grows more than the bond, so the ligands crowd each other. Six water molecules fit at their short bonds, and six chloride ions do not.</p>
+    <p>A shortcut taught with ionic solids is the radius ratio. Compare it with the contact calculation:</p>
+    <div class="eq">radius ratio = <span class="frac"><span>radius of copper(II)</span><span>radius of ligand</span></span> : &nbsp; <span class="frac"><span>73</span><span>140</span></span> = 0.52 &nbsp;&nbsp; <span class="frac"><span>73</span><span>181</span></span> = 0.40</div>
+    <p>A ratio from 0.414 to 0.732 suggests six neighbours, and 0.225 to 0.414 suggests four. Water gives 0.52 and chloride 0.40, which agrees with the calculation. The chloride value lies close to the boundary, so the rule supports the contact calculation but is not strong evidence by itself.</p>
+    <h2>Why the tetrahedron is flattened, and why heating turns the solution yellow</h2>
+    <p><span class="lab">Flattening.</span> Copper(II) has nine d electrons, which leave the d orbitals unevenly filled in a tetrahedron. The ion lowers its energy by squashing, which is the same Jahn-Teller effect that stretches the octahedron.</p>
+    <p><span class="lab">Heating.</span> Count the particles in the chloride equation. Five particles on the left become seven on the right, so entropy increases. The reaction is also endothermic. High chloride concentration and heating therefore favour the yellow ion, and dilution with water or cooling brings back the blue.</p>
+
+    <h2>Why the hexaammine needs liquid ammonia</h2>
+    <p>Six ammonia molecules can be placed around copper(II), because the ion exists in liquid ammonia. In water the two long bonds are so weak that ammonia gains very little by replacing the last two waters, and water is present in vast excess. The four short Cu–N bonds are about 200 pm in the tetraammine and about 209 pm in the hexaammine.</p>
+  </div>
+  <div class="pageno">4</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page tight">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections" style="counter-reset: sec 8;">
+    <h2>Underlying ideas: definitions to learn</h2>
+    <dl>
+      <dt>ligand</dt><dd>a molecule or ion that donates a lone pair of electrons to a metal ion.</dd>
+      <dt>coordination number</dt><dd>the number of ligands bonded to the central metal ion.</dd>
+      <dt>octahedral</dt><dd>having six ligands arranged around the metal ion, at 90° to their neighbours.</dd>
+      <dt>hexaammine</dt><dd>a complex ion with six ammonia ligands.</dd>
+      <dt>tetrahedral</dt><dd>having four ligands arranged around the metal ion, at 109.5° to their neighbours.</dd>
+      <dt>Jahn-Teller distortion</dt><dd>a change of shape of a complex ion that lowers its energy when the d electrons are arranged unevenly.</dd>
+      <dt>ionic radius</dt><dd>the size of an ion in a crystal, taken as half the distance between two touching ions of the same kind.</dd>
+      <dt>picometre, pm</dt><dd>a unit of length equal to 10<sup>−12</sup> m.</dd>
+    </dl>
+
+    <h2>Reflection questions</h2>
+    <p>(a) Assume a tetrahedral [CuBr<sub>4</sub>]<sup>2−</sup> ion with a Cu–Br bond length of 240 pm. The bromide ion has a radius of 196 pm. You should work out whether the four bromide ions fit.</p>
+    <div class="eq">distance between neighbouring ligands = bond length × geometric factor</div>
+    <div class="eq">distance = ______ × ______ = ______ pm</div>
+    <div class="eq">contact distance = 2 × radius = 2 × ______ = ______ pm</div>
+    <p>(b) A student writes: &ldquo;Chloride ions are bigger than water molecules, so only four fit.&rdquo; You should rewrite this as a statement that uses at least two numbers from this page.</p>
+    <div class="lines"></div><div class="lines"></div>
+    <p style="margin-top:3mm">(c) You should explain why [Cu(NH<sub>3</sub>)<sub>6</sub>]<sup>2+</sup> does not form in water, even though the ion exists in liquid ammonia. You could think about which two positions are weakly held, and what water does when it is present in vast excess.</p>
+    <div class="lines"></div><div class="lines"></div>
+    <p class="small" style="margin-top:3mm">Data: ionic radii from Shannon, Acta Cryst. A32 (1976) 751. Cu–O distances in water from Dalton Trans. (2002), DOI 10.1039/b200698g. Cu–N distances in ammine complexes from the CCDC survey in J. Korean Chem. Soc. 66 (2022) 61. Cu–Cl distances and angles from crystal structures of tetrachloridocuprate(II) salts in Acta Cryst. E.</p>
+  </div>
+  <div class="pageno">5</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+</body>
+</html>

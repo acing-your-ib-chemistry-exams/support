@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why copper keeps two waters</title>
+<style>
+  @page { size: A4; margin: 0; }
+  html { background: #eee; }
+  body { margin: 0; font-family: Palatino, "Palatino Linotype", "Book Antiqua", serif; color: #000; font-size: 11.5pt; line-height: 1.45; }
+  .page { width: 210mm; height: 297mm; box-sizing: border-box; padding: 16mm 18mm; margin: 8mm auto; background: #fff; position: relative; page-break-after: always; break-after: page; overflow: hidden; }
+  .runhead { display: flex; justify-content: space-between; font-size: 10pt; border-bottom: 1px solid #000; padding-bottom: 2mm; margin-bottom: 7mm; }
+  .pageno { position: absolute; bottom: 10mm; left: 0; right: 0; text-align: center; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: bold; font-size: 10pt; }
+  .body { padding-left: 88px; }
+  h1, h2 { font-family: "Clear Gothic", "Gill Sans", "Trebuchet MS", sans-serif; font-weight: normal; }
+  h1 { font-size: 21pt; margin: 0 0 5mm 0; }
+  h2 { font-size: 13.5pt; margin: 5.5mm 0 2mm 0; }
+  .sections { counter-reset: sec; }
+  .sections h2::before { counter-increment: sec; content: counter(sec) ".  "; }
+  p { margin: 0 0 2.5mm 0; }
+  ul { margin: 0 0 2.5mm 0; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  .lab { font-style: italic; }
+  .eq { text-align: center; white-space: nowrap; margin: 2.5mm 0; font-size: 11pt; }
+  table { border-collapse: collapse; margin: 2mm 0 3mm 0; font-size: 10.5pt; width: 100%; }
+  th, td { border: 1px solid #000; padding: 1.3mm 2.5mm; text-align: left; vertical-align: top; }
+  th { font-weight: normal; font-style: italic; }
+  .lines { border-bottom: 1px solid #000; height: 8mm; margin: 0; }
+  .tip { border-bottom: 1px dotted #000; cursor: help; position: relative; outline: none; }
+  .tip:hover::after, .tip:focus::after { content: attr(data-tip); position: absolute; left: 0; top: 1.4em; width: 62mm; background: #fff; border: 1px solid #000; padding: 2mm; font-size: 10pt; line-height: 1.35; z-index: 5; }
+  dl { margin: 0; } dt { font-style: italic; } dd { margin: 0 0 2mm 0; }
+  .page.tight { font-size: 10.5pt; line-height: 1.38; }
+  .page.tight p { margin-bottom: 2mm; }
+  .page.tight h2 { margin: 4mm 0 1.5mm 0; }
+  .page.tight .lines { height: 7mm; }
+  .page.tight th, .page.tight td { padding: 1mm 2.5mm; }
+  .page.tight dd { margin-bottom: 1mm; }
+  sup { font-size: 0.7em; line-height: 0; }
+  footer { position: absolute; bottom: 5mm; left: 0; right: 0; text-align: center; font-size: 9pt; }
+  @media print { html { background: #fff; } .page { margin: 0; } }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections">
+    <h1>Why copper keeps two waters</h1>
+
+    <h2>Learning objectives</h2>
+    <p>You should be able to:</p>
+    <ul>
+      <li>give the formula and colour of the <span class="tip" tabindex="0" data-tip="A complex ion is a metal ion with ligands bonded to it by dative covalent bonds.">complex ion</span> formed when copper(II) ions meet concentrated ammonia solution;</li>
+      <li>explain why six <span class="tip" tabindex="0" data-tip="A ligand is a molecule or ion that donates a lone pair of electrons to a metal ion.">ligands</span> of ammonia do not form in water;</li>
+      <li>describe how an uneven d electron arrangement makes the ion distort.</li>
+    </ul>
+
+    <h2>The puzzle</h2>
+    <p>When you add concentrated ammonia solution to copper(II) ions, the pale blue solution turns a deep royal blue. The new ion is tetraamminediaquacopper(II), [Cu(NH₃)₄(H₂O)₂]<sup>2+</sup>.</p>
+    <p>Ammonia is a stronger ligand than water, so you might expect all six waters to be replaced, as in the first equation below. Only four are replaced, as in the second.</p>
+    <div class="eq">[Cu(H₂O)₆]<sup>2+</sup> + 6NH₃ ⇌ [Cu(NH₃)₆]<sup>2+</sup> + 6H₂O &nbsp;&nbsp;(expected)</div>
+    <div class="eq">[Cu(H₂O)₆]<sup>2+</sup> + 4NH₃ ⇌ [Cu(NH₃)₄(H₂O)₂]<sup>2+</sup> + 4H₂O &nbsp;&nbsp;(observed)</div>
+
+    <h2>Key ideas</h2>
+    <p><span class="lab">Uneven electrons.</span> A copper(II) ion has nine d electrons. In an <span class="tip" tabindex="0" data-tip="An octahedral complex has six ligands arranged around the metal ion, like the six points of an octahedron.">octahedral</span> ion the d orbitals split into a lower set of three and an upper set of two. The lower set holds six electrons. The upper set holds the other three, so one of its two orbitals has one electron fewer than the other.</p>
+    <p><span class="lab">The ion distorts.</span> This uneven arrangement lowers the energy if the ion changes shape. Two ligands move further out, along one axis, and four stay close. One upper orbital then drops in energy and the other rises. Two electrons sit in the lower one and one in the higher one, so the total energy falls. This change of shape is the <span class="tip" tabindex="0" data-tip="A Jahn-Teller distortion is a change of shape of a complex ion that lowers its energy when the d electrons are arranged unevenly.">Jahn-Teller distortion</span>.</p>
+    <p><span class="lab">Four strong, two weak.</span> The six positions are therefore not equal. Four ligands sit close in a plane and are held strongly. Two sit above and below, further away, and are held weakly. Ammonia takes the four strong positions easily.</p>
+    <p><span class="lab">Little to gain.</span> Replacing a water in a weak position with ammonia gains very little bonding. Water is also present in vast excess, so any ammonia that does enter these positions is soon pushed out again. In liquid ammonia there is no water, and the hexaammine ion can form.</p>
+  </div>
+  <div class="pageno">1</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page tight">
+  <div class="runhead"><span>Chemistry</span><span>Thursday 17 December 2026</span></div>
+  <div class="body sections" style="counter-reset: sec 3;">
+    <h2>Evidence from the successive steps</h2>
+    <p>Each ammonia replaces one water in turn. Measurements show how strongly each one binds.</p>
+    <table>
+      <tr><th>Ammonia ligands on the copper(II) ion</th><th>In aqueous ammonia</th></tr>
+      <tr><td>first to fourth</td><td>each is taken up readily, a little less strongly each time</td></tr>
+      <tr><td>fifth</td><td>taken up only to a very small extent</td></tr>
+      <tr><td>sixth</td><td>not seen in water</td></tr>
+      <tr><td>all six, in liquid ammonia as the solvent</td><td>the hexaammine ion forms</td></tr>
+    </table>
+    <p>The sharp drop at the fifth step matches the two weakly held positions in the distorted ion. Because the two waters are held so weakly, you may meet the ion drawn as a plane of four ammonia ligands with water simply nearby above and below.</p>
+
+    <h2>Underlying ideas: definitions to learn</h2>
+    <dl>
+      <dt>ligand</dt><dd>a molecule or ion that donates a lone pair of electrons to a metal ion.</dd>
+      <dt>complex ion</dt><dd>a metal ion with ligands bonded to it by dative covalent bonds.</dd>
+      <dt>octahedral</dt><dd>having six ligands arranged around the metal ion.</dd>
+      <dt>Jahn-Teller distortion</dt><dd>a change of shape of a complex ion that lowers its energy when the d electrons are arranged unevenly.</dd>
+    </dl>
+
+    <h2>Reflection question</h2>
+    <p>(a) You should write the electron configuration of a copper(II) ion, starting from [Ar].</p>
+    <div class="eq">Cu<sup>2+</sup> : [Ar] ____________</div>
+    <p>(b) You should explain, in three or four sentences, why the ion in concentrated ammonia solution keeps two water ligands even though ammonia is a stronger ligand than water. You could think about which positions are strong, which are weak, and what water does when it is present in vast excess.</p>
+    <div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines"></div><div class="lines"></div>
+  </div>
+  <div class="pageno">2</div>
+  <footer>Science Department · Refined with AI</footer>
+</div>
+
+</body>
+</html>
