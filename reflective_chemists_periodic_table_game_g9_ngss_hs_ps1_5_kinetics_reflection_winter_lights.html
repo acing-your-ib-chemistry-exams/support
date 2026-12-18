@@ -327,6 +327,14 @@
     padding:20px;
   }
   .overlay[hidden]{display:none;}
+  #noteOverlay{z-index:40;background:rgba(5,12,30,.6);}
+  .note-card{max-width:560px;text-align:left;background:#fffdf6;border:2px solid #c92a2a;position:relative;}
+  .note-card h2{text-align:center;color:#c92a2a;}
+  .note-card p{line-height:1.6;color:#2b2b2b;}
+  .note-card .sign{text-align:right;font-style:italic;margin-top:14px;}
+  .note-card .note-close{display:block;margin:14px auto 0;}
+  .note-open{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto;padding:8px 14px;border:2px solid #c92a2a;background:#fff4f4;color:#a61e1e;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;}
+  .note-open:hover{background:#ffe3e3;}
   .card{
     background:#fff;border:2.6px solid var(--ink);
     border-radius: 20px 14px 22px 12px / 14px 20px 12px 22px;
@@ -700,6 +708,16 @@
   </div>
 </div>
 
+<div class="overlay" id="noteOverlay" hidden>
+  <div class="card note-card" role="dialog" aria-label="A message from Mr W">
+    <h2>A message from Mr W</h2>
+    <p>Thank you all, each and every one of you, for being such wonderful students to teach! I've really enjoyed your company as we have introduced these crunchy Chemical Ideas.</p>
+    <p>Sadly our course is almost at a close. It will be a very quiet place once you've gone.</p>
+    <p>So&hellip; may I wish you a warm and joyous festive season, and I look forward to seeing you again in the New Year.</p>
+    <p class="sign">Yours,<br>JKW</p>
+    <button type="button" class="note-close" id="noteClose">Close</button>
+  </div>
+</div>
 <div class="overlay" id="startOverlay">
   <div class="card">
     <h2>Reflective Chemist's Version</h2>
@@ -709,6 +727,7 @@
     <p>But once those 57 are done, Part 2 begins: every other element on the table reveals itself as a blank box
     too, and you carry straight on until the whole 118-element table is complete. The Full Monty!</p>
     <p>When Part 1 is done, you'll write your reflection on the key ideas and calculations of your Higher Tier test on NGSS HS-PS1-5 Kinetics (Rates of Reactions), and get a personal certificate that carries it.</p>
+    <button type="button" class="note-open" data-note="1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="1.5" fill="#d62828"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#e8453c"/><rect x="10.8" y="7" width="2.4" height="14" fill="#ffd43b"/><path d="M12 7C9 7 7 6 7 4.5S9.5 3 12 7C14.5 3 17 3 17 4.5S15 7 12 7Z" fill="none" stroke="#ffd43b" stroke-width="1.6"/></svg> A message from Mr W (click to open)</button>
     <p class="name-note">Mr W has hand-crafted this html file with care, and your data does not leave your laptop (you can check this by turning off your WiFi while doing the reflection). There is no data sent anywhere. Please write your full name as you would wish it to appear on your ISST certificates.</p>
     <label class="name-label" for="studentNameInput">Your full name (for your certificate):</label>
     <input type="text" id="studentNameInput" class="name-input" placeholder="e.g. Alex Müller" autocomplete="name">
@@ -720,6 +739,7 @@
 <div class="overlay" id="phase1Overlay" hidden>
   <div class="card">
     <h2>Part 1 Complete!</h2>
+    <button type="button" class="note-open" data-note="1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="1.5" fill="#d62828"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#e8453c"/><rect x="10.8" y="7" width="2.4" height="14" fill="#ffd43b"/><path d="M12 7C9 7 7 6 7 4.5S9.5 3 12 7C14.5 3 17 3 17 4.5S15 7 12 7Z" fill="none" stroke="#ffd43b" stroke-width="1.6"/></svg> A message from Mr W (click to open)</button>
     <div class="final-score" id="phase1Score">0</div>
     <p id="phase1Summary"></p>
     <div class="cert-reflection">
@@ -741,6 +761,7 @@
   <div class="card">
     <h2>You've Done the Full Monty!</h2>
     <p>Happy holidays and a bright New Year!</p>
+    <button type="button" class="note-open" data-note="1"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="10" width="18" height="11" rx="1.5" fill="#d62828"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#e8453c"/><rect x="10.8" y="7" width="2.4" height="14" fill="#ffd43b"/><path d="M12 7C9 7 7 6 7 4.5S9.5 3 12 7C14.5 3 17 3 17 4.5S15 7 12 7Z" fill="none" stroke="#ffd43b" stroke-width="1.6"/></svg> A message from Mr W (click to open)</button>
     <div class="final-score" id="finalScore">0</div>
     <p id="finalTime"></p>
     <div class="cert-reflection">
@@ -1890,10 +1911,43 @@
       const pos = [[0,0],[-52,-34],[-52,34],[-104,-68],[-104,68]];
       pos.forEach(function(p,i){ drawPig(p[0], p[1] + Math.sin(t*3+i)*4, t, i); });
     }
-    const KINDS = { santa:[drawSanta,150,16], moon:[drawMoon,60,16], pigs:[drawPigs,60,13] };
+    function drawMouse(mx,my,t,k){
+      const sw=Math.sin(t*14+k);
+      ctx.fillStyle='rgba(255,170,60,.85)'; ctx.beginPath(); ctx.moveTo(mx-12,my+3); ctx.lineTo(mx-26-5*Math.sin(t*30+k),my+6); ctx.lineTo(mx-12,my+9); ctx.fill();
+      ell(mx,my,12,6.5,'#9aa0a8'); ell(mx+13,my-2,5.5,4.5,'#9aa0a8');
+      ell(mx+10,my-8,4,4,'#c9ced6'); ell(mx+10,my-8,2.4,2.4,'#ffb3c8');
+      ell(mx+15,my-4,1.1,1.1,'#111'); ell(mx+18,my-1,1.5,1.5,'#ff8fa3');
+      ctx.strokeStyle='#c98a96'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(mx-12,my); ctx.quadraticCurveTo(mx-22,my-8,mx-19,my-14); ctx.stroke();
+      ctx.strokeStyle='#9aa0a8'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(mx-4,my+5); ctx.lineTo(mx-4+6*sw,my+12); ctx.moveTo(mx+6,my+5); ctx.lineTo(mx+6-6*sw,my+12); ctx.stroke();
+    }
+    function drawCat(x,y,t){
+      const sw=Math.sin(t*11);
+      ctx.strokeStyle='#e8892b'; ctx.lineCap='round';
+      ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(x-22,y-2); ctx.quadraticCurveTo(x-42,y-12+6*Math.sin(t*8),x-36,y-34); ctx.stroke();
+      ctx.lineWidth=5; ctx.beginPath(); // legs stretched out, galloping in mid-air
+      ctx.moveTo(x-14,y+9); ctx.lineTo(x-26+10*sw,y+20); ctx.moveTo(x-8,y+9); ctx.lineTo(x-18-10*sw,y+20);
+      ctx.moveTo(x+14,y+9); ctx.lineTo(x+28-10*sw,y+20); ctx.moveTo(x+20,y+7); ctx.lineTo(x+34+10*sw,y+16); ctx.stroke();
+      ell(x,y,26,13,'#f2994a');
+      ctx.strokeStyle='#c96f1d'; ctx.lineWidth=2.5; [-8,0,8].forEach(function(o){ ctx.beginPath(); ctx.moveTo(x+o,y-12); ctx.lineTo(x+o-2,y-4); ctx.stroke(); });
+      ell(x+27,y-9,12,11,'#f2994a');
+      ctx.fillStyle='#f2994a'; ctx.beginPath(); ctx.moveTo(x+19,y-17); ctx.lineTo(x+20,y-30); ctx.lineTo(x+27,y-19); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x+29,y-19); ctx.lineTo(x+35,y-30); ctx.lineTo(x+37,y-16); ctx.fill();
+      ell(x+25,y-11,3.6,4.6,'#fff'); ell(x+34,y-11,3.6,4.6,'#fff'); ell(x+26,y-11,1.4,2.6,'#222'); ell(x+35,y-11,1.4,2.6,'#222');
+      ell(x+38,y-5,2,1.5,'#ff8fa3');
+      ctx.strokeStyle='#fff'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x+36,y-4); ctx.lineTo(x+46,y-7); ctx.moveTo(x+36,y-3); ctx.lineTo(x+47,y-2); ctx.stroke();
+    }
+    function drawCatChase(t){
+      drawCat(0, Math.sin(t*4)*5, t);
+      for(let i=0;i<8;i++){
+        const col=i%3, row=Math.floor(i/3);
+        const mx=-95-col*58-(row%2)*22, my=(row-1)*34+Math.sin(t*5+i*1.3)*6;
+        drawMouse(mx,my,t,i);
+      }
+    }
+    const KINDS = { santa:[drawSanta,150,16], moon:[drawMoon,60,16], pigs:[drawPigs,60,13], cat:[drawCatChase,60,15] };
     function start(kind){
       if(active) return;
-      const k = KINDS[kind || ['santa','moon','pigs'][Math.floor(Math.random()*3)]];
+      const k = KINDS[kind || ['santa','moon','pigs','cat'][Math.floor(Math.random()*4)]];
       const dir = Math.random() < 0.5 ? 1 : -1;
       const sc = Math.max(0.7, Math.min(1.2, window.innerWidth / 1100));
       const yBase = window.innerHeight * (0.42 + Math.random() * 0.1);
@@ -1922,6 +1976,19 @@
       }, first ? 15000 : 35000 + Math.random() * 40000);
     }
     schedule(true);
+  })();
+
+  // ===== Message from Mr W =====
+  (function(){
+    const ov = document.getElementById('noteOverlay');
+    if(!ov) return;
+    document.addEventListener('click', function(e){
+      const b = e.target.closest ? e.target.closest('.note-open') : null;
+      if(b){ ov.hidden = false; const c = document.getElementById('noteClose'); if(c) c.focus(); }
+    });
+    document.getElementById('noteClose').addEventListener('click', function(){ ov.hidden = true; });
+    ov.addEventListener('click', function(e){ if(e.target === ov) ov.hidden = true; });
+    window.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !ov.hidden){ ov.hidden = true; e.stopPropagation(); } }, true);
   })();
 
   function land(){
