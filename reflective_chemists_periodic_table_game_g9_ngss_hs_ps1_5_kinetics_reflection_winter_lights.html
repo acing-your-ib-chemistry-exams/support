@@ -230,6 +230,32 @@
     0%,100%{opacity:.55;}
     50%{opacity:1;}
   }
+  /* ===== Calendar doors: a shut door until the element is placed, then it swings open ===== */
+  .table-grid .target-cell{--door:#c92a2a;--doorbg:#fff1ee;}
+  .table-grid .target-cell:nth-child(3n+1){--door:#2b8a54;--doorbg:#eefaf1;}
+  .table-grid .target-cell:nth-child(3n+2){--door:#b9770e;--doorbg:#fff8e6;}
+  .table-grid .target-cell:not(.filled){background:var(--doorbg);color:var(--door);}
+  .table-grid .target-cell:not(.filled)::before{border-style:solid;border-color:var(--door);}
+  .table-grid .target-cell:not(.filled)::after{
+    content:'';position:absolute;inset:4px;border:1.6px solid var(--door);border-radius:3px;opacity:.55;
+    background:radial-gradient(circle at calc(100% - 4px) 50%, var(--door) 0 1.8px, transparent 2.3px);
+    pointer-events:none;z-index:0;
+  }
+  .table-grid .target-cell:not(.filled) > span{font-weight:800;}
+  .table-grid .target-cell.ghost:not(.filled){color:var(--accent);}
+  .table-grid .target-cell.filled > span{padding-left:7px;}
+  .table-grid .target-cell.filled::after{
+    content:'';position:absolute;left:2px;top:3px;bottom:3px;width:9px;z-index:2;
+    background:linear-gradient(90deg, rgba(0,0,0,.34), rgba(0,0,0,.12));
+    border-radius:2px 0 0 2px;border-right:1.5px solid rgba(0,0,0,.35);
+    background-clip:padding-box;transform-origin:left center;pointer-events:none;
+    animation:doorOpen .7s ease-out;
+  }
+  @keyframes doorOpen{
+    0%{width:calc(100% - 4px);background:var(--door);border-radius:3px;}
+    100%{width:9px;}
+  }
+  @media (prefers-reduced-motion: reduce){ .table-grid .target-cell.filled::after{animation:none;} }
   .hint-banner{
     text-align:center;font-size:13px;color:var(--accent);font-weight:700;
     /* Space for this banner is reserved at all times (even while hidden) so
