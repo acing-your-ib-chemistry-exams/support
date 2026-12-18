@@ -561,6 +561,7 @@
   #snow,#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;}
   #snow{z-index:0;}
   #fireworks{z-index:19;}
+  #flyers{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;}
   .wrap{position:relative;z-index:1;}
   header{border-bottom-color:#8fb3e6;position:relative;}
   .hud div{color:#1b2b4a;}
@@ -618,6 +619,7 @@
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="flyers" aria-hidden="true"></canvas>
 <canvas id="fireworks" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
   <filter id="sketchy" x="-20%" y="-20%" width="140%" height="140%">
@@ -1801,6 +1803,125 @@
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
+  })();
+
+
+  // ===== Occasional fly-pasts: Father Christmas, the cheese moon, the flying pigs =====
+  (function(){
+    const c = document.getElementById('flyers');
+    if(!c || reduceMotion) return;
+    const ctx = c.getContext('2d');
+    let active = null;
+    function ell(x,y,rx,ry,col,rot){ ctx.fillStyle=col; ctx.beginPath(); ctx.ellipse(x,y,rx,ry,rot||0,0,Math.PI*2); ctx.fill(); }
+    function drawReindeer(x,y,t,nose){
+      const sw = Math.sin(t*9)*0.6;
+      ctx.strokeStyle='#6b4423'; ctx.lineWidth=3; ctx.lineCap='round';
+      [[-9,1],[-6,-1],[8,1],[11,-1]].forEach(function(l,i){
+        const a = sw*(i%2?-1:1);
+        ctx.beginPath(); ctx.moveTo(x+l[0],y+6); ctx.lineTo(x+l[0]+12*Math.sin(a)+4,y+17+4*Math.cos(a)*l[1]); ctx.stroke();
+      });
+      ell(x,y,17,8,'#8b5a2b');
+      ell(x+16,y-8,6,5,'#8b5a2b');
+      ctx.strokeStyle='#6b4423'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x+11,y-3); ctx.lineTo(x+15,y-6); ctx.stroke();
+      ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(x+16,y-12); ctx.lineTo(x+13,y-22); ctx.moveTo(x+14,y-17); ctx.lineTo(x+9,y-19);
+      ctx.moveTo(x+18,y-12); ctx.lineTo(x+21,y-22); ctx.moveTo(x+20,y-17); ctx.lineTo(x+25,y-19); ctx.stroke();
+      ell(x+21,y-7,1.2,1.2,'#111');
+      ell(x+22,y-5,nose?3.2:1.6,nose?3.2:1.6,nose?'#ff2d2d':'#3b2412');
+      if(nose){ ctx.fillStyle='rgba(255,60,60,.25)'; ctx.beginPath(); ctx.arc(x+22,y-5,9,0,Math.PI*2); ctx.fill(); }
+    }
+    function drawSanta(t){
+      // reindeer team (to the right = direction of travel), reins, sleigh and Father Christmas
+      ctx.strokeStyle='#caa24a'; ctx.lineWidth=1.2;
+      ctx.beginPath(); ctx.moveTo(30,6); ctx.lineTo(60,-2); ctx.lineTo(110,2); ctx.lineTo(160,-2); ctx.stroke();
+      drawReindeer(58,0+Math.sin(t*6)*2,t,false);
+      drawReindeer(108,3+Math.sin(t*6+1)*2,t+.3,false);
+      drawReindeer(158,-1+Math.sin(t*6+2)*2,t+.6,true);
+      // sleigh
+      ctx.fillStyle='#c92a2a'; ctx.beginPath(); ctx.moveTo(-34,-14); ctx.lineTo(24,-14); ctx.quadraticCurveTo(30,4,14,14); ctx.lineTo(-30,14); ctx.quadraticCurveTo(-40,0,-34,-14); ctx.fill();
+      ctx.strokeStyle='#ffd43b'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-34,-14); ctx.lineTo(24,-14); ctx.stroke();
+      ctx.strokeStyle='#caa24a'; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(-40,22); ctx.lineTo(24,22); ctx.quadraticCurveTo(36,22,34,12); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-22,14); ctx.lineTo(-22,22); ctx.moveTo(10,14); ctx.lineTo(10,22); ctx.stroke();
+      // sack of presents
+      ell(-24,-22,11,10,'#a9743a'); ell(-16,-27,6,6,'#3b8ed0'); ell(-30,-30,5,5,'#2f9e5c');
+      // Father Christmas
+      ell(2,-22,10,11,'#d62828');
+      ell(4,-37,6.5,6.5,'#f4c9a4');
+      ell(7,-31,6,6,'#ffffff');
+      ctx.fillStyle='#d62828'; ctx.beginPath(); ctx.moveTo(-3,-40); ctx.lineTo(5,-54); ctx.lineTo(12,-40); ctx.fill();
+      ell(-1,-52,3.4,3.4,'#ffffff'); ell(4,-41,9,3,'#ffffff');
+      ell(6,-37,1,1,'#222');
+    }
+    function drawMoon(t){
+      // a cheese moon with holes, bobbing; chased by a mouse with a little jet
+      const by = Math.sin(t*2.4)*5;
+      ctx.fillStyle='rgba(255,236,150,.25)'; ctx.beginPath(); ctx.arc(0,by,58,0,Math.PI*2); ctx.fill();
+      ell(0,by,40,40,'#f6d155');
+      ctx.strokeStyle='#d9a920'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(0,by,40,0,Math.PI*2); ctx.stroke();
+      [[-14,-12,8],[12,-18,6],[16,8,9],[-18,14,6],[0,2,5],[-4,24,4]].forEach(function(h){ ell(h[0],by+h[1],h[2],h[2]*.85,'#dcae2c'); });
+      ell(-10,by-16,3,2,'#fff6c9');
+      // worried eyes on the moon
+      ell(10,by-2,3,3.6,'#fff'); ell(24,by-2,3,3.6,'#fff'); ell(11.5,by-2,1.4,1.4,'#222'); ell(25.5,by-2,1.4,1.4,'#222');
+      // mouse behind (to the left, running in mid-air)
+      const mx = -125, my = by + 8 + Math.sin(t*5)*4;
+      ctx.fillStyle='rgba(255,170,60,.85)'; ctx.beginPath(); ctx.moveTo(mx-14,my+4); ctx.lineTo(mx-34-6*Math.sin(t*30),my+8); ctx.lineTo(mx-14,my+12); ctx.fill();
+      ell(mx,my,15,8,'#9aa0a8'); ell(mx+16,my-3,7,5.5,'#9aa0a8');
+      ell(mx+12,my-10,5,5,'#c9ced6'); ell(mx+12,my-10,3,3,'#ffb3c8');
+      ell(mx+19,my-5,1.4,1.4,'#111'); ell(mx+23,my-2,1.8,1.8,'#ff8fa3');
+      ctx.strokeStyle='#c98a96'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(mx-15,my+1); ctx.quadraticCurveTo(mx-28,my-10,mx-24,my-18); ctx.stroke();
+      ctx.strokeStyle='#9aa0a8'; ctx.lineWidth=2.4;
+      const sw=Math.sin(t*14); ctx.beginPath(); ctx.moveTo(mx-6,my+6); ctx.lineTo(mx-6+8*sw,my+15); ctx.moveTo(mx+8,my+6); ctx.lineTo(mx+8-8*sw,my+15); ctx.stroke();
+      ctx.fillStyle='#ff6b6b'; ctx.beginPath(); ctx.moveTo(mx+6,my-14); ctx.lineTo(mx+10,my-22); ctx.lineTo(mx+14,my-14); ctx.fill(); // tiny party hat
+    }
+    function drawPig(x,y,t,k){
+      const fl = Math.sin(t*10+k);
+      // wings
+      ctx.fillStyle='rgba(255,255,255,.95)';
+      ctx.beginPath(); ctx.ellipse(x-2,y-10,13,Math.abs(11*fl)+2,-0.5,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='#dbe7f5'; ctx.lineWidth=1; ctx.stroke();
+      ell(x,y,19,13,'#ffb3c7');
+      ell(x+17,y-3,10,9,'#ffb3c7');
+      ell(x+25,y-1,4.6,3.8,'#ff8fab'); ell(x+24,y-1,.9,.9,'#b0305a'); ell(x+27,y-1,.9,.9,'#b0305a');
+      ctx.fillStyle='#ff8fab'; ctx.beginPath(); ctx.moveTo(x+11,y-9); ctx.lineTo(x+13,y-17); ctx.lineTo(x+18,y-10); ctx.fill();
+      ell(x+19,y-7,1.7,1.7,'#222');
+      ctx.strokeStyle='#ff8fab'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x-19,y-2); ctx.quadraticCurveTo(x-26,y-8,x-22,y-12); ctx.quadraticCurveTo(x-18,y-6,x-24,y-4); ctx.stroke();
+      ctx.lineWidth=3.2; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x-8,y+10); ctx.lineTo(x-8+3*fl,y+18); ctx.moveTo(x+8,y+10); ctx.lineTo(x+8-3*fl,y+18); ctx.stroke();
+    }
+    function drawPigs(t){
+      const pos = [[0,0],[-52,-34],[-52,34],[-104,-68],[-104,68]];
+      pos.forEach(function(p,i){ drawPig(p[0], p[1] + Math.sin(t*3+i)*4, t, i); });
+    }
+    const KINDS = { santa:[drawSanta,150,16], moon:[drawMoon,60,16], pigs:[drawPigs,60,13] };
+    function start(kind){
+      if(active) return;
+      const k = KINDS[kind || ['santa','moon','pigs'][Math.floor(Math.random()*3)]];
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      const sc = Math.max(0.7, Math.min(1.2, window.innerWidth / 1100));
+      const yBase = window.innerHeight * (0.42 + Math.random() * 0.1);
+      c.width = window.innerWidth; c.height = window.innerHeight;
+      const reach = (k[1] + 260) * sc, dur = k[2] * 1000, t0 = performance.now();
+      active = true;
+      function frame(now){
+        const f = (now - t0) / dur;
+        if(f >= 1){ ctx.clearRect(0,0,c.width,c.height); active = null; return; }
+        ctx.clearRect(0,0,c.width,c.height);
+        const x = dir > 0 ? -reach + f * (c.width + 2*reach) : c.width + reach - f * (c.width + 2*reach);
+        const y = yBase + Math.sin(f * 7) * 14 * sc;
+        ctx.save();
+        ctx.translate(x, y); ctx.scale(dir * sc, sc);
+        k[0]((now - t0) / 1000);
+        ctx.restore();
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+    window.__fly = start;
+    function schedule(first){
+      setTimeout(function(){
+        if(!document.hidden) start();
+        schedule(false);
+      }, first ? 15000 : 35000 + Math.random() * 40000);
+    }
+    schedule(true);
   })();
 
   function land(){
