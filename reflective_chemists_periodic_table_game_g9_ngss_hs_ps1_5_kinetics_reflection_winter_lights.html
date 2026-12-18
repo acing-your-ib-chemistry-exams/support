@@ -1944,22 +1944,93 @@
         drawMouse(mx,my,t,i);
       }
     }
-    const KINDS = { santa:[drawSanta,150,16], moon:[drawMoon,60,16], pigs:[drawPigs,60,13], cat:[drawCatChase,60,15] };
+    let curDir = 1;
+    function rr(x,y,w,h,r,col){ ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r); ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h); ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r); ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y); ctx.fill(); }
+    function wheel(x,y,r,t){
+      ell(x,y,r,r,'#2b2f3a'); ell(x,y,r*0.55,r*0.55,'#9aa3b5');
+      ctx.strokeStyle='#2b2f3a'; ctx.lineWidth=1.6; ctx.beginPath();
+      ctx.moveTo(x+r*0.5*Math.cos(t*12),y+r*0.5*Math.sin(t*12)); ctx.lineTo(x-r*0.5*Math.cos(t*12),y-r*0.5*Math.sin(t*12)); ctx.stroke();
+    }
+    function present(x,y,w,h,col,rib){
+      ctx.fillStyle=col; ctx.fillRect(x,y,w,h);
+      ctx.fillStyle=rib; ctx.fillRect(x+w/2-2,y,4,h); ctx.fillRect(x,y+h/2-2,w,4);
+      ctx.strokeStyle=rib; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x+w/2,y); ctx.quadraticCurveTo(x+w/2-9,y-9,x+w/2-3,y-2); ctx.moveTo(x+w/2,y); ctx.quadraticCurveTo(x+w/2+9,y-9,x+w/2+3,y-2); ctx.stroke();
+    }
+    function wagon(x,label,k,t){
+      // x = left edge (local), wagon 70 wide; presents heaped above the sides
+      const PAL=[['#e8453c','#ffd43b'],['#3b8ed0','#ffffff'],['#2f9e5c','#ffd43b'],['#f59f00','#c92a2a'],['#9c5fd0','#ffd43b'],['#f783ac','#ffffff']];
+      const seed=[[0,-36,22,20,0],[22,-30,20,16,1],[42,-38,24,24,2],[8,-52,20,16,3],[32,-58,22,20,4],[16,-70,18,16,5]];
+      seed.forEach(function(p,i){ const c=PAL[(p[4]+k)%PAL.length]; present(x+2+p[0],p[1],p[2],p[3],c[0],c[1]); });
+      rr(x,-18,70,24,3,'#7b4a2a');
+      ctx.fillStyle='#5a3419'; ctx.fillRect(x,-18,70,4);
+      rr(x+8,-14,54,14,2,'#f8f4e6');
+      ctx.save(); ctx.translate(x+35,-3.5); ctx.scale(curDir,1);
+      ctx.fillStyle='#222'; ctx.font='bold 12px monospace'; ctx.textAlign='center'; ctx.fillText(label,0,0); ctx.restore();
+      ctx.strokeStyle='#2b2f3a'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x+70,2); ctx.lineTo(x+76,2); ctx.stroke();
+      wheel(x+15,12,6.5,t); wheel(x+55,12,6.5,t);
+    }
+    function drawTrain(t){
+      // steam locomotive at the front (right), wagons behind (left)
+      for(let i=0;i<5;i++){
+        const a=((t*0.9+i*0.2)%1), px=-18-a*70, py=-60-a*50;
+        ctx.fillStyle='rgba(255,255,255,'+(0.75*(1-a)).toFixed(2)+')'; ctx.beginPath(); ctx.arc(px+80,py,7+a*13,0,Math.PI*2); ctx.fill();
+      }
+      rr(2,-30,72,32,4,'#c92a2a');             // boiler
+      ctx.fillStyle='#8c1d1d'; ctx.fillRect(2,-8,72,3);
+      rr(-24,-44,28,46,3,'#2f6f4a');            // cab
+      ctx.fillStyle='#fff4c2'; ctx.fillRect(-18,-36,16,14);
+      ctx.fillStyle='#2b2f3a'; ctx.fillRect(-28,-48,36,5); // cab roof
+      ctx.fillStyle='#2b2f3a'; ctx.fillRect(56,-48,12,18); ctx.fillRect(53,-52,18,5); // funnel
+      ell(34,-34,8,6,'#e8b923');                // dome
+      ell(80,-12,4,12,'#2b2f3a');               // smoke box front
+      ctx.fillStyle='#ffe08a'; ctx.beginPath(); ctx.arc(84,-12,5,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='rgba(255,224,138,.25)'; ctx.beginPath(); ctx.moveTo(86,-18); ctx.lineTo(140,-34); ctx.lineTo(140,6); ctx.lineTo(86,-6); ctx.fill();
+      ctx.strokeStyle='#2b2f3a'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(58,6); ctx.lineTo(-6,6); ctx.stroke();
+      wheel(12,10,12,t); wheel(40,10,12,t); wheel(64,13,8,t);
+      ctx.fillStyle='#ffd43b'; ctx.beginPath(); ctx.arc(40,-20,3,0,Math.PI*2); ctx.fill();
+      // wagons: 04A, 05A, 01A, 02A (front to back)
+      const L=['04A','05A','01A','02A'];
+      L.forEach(function(lab,i){ wagon(-106-i*78,lab,i,t); });
+      ctx.strokeStyle='#2b2f3a'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(-28,2); ctx.lineTo(-30,2); ctx.stroke();
+    }
+    let sigArm = 0;
+    function drawTrackAndSignal(f, x, y, sc, dir){
+      const w=c.width, ty=y+22*sc, fade=Math.min(1,f*8,(1-f)*8);
+      ctx.save(); ctx.globalAlpha=fade;
+      ctx.fillStyle='#4a3a2a'; for(let sx=((f*40)%1)*0; sx<w; sx+=22){ ctx.fillRect(sx,ty+1,12,5*sc); }
+      ctx.fillStyle='#9aa3b5'; ctx.fillRect(0,ty-1,w,2.5); ctx.fillRect(0,ty+4*sc,w,2);
+      // semaphore signal: arm lowers to "clear" as the train approaches, back to "stop" once it has passed
+      const sx=w*0.5, top=ty-92*sc, front=x+dir*84*sc, d=dir*(sx-front);
+      const clear = d < 380*sc && d > -(560*sc);
+      sigArm += ((clear?1:0) - sigArm) * 0.12;
+      ctx.fillStyle='#5b6478'; ctx.fillRect(sx-3*sc,top,6*sc,ty-top);
+      ctx.fillStyle='#2b2f3a'; ctx.fillRect(sx-8*sc,top-4*sc,16*sc,8*sc);
+      ctx.save(); ctx.translate(sx,top); ctx.rotate(sigArm*0.75);
+      ctx.fillStyle='#d62828'; ctx.fillRect(0,-5*sc,46*sc,10*sc);
+      ctx.fillStyle='#fff'; ctx.fillRect(8*sc,-5*sc,6*sc,10*sc); ctx.fillRect(26*sc,-5*sc,6*sc,10*sc);
+      ctx.restore();
+      const lc = sigArm>0.5 ? '#40e070' : '#ff4040';
+      ctx.fillStyle='rgba('+(sigArm>0.5?'64,224,112':'255,64,64')+',.3)'; ctx.beginPath(); ctx.arc(sx,top+22*sc,13*sc,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle=lc; ctx.beginPath(); ctx.arc(sx,top+22*sc,5.5*sc,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+    const KINDS = { santa:[drawSanta,150,16], moon:[drawMoon,60,16], pigs:[drawPigs,60,13], cat:[drawCatChase,60,15], train:[drawTrain,430,17,true] };
     function start(kind){
       if(active) return;
-      const k = KINDS[kind || ['santa','moon','pigs','cat'][Math.floor(Math.random()*4)]];
+      const k = KINDS[kind || ['santa','moon','pigs','cat','train'][Math.floor(Math.random()*5)]];
       const dir = Math.random() < 0.5 ? 1 : -1;
       const sc = Math.max(0.7, Math.min(1.2, window.innerWidth / 1100));
       const yBase = window.innerHeight * (0.42 + Math.random() * 0.1);
       c.width = window.innerWidth; c.height = window.innerHeight;
       const reach = (k[1] + 260) * sc, dur = k[2] * 1000, t0 = performance.now();
-      active = true;
+      active = true; curDir = dir; sigArm = 0;
       function frame(now){
         const f = (now - t0) / dur;
         if(f >= 1){ ctx.clearRect(0,0,c.width,c.height); active = null; return; }
         ctx.clearRect(0,0,c.width,c.height);
         const x = dir > 0 ? -reach + f * (c.width + 2*reach) : c.width + reach - f * (c.width + 2*reach);
         const y = yBase + Math.sin(f * 7) * 14 * sc;
+        if(k[3]) drawTrackAndSignal(f, x, y, sc, dir);
         ctx.save();
         ctx.translate(x, y); ctx.scale(dir * sc, sc);
         k[0]((now - t0) / 1000);
